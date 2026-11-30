@@ -1,0 +1,53 @@
+---
+title: Activity icons
+summary: "The icon of an activity or a resource on its tile: a square with rounded corners tinted with the colour of its purpose, in three sizes."
+group: moodle
+order: 3
+---
+
+import Example from '../../../../components/Example.astro';
+
+Moodle draws the icon of each activity inside a container (`activityiconcontainer`) that carries the purpose of the activity: administration, assessment, collaboration, communication, content or interactive content. Moodle 4.1 paints it white on a square of the colour of the purpose; 4.5 and 5.3 draw the coloured icon with no background. The design system gives 4.5 and 5.3 the tile back: **a square with rounded corners tinted with the colour of the purpose**, with the icon in its colour on top. On 4.1 the square keeps its colour and gets the same rounded corners.
+
+## Purposes
+
+<Example title="One icon per purpose" src="activity-icons/purposes" />
+
+| Purpose | Class | Where the tint comes from |
+|---|---|---|
+| Administration | `administration` | Moodle 5.3: `--activityadministration`; 4.5: the secondary colour of the theme |
+| Assessment | `assessment` | Moodle 5.3: `--activityassessment`; 4.5: the danger colour |
+| Collaboration | `collaboration` | Moodle 5.3: `--activitycollaboration`; 4.5: the primary colour |
+| Communication | `communication` | Moodle 5.3: `--activitycommunication`; 4.5: the warning colour |
+| Content | `content` | Moodle 5.3: `--activitycontent`; 4.5: the info colour |
+| Interactive content | `interactivecontent` | Moodle 5.3: `--activityinteractivecontent`; 4.5: the warning colour |
+
+The tint is the colour of the purpose mixed with the background (12 %, 22 % in dark mode), so the icon keeps its contrast. Moodle 5.3 gives each purpose a colour of its own and another for dark mode, and the tile uses them; 4.5 only recolours its icons, so the tile takes the closest colour of the theme. A branded icon (`isbranded`) brings its own colours and sits on the neutral surface.
+
+## Sizes
+
+<Example title="The three sizes and the tile next to a name" src="activity-icons/sizes" />
+
+| Class | Tile | Radius | Use |
+|---|---|---|---|
+| `activityiconcontainer` | 52 px | 16 px | The course page, the header of an activity |
+| `small` | 42 px | 12 px | Rows of a list of activities or resources |
+| `smaller` | 32 px | 8 px | Dense lists, menus |
+
+Moodle 4.1 measures 50 and 40 px, has no `smaller` and calls interactive content `interface`; the tile takes its sizes and colours from there.
+
+## Rules
+
+- **Every icon container is a square with rounded corners**: the tile of an activity, the icon box (`icon-box`) of a card, an empty state, an alert, a dialog or a toast. The circle is kept for people (photos and initials) and for icon-only buttons.
+- The tile always carries the purpose of the activity; without one it takes the primary colour.
+- In a row, the tile goes before the name, the same size in every row, so the names line up.
+- The tile is decoration: the name of the activity is beside it or in its `title`, never only in the icon.
+
+## Classes
+
+| Class | What it does |
+|---|---|
+| `activityiconcontainer` | The tile of the icon, written by Moodle |
+| `administration` … `interactivecontent` | The purpose, which gives the tint |
+| `small`, `smaller` | The other sizes |
+| `isbranded` | An icon with its own colours, on the neutral surface |

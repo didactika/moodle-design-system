@@ -96,3 +96,34 @@
  */
 .ds-v-scope .badge.text-bg-primary:has(> .btn-link) { background-color: var(--dd-primary-soft) !important; color: var(--dd-primary-ink) !important; font-weight: 600; }
 .ds-v-scope .badge > .btn-link { color: inherit; }
+
+/* ------------------------------------------------------------------ activity icon (Moodle's activityiconcontainer)
+ * Every icon container is a rounded square. Moodle 4.1 draws the icon of an activity white on a solid square of the colour of its purpose; 4.5
+ * and 5.3 draw the coloured icon bare. The layer gives 4.5 and 5.3 back the tile, as a square with rounded corners tinted with the colour of the
+ * purpose, and rounds the corners of the square of 4.1. Sizes are the ones of Moodle: 52 px, 42 px (small) and 32 px (smaller), the icon inside
+ * with the padding of 4.x. The tint comes from the theme: Moodle 5.3 names the colour of each purpose (--activity<purpose>, with its own values
+ * in dark mode); 4.5 only recolours its icons with a filter, so its tile takes the role of the theme closest to the colour of the icon. A branded
+ * icon brings its own colours and sits on the neutral surface.
+ */
+html:is([data-version="v53"], [data-version="v45"]) .ds-v-scope .activityiconcontainer { box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; max-width: 3.25rem; max-height: 3.25rem; padding: .625rem; border-radius: 1rem; background-color: color-mix(in srgb, var(--dd-act, var(--dd-primary)) 12%, var(--dd-surface)); }
+html:is([data-version="v53"], [data-version="v45"]) .ds-v-scope .activityiconcontainer.small { width: 2.625rem; height: 2.625rem; max-width: 2.625rem; max-height: 2.625rem; padding: .5rem; border-radius: .75rem; }
+html:is([data-version="v53"], [data-version="v45"]) .ds-v-scope .activityiconcontainer.smaller { width: 2rem; height: 2rem; max-width: 2rem; max-height: 2rem; padding: .375rem; border-radius: .5rem; }
+html:is([data-version="v53"], [data-version="v45"]) .ds-v-scope .activityiconcontainer > :is(.activityicon, .icon) { width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; font-size: 1.5rem; object-fit: contain; }
+html:is([data-version="v53"], [data-version="v45"]) .ds-v-scope .activityiconcontainer.small > :is(.activityicon, .icon) { font-size: 1.25rem; }
+html:is([data-version="v53"], [data-version="v45"]) .ds-v-scope .activityiconcontainer.smaller > :is(.activityicon, .icon) { font-size: 1rem; }
+html:is([data-version="v53"], [data-version="v45"]) .ds-v-scope .activityiconcontainer.isbranded { background-color: var(--dd-surface-2); }
+html:is([data-version="v53"], [data-version="v45"]) .ds-v-scope[data-bs-theme="dark"] .activityiconcontainer:not(.isbranded) { background-color: color-mix(in srgb, var(--dd-act, var(--dd-primary)) 22%, var(--dd-surface)); }
+html[data-version="v53"] .ds-v-scope .activityiconcontainer.administration { --dd-act: var(--activityadministration); }
+html[data-version="v53"] .ds-v-scope .activityiconcontainer.assessment { --dd-act: var(--activityassessment); }
+html[data-version="v53"] .ds-v-scope .activityiconcontainer.collaboration { --dd-act: var(--activitycollaboration); }
+html[data-version="v53"] .ds-v-scope .activityiconcontainer.communication { --dd-act: var(--activitycommunication); }
+html[data-version="v53"] .ds-v-scope .activityiconcontainer.content { --dd-act: var(--activitycontent); }
+html[data-version="v53"] .ds-v-scope .activityiconcontainer.interactivecontent { --dd-act: var(--activityinteractivecontent); }
+html[data-version="v45"] .ds-v-scope .activityiconcontainer.administration { --dd-act: var(--dd-secondary); }
+html[data-version="v45"] .ds-v-scope .activityiconcontainer.assessment { --dd-act: var(--dd-danger); }
+html[data-version="v45"] .ds-v-scope .activityiconcontainer.collaboration { --dd-act: var(--dd-primary); }
+html[data-version="v45"] .ds-v-scope .activityiconcontainer.communication { --dd-act: var(--dd-warning); }
+html[data-version="v45"] .ds-v-scope .activityiconcontainer.content { --dd-act: var(--dd-info); }
+html[data-version="v45"] .ds-v-scope .activityiconcontainer.interactivecontent { --dd-act: var(--dd-warning); }
+html[data-version="v41"] .ds-v-scope .activityiconcontainer { border-radius: 1rem; }
+html[data-version="v41"] .ds-v-scope .activityiconcontainer.small { border-radius: .75rem; }
