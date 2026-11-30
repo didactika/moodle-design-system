@@ -18,7 +18,7 @@ The most repeated screen of a plugin is a list the user works on: courses, parti
 ## Anatomy
 
 1. **Page header** (`data-region="page-header"`): where you are, the title with its context and the main action of the page.
-2. **Card with the list**: the **toolbar** (`data-region="filters"`), the **table** in its box (`data-region="tablewrap"`) and, under it, the **pager** (`data-region="foot"`).
+2. **Card with the list**: the **toolbar** (`data-region="filters"`), the **table** in its box (`data-region="tablewrap"`) and, under it, the **pager** (`data-region="foot"`): rows per page, the range and the four arrows (first, previous, next, last), small outline icon buttons on rounded squares.
 3. **Toolbar**: the search at its start; at its end the **filter chips** (`btn-sm btn-outline-secondary rounded-pill`), when they are the only filter, and the button that clears every filter (`data-action="clearfilters"`). A list with filter menus has menus instead of chips (see [search and filter](../search-filter/)).
 4. **Actions of a row**, always visible, at the end of the row.
 
@@ -40,7 +40,7 @@ Use it when the list sits **under tabs** (each tab is a list of another kind): t
 | Tabs and the toolbar (toolbar outside) | 1.5 rem |
 | Toolbar and table | 0 inside the card, a hairline separates them; 1 rem outside it |
 | Table and pager | 0, inside the same card: the line of the last row and the line of the pager fall on one pixel |
-| Cells | 0.75 rem above and below, 1 rem at the sides |
+| Cells | .8125 rem (13 px) above and below, 1 rem at the sides |
 | Row actions | 2 px between icon buttons |
 
 The card is the whole width of the column. The columns are set by the table, never by what its rows hold: a `<colgroup>` says what each column holds and the table gives each kind its width (see [tables](../../bootstrap/tables/)), so a search, a filter, another page or the skeleton never move them.

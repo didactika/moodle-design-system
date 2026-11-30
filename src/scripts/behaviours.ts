@@ -261,4 +261,11 @@ export const installBehaviours = (env: Environment): void => {
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') { closeDropdowns(document); hideAllPopovers(); }
     });
+    // The value of a range is written beside it, in the output that names it.
+    document.addEventListener('input', (event) => {
+        const range = event.target instanceof HTMLInputElement && event.target.type === 'range' ? event.target : null;
+        const frame = range?.closest<HTMLElement>('.ds-frame');
+        if (!range || !frame || !range.id) { return; }
+        frame.querySelectorAll<HTMLOutputElement>('output').forEach((output) => { if (output.htmlFor.contains(range.id)) { output.value = range.value; } });
+    });
 };

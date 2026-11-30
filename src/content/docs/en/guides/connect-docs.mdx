@@ -47,7 +47,7 @@ const root = 'https://moodle-design.didactika.org';
 const index = await (await fetch(root + '/api/index.json')).json();
 
 if (index.schema !== 1) { throw new Error('Unknown schema: ' + index.schema); }
-console.log(index.designSystem.default, index.theme.default);   // "0.1" "0.1"
+console.log(index.designSystem.default, index.theme.default);   // "1.0.0" "0.1"
 console.log(index.versions.map((v) => v.label));                 // ["Moodle 5.3 LTS", ...]
 ```
 

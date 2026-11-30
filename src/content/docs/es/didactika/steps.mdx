@@ -16,7 +16,7 @@ Una tarea con varias etapas (una importación, la puesta en marcha de un curso) 
 <Rule kind="do" title="Úsalo">
 
 - Entre tres y seis pasos, cada uno con una etiqueta corta.
-- Marca el actual con `aria-current="step"` y los hechos con `is-done`.
+- Marca el actual con `aria-current="step"` y los hechos con una insignia rellena (`bg-primary`) que lleva una marca (`i/checked`).
 - Pon Atrás y Siguiente al pie de la pantalla, no en los pasos.
 
 </Rule>
@@ -51,7 +51,7 @@ Horizontal para un asistente en una página o un diálogo; vertical (`flex-colum
 
 | Qué aporta | Por qué ayuda |
 |---|---|
-| El número sale de un contador, la marca del estado | El orden no se puede escribir mal en el marcado y un paso hecho siempre se ve hecho. |
+| El estado está en el marcado: una insignia rellena con una marca, `aria-current`, `text-muted` | Un paso hecho siempre se ve hecho y el actual se anuncia a las tecnologías de apoyo. |
 | La línea se llena al avanzar la tarea | El usuario ve cuánto falta de un vistazo, sin leer. |
 | El paso actual lleva un anillo, no solo un color | Sigue visible para quien no distingue colores. |
 

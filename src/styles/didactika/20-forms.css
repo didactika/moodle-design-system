@@ -50,7 +50,11 @@
 .ds-v-scope .btn-group > .btn:only-of-type { border-radius: var(--dd-radius-btn); }
 .ds-v-scope .btn-group > .btn.dropdown-toggle-split { padding-inline: .75rem .875rem; }
 .ds-v-scope .btn-group-vertical > .btn { border-radius: var(--dd-radius-btn); }
-.ds-v-scope .input-group .btn { border-radius: var(--dd-radius-btn); }
+/* a button in an input group is square where it joins the field and rounded at its outer end, as in Bootstrap (input-group-prepend and
+ * input-group-append on Bootstrap 4, the button as a child of the group on Bootstrap 5) */
+.ds-v-scope .input-group .btn { border-radius: 0; }
+.ds-v-scope .input-group > .btn:first-child, .ds-v-scope .input-group > .input-group-prepend:first-child > .btn:first-child { border-top-left-radius: var(--dd-radius-btn); border-bottom-left-radius: var(--dd-radius-btn); }
+.ds-v-scope .input-group > .btn:last-child, .ds-v-scope .input-group > .dropdown-toggle:nth-last-child(2), .ds-v-scope .input-group > .input-group-append:last-child > .btn:last-child { border-top-right-radius: var(--dd-radius-btn); border-bottom-right-radius: var(--dd-radius-btn); }
 
 /* ------------------------------------------------------------------ labels and hints */
 .ds-v-scope .form-label, .ds-v-scope .col-form-label {
@@ -317,22 +321,22 @@
 .ds-v-scope div[role="search"] .form-control { min-height: var(--dd-h); padding-left: 2.25rem; border-radius: 999px; }
 
 /*
- * A select in the toolbar of a list: the height and the round shape of the search beside it. A menu that is not a native
- * select (a button with the shape of a select, as the filters with checkboxes or a search inside) takes the same classes.
+ * A select in the toolbar of a list: the height and the round shape of the search beside it. A filter menu of a list is never a native
+ * select: it is a button with the shape of a select (button.form-select, aria-haspopup, aria-expanded) that opens its own list.
  */
-.ds-v-scope :is(.table-toolbar, [data-region="select-filter"], [data-region="filters"], [data-region="pager"]) .form-select { width: auto; min-width: 10rem; max-width: 20rem; min-height: var(--dd-h); padding-left: 1rem; border-radius: 999px; text-align: left; }
-.ds-v-scope [data-region="pager"] .form-select { min-width: 4.75rem; min-height: var(--dd-h-sm); }
-.ds-v-scope [data-region="select-filter"] .form-select.border-primary { border-color: var(--dd-primary); background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-weight: 600; }
+.ds-v-scope :is(.table-toolbar, [data-region="select-filter"], [data-region="filters"], [data-region="pager"]) :is(.form-select, .custom-select) { width: auto; min-width: 10rem; max-width: 20rem; min-height: var(--dd-h); padding-left: 1rem; border-radius: 999px; text-align: left; }
+.ds-v-scope [data-region="pager"] :is(.form-select, .custom-select) { min-width: 4.75rem; min-height: var(--dd-h-sm); }
+.ds-v-scope [data-region="select-filter"] :is(.form-select, .custom-select).border-primary { border-color: var(--dd-primary); background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-weight: 600; }
 
 /*
- * A select that filters a list . Its base state ("All groups") is what it says while nothing is chosen, never an
+ * A menu that filters a list. Its base state ("All groups") is what it says while nothing is chosen, never an
  * option of its list. Once a value is chosen the select is tinted (border-primary), it loses its arrow and a cross
  * takes the place of the arrow: pressing it goes back to the base state.
  */
 .ds-v-scope [data-region="select-filter"] { position: relative; display: inline-flex; max-width: 100%; }
-.ds-v-scope [data-region="select-filter"] .form-select:has(+ [data-menu-clear]) { padding-right: 2.5rem; background-image: none; }
+.ds-v-scope [data-region="select-filter"] :is(.form-select, .custom-select):has(+ [data-menu-clear]) { padding-right: 2.5rem; background-image: none; }
 /* A menu drawn as a button cuts a long value with an ellipsis where its text ends, so it never runs under the cross. */
-.ds-v-scope [data-region="select-filter"] button.form-select { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-v-scope [data-region="select-filter"] button:is(.form-select, .custom-select) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] { position: absolute; top: 50%; right: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--dd-radius-icon-sm); background-color: transparent; color: var(--dd-primary-ink); transform: translateY(-50%); transition: background-color var(--dd-ease); }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] .icon, .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] i { width: .875rem; height: .875rem; margin: 0; font-size: .875rem; }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear]:hover { background-color: color-mix(in srgb, var(--dd-primary) 14%, transparent); }

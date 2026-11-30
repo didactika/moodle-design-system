@@ -10,7 +10,7 @@ import Example from '../../../../components/Example.astro';
 import Matrix from '../../../../components/Matrix.astro';
 import Rule from '../../../../components/Rule.astro';
 
-Un botón inicia una acción. Es el mismo componente en todos los plugins: el del tema, con sus clases, y nunca lo redibuja un plugin. Solo el marco de una lista (la barra de herramientas sobre una tabla) redondea sus botones, y lo hace con una clase de la capa, no reestilizando `.btn`.
+Un botón inicia una acción. Es el mismo componente en todos los plugins: el del tema, con sus clases, y nunca lo redibuja un plugin. El sistema de diseño mantiene esta forma en todas partes salvo en los chips de filtro; solo el tema de Didactika convierte en píldoras los botones del marco de una lista (las acciones de una tabla, la barra de herramientas, el pie de la tabla, el paginador, la búsqueda y la barra flotante), y la cabecera de página conserva los botones de 8 px.
 
 ## Cuándo usarlo
 

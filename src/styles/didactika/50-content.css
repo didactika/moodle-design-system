@@ -1,7 +1,8 @@
 /* ================================================================== content: cards, list group, tables, accordion, carousel, offcanvas, placeholders, images */
 
 /* ------------------------------------------------------------------ cards
- * A bordered surface with a soft shadow. Didactika adds a lift for cards that are links (card-hover) and the pieces a card is usually made of:
+ * A bordered surface with a soft shadow. Didactika adds a hover state for cards that are links (card-hover: the border and the shadow fade in,
+ * nothing moves) and the pieces a card is usually made of:
  * an icon tile (dd-tile) and a figure with a label (dd-stat).
  */
 .ds-v-scope .card { border: 1px solid var(--dd-hairline); border-radius: var(--dd-radius-lg); background-color: var(--dd-surface); box-shadow: var(--dd-shadow-sm); color: var(--dd-ink); overflow: hidden; }
@@ -13,8 +14,8 @@
 .ds-v-scope .card-footer { color: var(--dd-muted); font-weight: 400; }
 .ds-v-scope .card-img-top { border-radius: 0; }
 .ds-v-scope .card-link + .card-link { margin-left: 1rem; }
-.ds-v-scope .card-hover { transition: transform var(--dd-ease), box-shadow var(--dd-ease), border-color var(--dd-ease); }
-.ds-v-scope .card-hover:hover { border-color: var(--dd-line); box-shadow: var(--dd-shadow-md); transform: translateY(-2px); }
+.ds-v-scope .card-hover { transition: box-shadow var(--dd-ease), border-color var(--dd-ease); }
+.ds-v-scope .card-hover:hover { border-color: var(--dd-line); box-shadow: var(--dd-shadow-md); }
 .ds-v-scope .card-hover:focus-within { box-shadow: 0 0 0 3px var(--dd-ring); }
 .ds-v-scope .card-flat { box-shadow: none; }
 
@@ -110,9 +111,10 @@
 .ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control, .btn) { min-height: var(--dd-h); border-radius: 999px; font-size: .9375rem; }
 .ds-v-scope .table-toolbar .input-group > .input-group-text, .ds-v-scope .table-toolbar .input-group-prepend .input-group-text { padding-inline: 1rem .5rem; }
 .ds-v-scope .table-toolbar .input-group > .form-control { padding-inline: .5rem 1rem; }
-/* the addon and the field are one pill: rounded at the outer ends, square where they join (in both versions of Bootstrap) */
-.ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control):not(:only-child):first-child, .ds-v-scope .table-toolbar .input-group-prepend .input-group-text { border-radius: 999px 0 0 999px; }
-.ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control):not(:only-child):last-child:not(:first-child), .ds-v-scope .table-toolbar .input-group-prepend + .form-control { border-radius: 0 999px 999px 0; }
+/* the addon, the field and a button are one pill: rounded at the outer ends, square where they join (in both versions of Bootstrap) */
+.ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control, .btn):not(:only-child):first-child, .ds-v-scope .table-toolbar .input-group > .input-group-prepend:first-child > :is(.input-group-text, .btn) { border-radius: 999px 0 0 999px; }
+.ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control, .btn):not(:only-child):last-child:not(:first-child), .ds-v-scope .table-toolbar .input-group-prepend + .form-control:last-child, .ds-v-scope .table-toolbar .input-group > .input-group-append:last-child > :is(.input-group-text, .btn) { border-radius: 0 999px 999px 0; }
+.ds-v-scope .table-toolbar .input-group > :is(.input-group-text, .form-control, .btn):not(:first-child):not(:last-child), .ds-v-scope .table-toolbar .input-group-prepend + .form-control:not(:last-child) { border-radius: 0; }
 .ds-v-scope .table-toolbar .input-group-prepend { display: flex; }
 .ds-v-scope .table-toolbar-selection { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-size: .875rem; font-weight: 600; }
 .ds-v-scope .table-foot { padding: .75rem 1rem; }

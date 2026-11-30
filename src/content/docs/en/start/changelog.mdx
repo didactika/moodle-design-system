@@ -7,8 +7,17 @@ order: 3
 
 The design system and the theme have their own versions, chosen in the bar at the top. A version of the theme never changes the design system.
 
-## Design system v0.1
+## Design system v1.0.0
 
+- Plugins apply the system without touching the markup of Moodle: CSS over the Bootstrap classes and the classes of Moodle forms, scoped to their own content, so the fields, selects and checks of a Moodle form take its look; no script moves or replaces what Moodle draws, and what Moodle offers by API (capabilities, `hideIf`, the content of an activity, hooks) is used instead.
+- Icon-only buttons (`btn-icon`) are rounded squares everywhere, the arrows of a pager among them; the circle is kept for people.
+- The pager of a list has four arrows by default: first, previous, next and last page, small outline icon buttons with the icons Moodle gives each version (`t/angles-left`, `i/previous`, `i/next`, `t/angles-right`; `t/left` and `t/right` for the first and the last page on 4.1). Previous and next alone are the variant for a short list.
+- The filter menus beside the search are always a button with the shape of a select that opens its own list (`aria-haspopup`, `aria-expanded`), never a native select: no base state among the options and a cross that clears a chosen value.
+- A button inside an input group is square where it joins the field and rounded at its outer end, on Bootstrap 4 and 5.
+- The design system lifts nothing: a card that is a link (`card-hover`) only deepens its border and its shadow on hover. The one-pixel lift belongs to the Didactika theme.
+- With the Didactika theme every button of the chrome of a list is a pill (the actions of a table, the toolbar, the foot of the table, the pager, the search and the floating bar); the page header keeps the 8 px buttons.
+- The examples follow their own rules: a dot only on a live state, counters in pills, up to four full levels in a breadcrumb, a polite success toast, `role="progressbar"` on the track, `aria-invalid` on a field in error, radios in a `fieldset` with a `legend`, the value of a range in an `output`, the dates of a timeline in full in a `time` element, headings labelled by their role and the guided flow with its 14 rem column of steps.
+- The pages give the measures of the CSS: cells with .8125 rem above and below, the floating bar with a 1 rem radius, tooltips that appear in 120 ms, dialogs and toasts that enter in 280 ms and floating labels with .875 rem at the sides.
 - Every icon container is a square with rounded corners: activity icons get back their tile on Moodle 4.5 and 5.3, tinted with the colour of their purpose (the colours Moodle 5.3 gives each purpose, light and dark; the closest colour of the theme on 4.5), and the square of 4.1 gets the same corners. The icon boxes of alerts, dialogs and toasts are rounded squares too; the circle is kept for people. Icon-only buttons (`btn-icon`), the close button, the search toggle, the arrows of a pager and of a carousel, the clear button of a filter and the skeleton of a row action are rounded squares as well (10 px radius, 8 px small, 12 px large).
 - Tables: the buttons of a row sit on the middle of their cell, so rows with actions are no taller than the rest; figures line up by their digits; sortable headers keep one line. Icons beside text in a cell, a heading, a list item or a breadcrumb link sit on the middle of the line instead of low.
 - Every list keeps one height and scrolls inside it, with the header in view and the room of the scrollbar kept; with nothing to show, its empty state with its icon takes that height.
@@ -19,10 +28,10 @@ The design system and the theme have their own versions, chosen in the bar at th
 - A list can take its toolbar outside its card, under tabs.
 - An element shown and hidden with `hidden` carries no `d-*` utility.
 - The rows per page offer only the sizes smaller than the list, and All: 12, 24, 48 and 96 as the list grows.
-- A select that filters does not offer its base state as an option, and once a value is chosen its arrow becomes a cross that clears it.
+- A menu that filters does not offer its base state as an option, and once a value is chosen its arrow becomes a cross that clears it.
 - Search and filter: one menu for each filter beside the search, the button that clears them at the end of the row, and chips only when they are the only filter.
 - Narrow screens: the breakpoints of Bootstrap, tables that keep one line per cell and scroll sideways with their first column fixed, tabs that share their row (with their counts under their names on a phone) and chips that wrap, never hidden behind a sideways scroll, and popovers that float without moving anything.
-- Buttons with Moodle's shape but flatter (8 px radius, 36 px tall), round icon-only buttons, tonal buttons and counters on the corner of an icon.
+- Buttons with Moodle's shape but flatter (8 px radius, 36 px tall), rounded-square icon-only buttons, tonal buttons and counters on the corner of an icon.
 - Fields, selects with their own list, checks, switches, range, input group, floating labels and validation.
 - Alerts, badges, progress with joined segments, toasts, tooltips, popovers and dialogs with their variants.
 - Tabs drawn as Moodle's secondary navigation (plain text, a line under the open one, no frame or halo when pressed or focused), breadcrumb, pagination, dropdowns, navbar with the design of each Moodle version and the search component.
@@ -33,9 +42,9 @@ The design system and the theme have their own versions, chosen in the bar at th
 
 ## Didactika theme v0.1
 
-- Inter as the typeface, pill buttons, larger radius on surfaces and dialogs.
+- Inter as the typeface, pill buttons in the chrome of a list (not in the page header), larger radius on surfaces and dialogs.
 - A gradient from the primary colour, tinted elevation and a halo on focus.
-- Motion: ripple on a click and a small lift on hover.
+- Motion: ripple on a click and a one-pixel lift on hover for filled buttons and cards that are links.
 - The palette on the Bootstrap roles, with slate as the secondary colour.
 
 ## Site

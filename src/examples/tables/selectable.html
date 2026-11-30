@@ -2,7 +2,7 @@
   <div class="table-toolbar">
     <div class="table-toolbar-start">
       <div class="input-group input-group-sm"><span class="input-group-text"><i data-pix="a/search"></i></span><input type="search" class="form-control" placeholder="Search courses" aria-label="Search courses"></div>
-      <select class="form-select form-select-sm" aria-label="Category"><option>All categories</option><option>Mathematics</option><option>Sciences</option></select>
+      <span class="d-inline-flex position-relative" data-region="select-filter"><button type="button" class="form-select" aria-haspopup="true" aria-expanded="false">All categories</button></span>
     </div>
     <div class="table-toolbar-end">
       <button type="button" class="btn btn-outline-secondary btn-sm"><i data-pix="i/export"></i> Export</button>
@@ -27,25 +27,25 @@
       <tr>
         <td class="table-select"><div class="form-check"><input class="form-check-input" type="checkbox" id="tsel-0" aria-label="Select Algebra I"></div></td>
         <th scope="row">Algebra I</th><td>Mathematics</td><td class="text-end">128</td>
-        <td><span class="badge badge-soft badge-dot rounded-pill text-bg-success">Open</span></td>
+        <td><span class="badge badge-soft rounded-pill text-bg-success">Open</span></td>
         <td class="table-actions"><button type="button" class="btn btn-link btn-icon btn-sm" title="Edit" aria-label="Edit Algebra I"><i data-pix="t/edit"></i></button><button type="button" class="btn btn-link btn-icon btn-sm" title="Hide" aria-label="Hide Algebra I"><i data-pix="t/hide"></i></button><button type="button" class="btn btn-link btn-icon btn-sm" title="Delete" aria-label="Delete Algebra I"><i data-pix="t/delete"></i></button></td>
       </tr>
       <tr class="table-active">
         <td class="table-select"><div class="form-check"><input class="form-check-input" type="checkbox" id="tsel-1" aria-label="Select Physics II" checked></div></td>
         <th scope="row">Physics II</th><td>Sciences</td><td class="text-end">94</td>
-        <td><span class="badge badge-soft badge-dot rounded-pill text-bg-success">Open</span></td>
+        <td><span class="badge badge-soft rounded-pill text-bg-success">Open</span></td>
         <td class="table-actions"><button type="button" class="btn btn-link btn-icon btn-sm" title="Edit" aria-label="Edit Physics II"><i data-pix="t/edit"></i></button><button type="button" class="btn btn-link btn-icon btn-sm" title="Hide" aria-label="Hide Physics II"><i data-pix="t/hide"></i></button><button type="button" class="btn btn-link btn-icon btn-sm" title="Delete" aria-label="Delete Physics II"><i data-pix="t/delete"></i></button></td>
       </tr>
       <tr class="table-active">
         <td class="table-select"><div class="form-check"><input class="form-check-input" type="checkbox" id="tsel-2" aria-label="Select Chemistry lab" checked></div></td>
         <th scope="row">Chemistry lab</th><td>Sciences</td><td class="text-end">71</td>
-        <td><span class="badge badge-soft badge-dot rounded-pill text-bg-warning">Draft</span></td>
+        <td><span class="badge badge-soft rounded-pill text-bg-warning">Draft</span></td>
         <td class="table-actions"><button type="button" class="btn btn-link btn-icon btn-sm" title="Edit" aria-label="Edit Chemistry lab"><i data-pix="t/edit"></i></button><button type="button" class="btn btn-link btn-icon btn-sm" title="Hide" aria-label="Hide Chemistry lab"><i data-pix="t/hide"></i></button><button type="button" class="btn btn-link btn-icon btn-sm" title="Delete" aria-label="Delete Chemistry lab"><i data-pix="t/delete"></i></button></td>
       </tr>
       <tr>
         <td class="table-select"><div class="form-check"><input class="form-check-input" type="checkbox" id="tsel-3" aria-label="Select World history"></div></td>
         <th scope="row">World history</th><td>Humanities</td><td class="text-end">156</td>
-        <td><span class="badge badge-soft badge-dot rounded-pill text-bg-secondary">Closed</span></td>
+        <td><span class="badge badge-soft rounded-pill text-bg-secondary">Closed</span></td>
         <td class="table-actions"><button type="button" class="btn btn-link btn-icon btn-sm" title="Edit" aria-label="Edit World history"><i data-pix="t/edit"></i></button><button type="button" class="btn btn-link btn-icon btn-sm" title="Hide" aria-label="Hide World history"><i data-pix="t/hide"></i></button><button type="button" class="btn btn-link btn-icon btn-sm" title="Delete" aria-label="Delete World history"><i data-pix="t/delete"></i></button></td>
       </tr>
       </tbody>
@@ -53,8 +53,8 @@
   </div>
   <div class="table-foot">
     <div data-region="pager" class="d-flex flex-wrap align-items-center justify-content-between gap-3 py-1">
-      <div class="d-flex align-items-center gap-2"><label class="mb-0" for="tsel-size">Rows per page</label><select class="form-select form-select-sm" id="tsel-size"><option>10</option><option selected>20</option><option>50</option></select></div>
-      <div class="d-flex flex-wrap align-items-center gap-3"><span class="text-nowrap"><b>1–4</b> of 4</span><div class="btn-group" role="group" aria-label="Pages"><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" aria-label="Previous page" disabled><i data-pix="i/previous"></i></button><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" aria-label="Next page" disabled><i data-pix="i/next"></i></button></div></div>
+      <div class="d-flex align-items-center gap-2"><label class="mb-0" for="tsel-size">Rows per page</label><select class="form-select form-select-sm" id="tsel-size"><option value="0" selected>All</option></select></div>
+      <div class="d-flex flex-wrap align-items-center gap-3"><span class="text-nowrap"><b>1–4</b> of 4</span><div class="btn-group" role="group" aria-label="Pages"><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="First page" aria-label="First page"><i data-pix="t/angles-left" data-pix-v41="t/left"></i></button><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="Previous page" aria-label="Previous page"><i data-pix="i/previous"></i></button><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="Next page" aria-label="Next page"><i data-pix="i/next"></i></button><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="Last page" aria-label="Last page"><i data-pix="t/angles-right" data-pix-v41="t/right"></i></button></div></div>
     </div>
   </div>
 </div>

@@ -177,11 +177,11 @@
 .ds-v-scope [data-region="search"] form .form-control { flex: 1; min-width: 0; padding: .5rem 0; border: 0; background: none; box-shadow: none; font-size: 1.0625rem; }
 .ds-v-scope [data-region="search"] kbd { padding: .1rem .4rem; border: 1px solid var(--dd-hairline); border-radius: .375rem; background-color: var(--dd-surface); color: var(--dd-muted); font: 500 .6875rem/1.4 var(--bs-font-monospace, monospace); box-shadow: none; }
 
-/* the buttons of a pager are one group of small icon buttons: square-ish, joined, the ends rounded (the pager of Filebank) */
 .ds-v-scope [data-region="pager"] .text-nowrap small { color: var(--dd-muted); }
 
-/* Buttons that have a border are never stuck together: a group of icon buttons (the arrows of a pager) keeps a gap between its buttons, each
- * with the shape of an icon button. Only borderless buttons (plain icon buttons, a segmented control) may touch. */
+/* Buttons that have a border are never stuck together: a group of icon buttons keeps a gap between its buttons, each a rounded square with
+ * the radius of its size. The arrows of a pager are such a group: first, previous, next and last (only previous and next on a short list),
+ * small outline icon buttons. Only borderless buttons (plain icon buttons, a segmented control) may touch. */
 .ds-v-scope .btn-group:has(> .btn-icon) { gap: .25rem; }
 .ds-v-scope .btn-group:has(> .btn-icon) > .btn.btn-icon { margin-left: 0; border-radius: var(--dd-radius-icon); }
 .ds-v-scope .btn-group:has(> .btn-icon.btn-sm) > .btn.btn-icon { border-radius: var(--dd-radius-icon-sm); }

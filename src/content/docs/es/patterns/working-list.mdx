@@ -18,7 +18,7 @@ La pantalla más repetida de un plugin es una lista sobre la que se trabaja: cur
 ## Anatomía
 
 1. **Cabecera de página** (`data-region="page-header"`): dónde estás, el título con su contexto y la acción principal de la página.
-2. **Tarjeta con la lista**: la **barra de herramientas** (`data-region="filters"`), la **tabla** en su caja (`data-region="tablewrap"`) y, debajo, el **paginador** (`data-region="foot"`).
+2. **Tarjeta con la lista**: la **barra de herramientas** (`data-region="filters"`), la **tabla** en su caja (`data-region="tablewrap"`) y, debajo, el **paginador** (`data-region="foot"`): filas por página, el rango y las cuatro flechas (primera, anterior, siguiente, última), botones de icono pequeños de contorno sobre cuadrados redondeados.
 3. **Barra de herramientas**: la búsqueda al principio; al final, los **chips de filtro** (`btn-sm btn-outline-secondary rounded-pill`), cuando son el único filtro, y el botón que quita todos los filtros (`data-action="clearfilters"`). Una lista con menús de filtro lleva menús en lugar de chips (consulta [buscar y filtrar](../search-filter/)).
 4. **Acciones de una fila**, siempre visibles, al final de la fila.
 
@@ -40,7 +40,7 @@ La búsqueda, los chips y el botón que los quita van justo encima de la tarjeta
 | Pestañas y barra (barra fuera) | 1,5 rem |
 | Barra de herramientas y tabla | 0 dentro de la tarjeta, una línea fina las separa; 1 rem fuera de ella |
 | Tabla y paginador | 0, dentro de la misma tarjeta: la línea de la última fila y la del paginador caen en el mismo píxel |
-| Celdas | 0,75 rem arriba y abajo, 1 rem a los lados |
+| Celdas | 0,8125 rem (13 px) arriba y abajo, 1 rem a los lados |
 | Acciones de fila | 2 px entre botones de icono |
 
 La tarjeta ocupa todo el ancho de la columna. Las columnas las fija la tabla, nunca lo que contienen sus filas: un `<colgroup>` dice qué contiene cada columna y la tabla da a cada tipo su ancho (consulta [tablas](../../bootstrap/tables/)), así una búsqueda, un filtro, otra página o el esqueleto nunca las mueven.

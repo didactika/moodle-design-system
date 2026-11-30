@@ -1,7 +1,7 @@
 /* ================================================================== Didactika theme
  * What the Didactika theme adds on top of the design system. The design system is what the plugins we publish for the community apply, so it
  * stays close to Moodle: sober shapes, the colours and the font of the site. Everything that would not fit a Moodle site lives here and is
- * only drawn while the theme is on: a new typeface (Inter), pill buttons in the chrome of tables and toolbars, softer and larger surfaces, a
+ * only drawn while the theme is on: a new typeface (Inter), pill buttons in the chrome of lists, softer and larger surfaces, a
  * gradient, tinted elevation and motion in the manner of Material. It is scoped to the theme and to its version, so another version can be offered later.
  */
 
@@ -35,7 +35,8 @@ html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .btn { --bs-btn-font-
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .btn-primary:not(.btn-tonal):not(:disabled):not(.disabled) { border-color: transparent; background-image: var(--dd-gradient); }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .btn-primary:not(.btn-tonal):not(:disabled):not(.disabled):hover { filter: brightness(.94); }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .progress-bar:not([class*="bg-"]):not(.progress-bar-striped) { background-image: var(--dd-gradient); }
-html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .card-hover:hover { background-image: var(--dd-gradient-soft); }
+html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .card-hover { transition: transform var(--dd-ease), box-shadow var(--dd-ease), border-color var(--dd-ease); }
+html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .card-hover:hover { background-image: var(--dd-gradient-soft); transform: translateY(-1px); }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope :is(.navbar.bg-primary, .navbar-dark.bg-primary) { background-image: var(--dd-gradient); }
 
 /* ---- fields: a soft inner shadow, a tint on hover and a halo on focus */
@@ -50,23 +51,23 @@ html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .modal-content { bord
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .modal-footer { padding-top: 1rem; }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .dropdown-menu { border-color: transparent; box-shadow: var(--dd-shadow-md); }
 
-/* ---- motion: a ripple from the point of the click (src/scripts/ripple.ts) and a small lift on hover */
+/* ---- motion: a ripple from the point of the click (src/scripts/ripple.ts) and a one-pixel lift on hover (filled buttons and cards that are links) */
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope :is(.btn, .page-link, .nav-search-toggle) { position: relative; transition: background-color var(--dd-ease), border-color var(--dd-ease), color var(--dd-ease), box-shadow .2s cubic-bezier(.2, 0, 0, 1), transform .12s cubic-bezier(.2, 0, 0, 1); }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .btn:is(.btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning, .btn-info, .btn-dark):not(.btn-tonal):not(:disabled):not(.disabled):hover { transform: translateY(-1px); box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--dd-c) 55%, transparent); }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope [data-region="ripple-host"] { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope [data-region="ripple"] { position: absolute; border-radius: 50%; background: currentColor; opacity: .26; transform: scale(0); animation: dd-ripple .6s cubic-bezier(.2, 0, 0, 1) forwards; pointer-events: none; }
 @keyframes dd-ripple { to { transform: scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope :is(.btn, .page-link) { transition: none; transform: none !important; }
+  html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope :is(.btn, .page-link, .card-hover) { transition: none; transform: none !important; }
 }
 
-/* icon buttons grow a little when the pointer is over them, and the plain one shows its tinted circle */
+/* icon buttons grow a little when the pointer is over them, and the plain one shows its tinted rounded square */
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .btn-icon:not(:disabled):not(.disabled):hover { transform: scale(1.08); }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .btn.btn-link.btn-icon:hover { background-color: color-mix(in srgb, var(--dd-primary) 12%, transparent); color: var(--dd-primary-ink); }
 
-/* ---- pills only where the design asks for them: the buttons of a table, a toolbar, a pager and the filters of a component. Forms, dialogs and
- * the rest keep the 8 px radius of the system. */
-html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope :is(.table-actions, .table-toolbar, .table-foot, [data-region="pager"], [data-region="page-header"], [data-region="search"], [data-region="floatbar"]) .btn:not(.btn-icon) { border-radius: 999px; }
+/* ---- pills in all the chrome of a list: the actions of a table, the toolbar, the foot of the table, the pager, the search and the floating bar.
+ * The page header, forms, dialogs and the rest keep the 8 px radius of the system. */
+html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope :is(.table-actions, .table-toolbar, .table-foot, [data-region="pager"], [data-region="search"], [data-region="floatbar"]) .btn:not(.btn-icon) { border-radius: 999px; }
 html[data-brand="1"][data-theme-version="0.1"] .ds-v-scope .btn-group > .btn-primary:not(.btn-tonal):not(:disabled):not(.disabled) { background-image: none; }
 
 /* ---- the tip: a little rounder, with a tinted shadow and a short entrance */

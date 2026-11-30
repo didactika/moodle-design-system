@@ -32,3 +32,12 @@ Moodle 5.3 trae un sistema de diseño propio, un conjunto de componentes con el 
 - En Moodle 5.3, donde una página muestra una de estas partes, escribe el marcado `mds-`; el sistema de diseño no lo restiliza.
 - En Moodle 4.x no hay clases `mds-`: usa el componente de Bootstrap del mismo nombre, que documenta el resto de esta referencia.
 - Nunca mezcles ambos en la misma pantalla: las versiones 4.x y 5.x de un plugin pueden diferir en el marcado y compartir el aspecto.
+
+## Sin tocar el marcado de Moodle
+
+Un plugin aplica el sistema de diseño con CSS sobre las clases de Bootstrap y las de los formularios de Moodle (`.mform`, `.form-control`, `.form-select`, `.form-check-input`), limitado a su propio contenido: un contenedor del plugin alrededor de lo que dibuja (un formulario que muestra, un diálogo que abre) o el id del body de sus propias páginas. Así los campos, selects, casillas y radios de un formulario de Moodle, de una página de ajustes del plugin o del formulario de una actividad toman el aspecto del sistema mientras Moodle los sigue dibujando.
+
+- Ningún script mueve, sustituye, oculta ni rehace un elemento que dibuja Moodle (el nombre de una actividad, su menú, su finalización, un campo de un formulario, un select): una actualización de Moodle puede cambiar ese marcado y el plugin se rompe con él.
+- Ningún estilo alcanza marcado de Moodle fuera del plugin (la página del curso, el menú de acciones de una actividad, `.activity-item`, `.fitem`).
+- En su lugar se usa lo que Moodle ofrece por sus API: capacidades (Moodle omite lo que una persona no puede hacer), `hideIf` y `disabledIf` en un formulario, el contenido y el texto tras el enlace de una actividad (`cm_info::set_content`, `set_after_link`), y los callbacks y hooks de Moodle.
+- Un select nativo conserva su lista nativa; solo su estado cerrado toma el aspecto del sistema.

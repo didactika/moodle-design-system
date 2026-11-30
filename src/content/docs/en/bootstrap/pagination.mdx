@@ -36,7 +36,7 @@ Pagination lets the user move through the pages of a list or a table. It shows t
 
 ## Anatomy
 
-**The pagination of a list** is the one every plugin uses (it is the one of Delegate account): a row in the foot of the card with, on the left, the label **Rows per page** and a small select, and on the right the **range** ("21–40 of 312") and **two rounded-square icon buttons**, previous and next. A button that cannot be used is disabled, never hidden, so the row does not change width.
+**The pagination of a list** is the one every plugin uses (it is the one of Delegate account): a row in the foot of the card with, on the left, the label **Rows per page** and a small select, and on the right the **range** ("21–40 of 312") and **four arrows**: first, previous, next and last page. Each arrow is a small outline icon button (`btn btn-outline-secondary btn-sm btn-icon`), a rounded square with the icon Moodle gives it in each version, and the four make a group (`btn-group`) that keeps a gap between them. A short list, of two or three pages, may keep only previous and next. A button that cannot be used is disabled, never hidden, so the row does not change width.
 
 **Numbered pages** (`pagination`, `page-item`, `page-link`) are for the places where the user needs to jump to a given page of a short list, and for Moodle's own pages that already use them.
 
@@ -46,7 +46,7 @@ Pagination lets the user move through the pages of a list or a table. It shows t
 
 <Example title="Pagination of a list" src="pagination/list" />
 
-The first row is the full version, for lists of many rows. The second is the short version, for a list that only goes forward (a feed, a log that loads more). The third is the version with text, for a flow where only the next page matters.
+The first row is the default, for any list: rows per page, the range and the four arrows. The second is the variant for a short list (two or three pages): the same row with only previous and next. The third is the version with text, for a flow where only the next page matters.
 
 ### Numbered pages
 
@@ -89,7 +89,8 @@ The select always shows one of its options: when every row fits on the page, it 
 | Combination | Use it for |
 |---|---|
 | Numbered pages × few pages | Up to about nine pages: show them all, with previous and next. |
-| Pager of a list × many rows | Rows per page, the range ("21–40 of 312") and the four arrows. Under a table, inside the card that holds it. |
+| Pager of a list × many rows | Rows per page, the range ("21–40 of 312") and the four arrows (first, previous, next, last). Under a table, inside the card that holds it. This is the default. |
+| Pager of a list × short list | The same row with only previous and next, for a list of two or three pages. |
 | Previous / Next × stepper | Two buttons and "Page 3 of 16" for a flow where only the next page matters. |
 | Size | Small under a dense table, default elsewhere. |
 
@@ -99,7 +100,7 @@ The select always shows one of its options: when every row fits on the page, it 
 |---|---|
 | The pager says "21–40 of 312" instead of only numbering pages | People want to know how much there is, not which page number they are on. |
 | Rows per page is a select next to the count | The user can show more rows without leaving the list, and the choice sits where the count is. |
-| The arrows are a group of icon buttons | They line up with the rest of the buttons and are easy to hit. |
+| The arrows are a group of small icon buttons, apart by a gap, each a rounded square | They line up with the rest of the buttons, a border never touches another and each one is easy to hit. |
 | The current page is filled, the others are plain | There is one clear "you are here". |
 
 ## Classes
@@ -110,7 +111,7 @@ The select always shows one of its options: when every row fits on the page, it 
 | `pagination-sm`, `pagination-lg` | Smaller and larger |
 | `page-item`, `page-link` | An item and its link |
 | `active`, `disabled` | State of an item |
-| `data-region="pager"`, `form-select form-select-sm`, `btn btn-outline-secondary btn-icon` | The pagination of a list: rows per page, range and two arrows on rounded squares |
+| `data-region="pager"`, `form-select form-select-sm`, `btn-group`, `btn btn-outline-secondary btn-sm btn-icon` | The pagination of a list: rows per page, range and the four arrows (first, previous, next, last) on rounded squares |
 
 ## In this version
 
@@ -130,6 +131,8 @@ Bootstrap 4.6 compiles its colours into the classes, so a theme recolours the co
 
 Bootstrap 4.6 compiles its colours into the classes, so a theme recolours the component by rebuilding its stylesheet.
 
+Moodle 4.1 has no icon for the first and the last page (`t/angles-left`, `t/angles-right`): its pager uses `t/left` and `t/right` for them, and `i/previous` and `i/next` as the other versions.
+
 </Only>
 
 ## Accessibility
@@ -137,4 +140,4 @@ Bootstrap 4.6 compiles its colours into the classes, so a theme recolours the co
 - The wrapper is a `nav` with an `aria-label`.
 - The current page has `aria-current="page"`.
 - A disabled link has `aria-disabled="true"` and `tabindex="-1"`.
-- Previous and next have words or an `aria-label`, never only an arrow.
+- First, previous, next and last have words or an `aria-label` and a `title`, never only an arrow.

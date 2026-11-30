@@ -103,18 +103,18 @@ Bootstrap 5.3 guarda sus colores en variables CSS (`--bs-*`), así que un tema r
 
 <Only of="v45">
 
-Bootstrap 4.6 compila sus colores en las clases, así que un tema recolorea el componente recompilando su hoja de estilos. El `role` va en cada barra.
+Bootstrap 4.6 compila sus colores en las clases, así que un tema recolorea el componente recompilando su hoja de estilos. El `role` va en el riel, como en 5.3, así que un mismo marcado sirve para todas las versiones.
 
 </Only>
 
 <Only of="v41">
 
-Bootstrap 4.6 compila sus colores en las clases, así que un tema recolorea el componente recompilando su hoja de estilos. El `role` va en cada barra.
+Bootstrap 4.6 compila sus colores en las clases, así que un tema recolorea el componente recompilando su hoja de estilos. El `role` va en el riel, como en 5.3, así que un mismo marcado sirve para todas las versiones.
 
 </Only>
 
 ## Accesibilidad
 
-- `role="progressbar"` con `aria-valuenow`, `aria-valuemin`, `aria-valuemax` y un `aria-label`.
+- `role="progressbar"` en el riel (`progress`), con `aria-valuenow`, `aria-valuemin`, `aria-valuemax` y un `aria-label`; las barras de dentro no llevan rol. Una barra de varias partes da su total como valor y nombra las partes en `aria-valuetext`; en una barra de pasos la fila de segmentos es el riel.
 - El valor también se escribe como texto cuando importa.
 - Las rayas animadas respetan la preferencia de movimiento reducido.

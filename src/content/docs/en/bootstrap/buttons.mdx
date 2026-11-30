@@ -10,7 +10,7 @@ import Example from '../../../../components/Example.astro';
 import Matrix from '../../../../components/Matrix.astro';
 import Rule from '../../../../components/Rule.astro';
 
-A button starts an action. It is the same component in every plugin: the one of the theme, with its own classes, never redrawn by a plugin. Only the chrome of a list (the toolbar over a table) rounds its buttons, and it does so with a layer class, not by restyling `.btn`.
+A button starts an action. It is the same component in every plugin: the one of the theme, with its own classes, never redrawn by a plugin. The design system keeps this shape everywhere except in the filter chips; only the Didactika theme turns the buttons of the chrome of a list (the actions of a table, the toolbar, the foot of the table, the pager, the search and the floating bar) into pills, and the page header keeps the 8 px buttons.
 
 ## When to use it
 
@@ -82,7 +82,7 @@ Icons are written with the Moodle icon id (`{{#pix}}t/add, core{{/pix}}` in a te
 
 A button that holds only an icon is always a square with rounded corners (10 px radius; 8 px in `btn-sm`, 12 px in `btn-lg`), as wide as it is tall. A count on its corner (`badge-float`) tells how many things wait behind it; with no number the badge becomes a dot that only says something is new. The count never replaces the label of the button: it still has a title and an `aria-label` that include the number.
 
-<Example title="Round icon buttons with a count" src="buttons/counts" />
+<Example title="Icon buttons with a count" src="buttons/counts" />
 
 ## Tonal and plain buttons
 
@@ -123,7 +123,7 @@ Between the filled button and the outline there is a **tonal** one (`btn-tonal`)
 | <Only of="v53" inline>`d-grid gap-2`</Only><Only of="v45,v41" inline>`btn-block`</Only> | Full-width stack |
 | <Only of="v53" inline>`btn-close`</Only><Only of="v45,v41" inline>`close`</Only> | Close button inside alerts and modals, written by Moodle |
 | `btn-tonal` | A soft tint of the colour of the role instead of a filled background (Didactika) |
-| `btn-icon` | Round button that holds only an icon. Add `btn-sm` or `btn-lg` for the other sizes (Didactika) |
+| `btn-icon` | Rounded-square button that holds only an icon. Add `btn-sm` or `btn-lg` for the other sizes (Didactika) |
 
 ## In this version
 

@@ -7,11 +7,7 @@
         <button type="button" class="btn btn-link p-0" data-menu-clear title="Clear: Status" aria-label="Clear: Status"><i data-pix="e/cancel"></i></button>
       </span>
       <span class="d-inline-flex position-relative" data-region="select-filter">
-        <select class="form-select" aria-label="Group">
-          <option value="" hidden selected>All groups</option>
-          <option value="1">Group A</option>
-          <option value="2">Group B</option>
-        </select>
+        <button type="button" class="form-select" aria-haspopup="true" aria-expanded="false">All groups</button>
       </span>
       <span class="d-inline-flex position-relative" data-region="select-filter">
         <button type="button" class="form-select" aria-haspopup="true" aria-expanded="false">Grading date</button>
@@ -26,9 +22,9 @@
       <caption class="visually-hidden">Students</caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Group</th><th scope="col">Status</th><th scope="col">Grading date</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Ana Lopez</th><td>Group A</td><td><span class="badge badge-soft badge-dot rounded-pill text-bg-info">Pending</span></td><td>15/11/26, 12:22</td></tr>
-        <tr><th scope="row">Bruno Marti</th><td>Group B</td><td><span class="badge badge-soft badge-dot rounded-pill text-bg-info">Pending</span></td><td>15/11/26, 12:22</td></tr>
-        <tr><th scope="row">Carla Nunez</th><td>Group A</td><td><span class="badge badge-soft badge-dot rounded-pill text-bg-info">Pending</span></td><td>16/11/26, 09:10</td></tr>
+        <tr><th scope="row">Ana Lopez</th><td>Group A</td><td><span class="badge badge-soft rounded-pill text-bg-info">Pending</span></td><td>15/11/26, 12:22</td></tr>
+        <tr><th scope="row">Bruno Marti</th><td>Group B</td><td><span class="badge badge-soft rounded-pill text-bg-info">Pending</span></td><td>15/11/26, 12:22</td></tr>
+        <tr><th scope="row">Carla Nunez</th><td>Group A</td><td><span class="badge badge-soft rounded-pill text-bg-info">Pending</span></td><td>16/11/26, 09:10</td></tr>
       </tbody>
     </table>
   </div>
@@ -37,10 +33,7 @@
       <div class="d-flex align-items-center gap-2"><label class="mb-0" for="sf-size">Rows per page</label><select class="form-select form-select-sm" id="sf-size"><option value="0" selected>All</option></select></div>
       <div class="d-flex flex-wrap align-items-center gap-3">
         <span class="text-nowrap" role="status">1–3 of 3</span>
-        <div class="d-flex gap-1" style="display:flex;gap:.25rem">
-          <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" aria-label="Previous page" disabled><i data-pix="i/previous"></i></button>
-          <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" aria-label="Next page" disabled><i data-pix="i/next"></i></button>
-        </div>
+        <div class="btn-group" role="group" aria-label="Pages"><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="First page" aria-label="First page"><i data-pix="t/angles-left" data-pix-v41="t/left"></i></button><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="Previous page" aria-label="Previous page"><i data-pix="i/previous"></i></button><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="Next page" aria-label="Next page"><i data-pix="i/next"></i></button><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="Last page" aria-label="Last page"><i data-pix="t/angles-right" data-pix-v41="t/right"></i></button></div>
       </div>
     </div>
   </div>
