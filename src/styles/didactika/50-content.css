@@ -48,14 +48,23 @@
 }
 .ds-v-scope .table th, .ds-v-scope .table td { padding: .8125rem 1rem; border-color: var(--dd-hairline); vertical-align: middle; }
 .ds-v-scope .table-sm th, .ds-v-scope .table-sm td { padding: .5rem .75rem; }
-.ds-v-scope .table thead th { border-top: 0; border-bottom: 1px solid var(--dd-line); color: var(--dd-muted); font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+/* The line under the header is a line of the table, as the lines between the rows; the first row draws none above it (Bootstrap 4 draws the
+ * line of a cell above the cell), so the two never add up. */
+.ds-v-scope .table thead th { border-top: 0; border-bottom: 1px solid var(--dd-hairline); color: var(--dd-muted); font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.ds-v-scope .table tbody tr:first-child > * { border-top-width: 0; }
 .ds-v-scope .table tbody th { font-weight: 600; }
 .ds-v-scope .table-hover tbody tr:hover, .ds-v-scope .table-striped tbody tr:nth-of-type(odd), .ds-v-scope .table tbody tr.table-active { background-color: transparent; color: var(--dd-ink); }
 .ds-v-scope .table-hover tbody tr:hover > * { background-color: color-mix(in srgb, var(--dd-primary) 5%, var(--dd-surface)); }
 .ds-v-scope .table-striped tbody tr:nth-of-type(odd) > * { background-color: var(--dd-surface-2); }
 .ds-v-scope .table tbody tr.table-active > * { background-color: var(--dd-primary-soft); box-shadow: none; }
+/* The last row keeps its line, except in a table that closes its box: the box draws that line. The box of a list (tablewrap) keeps it, as its
+ * rows may leave room under them. */
 .ds-v-scope .table tbody tr:last-child > * { border-bottom: 1px solid var(--dd-hairline); }
+.ds-v-scope :is(.card, .table-responsive:not([data-region="tablewrap"])) > .table:last-child tbody tr:last-child > *,
+.ds-v-scope .card > .table-responsive:not([data-region="tablewrap"]):last-child > .table tbody tr:last-child > * { border-bottom-width: 0; }
 .ds-v-scope .table-responsive { border: 1px solid var(--dd-hairline); border-radius: var(--dd-radius-lg); }
+/* inside a card the card is the box: the table draws no second frame */
+.ds-v-scope .card > .table-responsive { border: 0; border-radius: 0; }
 .ds-v-scope caption { color: var(--dd-muted); }
 .ds-v-scope .table .table-select { width: 2.75rem; padding-right: 0; }
 .ds-v-scope .table .table-select .form-check { min-height: 0; margin: 0; padding-left: 0; }
@@ -66,17 +75,73 @@
 .ds-v-scope .table-toolbar-start, .ds-v-scope .table-toolbar-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .ds-v-scope .table-toolbar .form-control, .ds-v-scope .table-toolbar .input-group { max-width: 18rem; }
 .ds-v-scope .table-toolbar-selection { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-size: .875rem; font-weight: 600; }
-.ds-v-scope .table-foot { padding: .75rem 1rem; border-top: 1px solid var(--dd-hairline); }
+.ds-v-scope .table-foot { padding: .75rem 1rem; }
+
+/*
+ * The foot of a list (the pager) sits under a line of the table. It rises over the last pixel of the list, so when the last row reaches it
+ * the two lines fall on one pixel and read as one, never as a line twice as thick; it stays over the rows and the fixed first column.
+ */
+.ds-v-scope :is(.table-foot, [data-region="foot"]) { position: relative; z-index: 2; margin-top: -1px; border-top: 1px solid var(--dd-hairline); background-color: var(--dd-surface); }
+
+/*
+ * A card keeps its layers to itself (the fixed header, the fixed first column and the foot over the rows), so the controls Moodle fixes over
+ * the page, such as the button that opens the block drawer, always stay above it.
+ */
+.ds-v-scope .card { isolation: isolate; }
 
 /*
  * The box of a list (data-region="tablewrap"): the same height whatever it holds. With few rows there is room under them; with many it
- * scrolls inside, the header stays in view and the room of the scrollbar is kept, so the columns never move. With nothing to show, the
- * empty state with its icon takes the place of the table, at the same height.
+ * scrolls inside and the header stays in view. The room of the scrollbar is always kept (scrollbar-gutter), so the columns do not move when
+ * the rows outgrow the box. A row brought into view stops under the header. With nothing to show, the empty state with its icon takes the
+ * place of the table, at the same height.
  */
-.ds-v-scope { --dd-table-h: 34rem; }
-.ds-v-scope .table-responsive[data-region="tablewrap"], .ds-v-scope [data-region="tablewrap"] { block-size: var(--dd-table-h); overflow-y: auto; overscroll-behavior: contain; }
+.ds-v-scope { --dd-table-h: 34rem; --dd-table-min: 48rem; }
+.ds-v-scope .table-responsive[data-region="tablewrap"], .ds-v-scope [data-region="tablewrap"] { block-size: var(--dd-table-h); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scroll-padding-block-start: 3rem; }
+/* A collapsed border belongs to the table, not to the cell, so it stays behind when a fixed header or a fixed first column moves. With
+ * separate borders every line belongs to its cell and moves with it, in every browser. */
+.ds-v-scope [data-region="tablewrap"] .table { border-collapse: separate; border-spacing: 0; }
 .ds-v-scope [data-region="tablewrap"] thead th { position: sticky; inset-block-start: 0; z-index: 1; background-color: var(--dd-surface); }
 .ds-v-scope [data-region="tablewrap"] > [data-region="empty"] { display: grid; place-content: center; justify-items: center; min-block-size: 100%; }
+/* While a search, a filter or a page loads, the rows on show dim; the rows of a skeleton (aria-hidden) do not. */
+.ds-v-scope [data-region="tablewrap"] tbody tr { transition: opacity var(--dd-ease); }
+.ds-v-scope [data-region="tablewrap"][aria-busy="true"] tbody tr:not([aria-hidden="true"]) { opacity: .6; }
+
+/*
+ * Columns that do not move. A list with a <colgroup> sets its columns itself, not from what its rows hold (table-layout: fixed), so a
+ * search, a filter, another page or the skeleton of a loading list take the same columns and nothing moves when the rows arrive. Each
+ * <col> says what its column holds (data-column) and takes the width of that kind; the columns without one share what is left in equal
+ * parts. On a narrow screen the table keeps room for its columns (--dd-table-min) and scrolls sideways in its box. A header longer than
+ * its column ends with an ellipsis.
+ */
+.ds-v-scope [data-region="tablewrap"] .table:has(> colgroup) { table-layout: fixed; min-width: var(--dd-table-min); }
+.ds-v-scope [data-region="tablewrap"] .table:has(> colgroup) thead th { overflow: hidden; text-overflow: ellipsis; }
+.ds-v-scope .table col[data-column="name"] { width: 28%; }
+.ds-v-scope .table col[data-column="select"] { width: 2.75rem; }
+.ds-v-scope .table col[data-column="toggle"] { width: 5rem; }
+.ds-v-scope .table col[data-column="number"] { width: 7rem; }
+.ds-v-scope .table col[data-column="actions"] { width: 7.5rem; }
+.ds-v-scope .table col[data-column="status"] { width: 9rem; }
+.ds-v-scope .table col[data-column="date"] { width: 10rem; }
+.ds-v-scope .table col[data-column="progress"] { width: 10rem; }
+.ds-v-scope .table col[data-column="datetime"] { width: 13rem; }
+
+/*
+ * The skeleton of a list: rows as tall as the rows they stand for, drawn the same on Bootstrap 4, which has no placeholders. A bar takes the
+ * height of a line of text (1lh, whatever the line height of the theme); a name with a second line (its short name, in small text) holds its
+ * two bars in a column (d-flex flex-column), as the name does, and the second is a smaller bar on a line of small text (small); the actions are
+ * circles of the size of their buttons (btn-icon btn-sm). The rows are aria-hidden and the box says it is busy (aria-busy).
+ */
+.ds-v-scope [data-region="tablewrap"] tbody .placeholder { display: block; height: .875rem; min-height: 0; margin-block: calc((1lh - .875rem) / 2); border-radius: .375rem; background: linear-gradient(90deg, var(--dd-hairline) 0%, var(--dd-surface-3) 50%, var(--dd-hairline) 100%); background-size: 200% 100%; opacity: 1; cursor: default; animation: dd-shimmer 1.4s linear infinite; }
+.ds-v-scope [data-region="tablewrap"] tbody .flex-column > .placeholder + .placeholder { height: .625rem; margin-block: calc((1lh - .625rem) / 2); }
+/* a short name written as code keeps the line of its small text: the line of the code itself would make it taller than its bar */
+.ds-v-scope [data-region="tablewrap"] tbody code { line-height: 1; }
+.ds-v-scope [data-region="tablewrap"] tbody .table-actions .placeholder, .ds-v-scope [data-region="tablewrap"] tbody [data-column="actions"] .placeholder { display: inline-block; width: var(--dd-h-sm); height: var(--dd-h-sm); margin-block: 0; margin-inline-start: 0; border-radius: 50%; vertical-align: middle; }
+.ds-v-scope [data-region="tablewrap"] tbody :is(.table-actions, [data-column="actions"]) .placeholder + .placeholder { margin-inline-start: .125rem; }
+@keyframes dd-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-v-scope [data-region="tablewrap"] tbody .placeholder { animation: none; }
+  .ds-v-scope [data-region="tablewrap"] tbody tr { transition: none; }
+}
 .ds-v-scope .table-sort { display: inline-flex; align-items: center; gap: .375rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .ds-v-scope .table-sort:hover, .ds-v-scope .table-sort.ds-is-hover { color: var(--dd-ink); }
 .ds-v-scope th[aria-sort="ascending"] .table-sort, .ds-v-scope th[aria-sort="descending"] .table-sort { color: var(--dd-primary-ink, var(--dd-primary)); }
@@ -148,12 +213,11 @@
 
 /*
  * Narrow screens: the cells of a list keep one line and the table scrolls sideways inside its box, with its first column fixed so each
- * row keeps its name in view; tabs and chips keep one row that scrolls sideways.
+ * row keeps its name in view. A fixed first column never takes the whole width: a long name ends with an ellipsis. Tabs and chips are
+ * never hidden behind a sideways scroll: see the navigation and the forms.
  */
 @media (max-width: 767.98px) {
   .ds-v-scope .table-responsive .table th, .ds-v-scope .table-responsive .table td { white-space: nowrap; }
-  .ds-v-scope .table-responsive .table th:first-child, .ds-v-scope .table-responsive .table td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; background-color: var(--dd-surface); box-shadow: inset -1px 0 0 var(--dd-hairline); }
+  .ds-v-scope .table-responsive .table th:first-child, .ds-v-scope .table-responsive .table td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; background-color: var(--dd-surface); box-shadow: inset -1px 0 0 var(--dd-hairline); }
   .ds-v-scope .table-responsive .table thead th:first-child { z-index: 2; }
-  .ds-v-scope .nav-tabs, .ds-v-scope [role="group"]:has(> .btn.rounded-pill) { flex-wrap: nowrap; overflow-x: auto; }
-  .ds-v-scope .nav-tabs .nav-link, .ds-v-scope .btn.rounded-pill { flex: none; white-space: nowrap; }
 }

@@ -63,7 +63,14 @@ A sortable header is a button inside the `th`. Only one column is sorted at a ti
 
 ### The height of a list
 
-A table people work with keeps **one height** whatever it holds (`--dd-table-h`): the room the window leaves it from where it starts, less its pager, and at least 18 rem, so on a computer the filters, the table and the pager fit the window without scrolling the page. With few rows there is room under them; with many the table scrolls inside its box and the header stays in view. The line of every row reaches the end of the row, and the last row keeps its line under it. No room is kept for a scrollbar that is not there: when the rows outgrow the box and the scrollbar appears, the columns are measured again once. With nothing to show, the [empty state](../../didactika/empty-states/) with its icon takes the place of the table, at the same height, so the page does not jump while the person searches, filters or pages.
+A table people work with keeps **one height** whatever it holds (`--dd-table-h`): the room the window leaves it from where it starts, less its pager, and at least 18 rem, so on a computer the filters, the table and the pager fit the window without scrolling the page. With few rows there is room under them; with many the table scrolls inside its box and the header stays in view. With nothing to show, the [empty state](../../didactika/empty-states/) with its icon takes the place of the table, at the same height, so the page does not jump while the person searches, filters or pages.
+
+The lines of a list:
+
+- **The line under the header** is a line of the table, as thin and as light as the lines between the rows (`--dd-hairline`), and it moves with the header when the rows scroll under it. The table of a box uses separate borders (`border-collapse: separate; border-spacing: 0`): a collapsed border belongs to the table, not to the cell, and it stays behind when the header or the first column are fixed.
+- **The first row** draws no line above it; the header has already drawn it (Bootstrap 4 draws the line of a cell above the cell).
+- **The last row** keeps its line under it inside the box, also when the rows leave room under them. The **pager** (`data-region="foot"` or `table-foot`) has a line above it and rises one pixel over the list, so when the last row reaches it the two lines fall on one pixel and never read as a line twice as thick. A table without a pager that closes its card draws no line under its last row: the card draws it.
+- **The card** of a list keeps its layers to itself (`isolation: isolate`): the fixed header, the fixed first column and the pager stay above the rows, but never above the controls Moodle fixes over the page, such as the button that opens the block drawer.
 
 The box is the `table-responsive` of the table with `data-region="tablewrap"`; a list that is not a table (a list group of versions, of capabilities) uses the same attribute on its own box.
 
@@ -71,7 +78,34 @@ The box is the `table-responsive` of the table with `data-region="tablewrap"`; a
 
 ### Columns that do not move
 
-The columns of a list never move when a filter, a sort or another page changes its rows. The first time the table has rows, the width the browser gives each column is measured and kept (`table-layout: fixed` with the measured widths); every page after it uses the same widths, and they are measured again only when the box of the table changes width. A text longer than its column wraps between words, and a value that keeps one line ends with an ellipsis.
+The columns of a list never move when a search, a filter, a sort, another page or the skeleton of a loading list change its rows. The table sets them, not what its rows hold: a `<colgroup>` with one `<col>` per column says what each column holds (`data-column`) and the table gives each kind its width (`table-layout: fixed`). The columns without a kind share what is left in equal parts. The rows and the skeleton use the same `<colgroup>`, so nothing moves when the rows arrive, and the box always keeps the room of its scrollbar (`scrollbar-gutter: stable`), so the columns do not move when the rows outgrow it either.
+
+| `data-column` | Width | For |
+|---|---|---|
+| `name` | 28 % | The name that opens the row, with its short name under it |
+| `select` | 2.75 rem | The checkbox of a row |
+| `toggle` | 5 rem | A switch |
+| `number` | 7 rem | A count, a grade or a percentage, aligned to the end (`text-end`) |
+| `actions` | 7.5 rem | Up to three icon buttons (`table-actions`) |
+| `status` | 9 rem | A status badge |
+| `date` | 10 rem | A date ("12 Jan 2026", Moodle's `strftimedatemonthabbr`) |
+| `progress` | 10 rem | A progress bar with its percentage |
+| `datetime` | 13 rem | A date with its time ("12 Jan 2026, 14:30") |
+| (none) | The rest, in equal parts | Text of any length: a category, a person, an email |
+
+On a narrow screen the table keeps room for its columns (`--dd-table-min`, 48 rem) and scrolls sideways inside its box instead of squeezing them. 48 rem is enough for a name, one free column and three of a kind; a list with more columns raises `--dd-table-min` on its box, so each free column keeps about 8 rem (the widths of its kinds, plus 8 rem for each free column, divided by 0.72 for the name). A text longer than its column wraps between words; a name that keeps one line ends with an ellipsis (`text-truncate`, with the whole name in its `title`), and so does a header.
+
+A list whose columns are not known in advance (columns the user chooses) can measure them instead: the first time the table has rows, the width the browser gives each column is measured and kept, and measured again only when the box changes width.
+
+```html
+<table class="table">
+  <caption class="visually-hidden">Courses</caption>
+  <colgroup>
+    <col data-column="name"><col><col data-column="number"><col data-column="date"><col data-column="status"><col data-column="actions">
+  </colgroup>
+  …
+</table>
+```
 
 ### The details of a row
 
@@ -81,12 +115,12 @@ What a row has to explain (why a date, that a value is not saved yet, why there 
 
 | Combination | Use it for |
 |---|---|
-| Table × toolbar | Search and filters on the left, the main action on the right; the toolbar sits inside the same card as the table. |
+| Table × toolbar | Search and filters on the left, the main action on the right; the toolbar sits inside the same card as the table, or just above it when the list sits under tabs (see [a list people work with](../../patterns/working-list/)). |
 | Table × selection | A checkbox column; when rows are selected a bar shows how many and the actions that apply to them. |
 | Table × row actions | Icon buttons at the end of the row (edit, hide, delete), always visible, never hidden until hover. Each kind has a slot of its own, in one order for the whole list: a row that lacks an action keeps its slot empty (`btn btn-link btn-icon invisible`, `aria-hidden="true"`), so the actions of one kind make one column. |
 | Table × icon before the name | One slot of one width in every row, empty or not, so every name starts at one line. |
 | Table × pager | The pager of a list in the foot: rows per page, range and arrows. |
-| Table × status | A soft badge with a dot for the state of each row. |
+| Table × status | A soft badge for the status of each row (`badge badge-soft rounded-pill`); a dot (`badge-dot`) only for a state that is live (online, running). |
 | Compact × people | Small padding, an avatar with a name, a role in a badge and a thin progress bar. |
 
 ## What Didactika changes and why
@@ -114,7 +148,9 @@ What a row has to explain (why a date, that a value is not saved yet, why there 
 | `table-select` | The narrow column of the checkbox (Didactika) |
 | `table-actions` | The cell with the actions of a row (Didactika) |
 | `table-sort` | A sortable header (Didactika) |
-| `table-foot` | The foot of a table, for the pager (Didactika) |
+| `table-foot`, `data-region="foot"` | The foot of a table, for the pager (Didactika) |
+| `data-region="tablewrap"` | The box of a list: one height, a fixed header and the room of its scrollbar (Didactika) |
+| `col[data-column]` | The width of a column by what it holds (Didactika) |
 
 ## In this version
 

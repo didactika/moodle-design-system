@@ -268,6 +268,47 @@
 .ds-v-scope .btn.btn:is([class*="btn-outline-"]):is(.active, [aria-pressed="true"]), .ds-v-scope .btn-check:checked + .btn[class*="btn-outline-"] { border-color: var(--dd-c); background-color: var(--dd-c-soft-2); box-shadow: none; color: var(--dd-c-ink); font-weight: 700; }
 
 /*
+ * Filter chips (a pill that toggles, btn rounded-pill with aria-pressed). The count of a chip is a primary light badge. The chosen chip is
+ * primary light, as the icon box is: the soft tint behind the label, a border of the same tint and a heavier label; its count takes the
+ * grey of the counts of the tabs, so the choice never relies on colour alone. The chosen chip sets the role of its colour (--dd-c and its
+ * tones) to the primary, so any rule that paints a pressed or active button paints it the same; its selector weighs more than the pressed
+ * state of a button, which would paint it with the grey of btn-outline-secondary.
+ */
+.ds-v-scope .btn.rounded-pill[aria-pressed] > .badge { --dd-c: var(--dd-primary); background-color: var(--dd-c-soft-2) !important; color: var(--dd-c-ink) !important; }
+.ds-v-scope .btn.btn.btn.rounded-pill[aria-pressed]:is(.active, [aria-pressed="true"]):not(:disabled) {
+  --dd-c: var(--dd-primary);
+  --dd-c-soft: var(--dd-primary-soft);
+  --dd-c-soft-2: var(--dd-primary-soft-2);
+  --dd-c-ink: var(--dd-primary-ink);
+  border-color: var(--dd-c-soft-2);
+  background-color: var(--dd-c-soft-2);
+  box-shadow: none;
+  color: var(--dd-c-ink);
+  font-weight: 700;
+}
+.ds-v-scope .btn.btn.rounded-pill[aria-pressed]:is(.active, [aria-pressed="true"]) > .badge {
+  --dd-c: var(--dd-secondary);
+  --dd-c-soft-2: color-mix(in srgb, var(--dd-c) 36%, var(--dd-surface));
+  --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
+}
+
+/*
+ * The toolbar of a list with its chips (data-region="filters"): the search at its start; the chips and the button that clears them at its
+ * end; when its box has no room for both, the chips go to a second row, at its end. On a narrow screen the search takes its own row; under it the chips take the room left and wrap to a new line when they do not fit,
+ * so none is hidden, and the button that clears them keeps its place at the end, always in view.
+ */
+.ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) { flex-wrap: wrap; row-gap: .75rem; }
+.ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :first-child { flex: 1 1 14rem; min-width: 0; }
+.ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :last-child:not(:first-child) { margin-inline-start: auto; }
+@media (max-width: 575.98px) {
+  .ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :first-child { flex: 1 1 100%; }
+  .ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :last-child:not(:first-child) { flex: 1 1 100%; flex-wrap: nowrap; justify-content: space-between; min-width: 0; }
+  .ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) [data-action="clearfilters"] { align-self: flex-start; }
+  .ds-v-scope [data-region="filters"] [role="group"]:has(> .btn.rounded-pill) { flex: 1 1 auto; flex-wrap: wrap; min-width: 0; }
+  .ds-v-scope [data-region="filters"] div[role="search"] { max-width: none; }
+}
+
+/*
  * The search of a list : the magnifier inside a round field, at the start of the toolbar.
  */
 .ds-v-scope div[role="search"] { position: relative; flex: 1 1 16rem; max-width: 22rem; }

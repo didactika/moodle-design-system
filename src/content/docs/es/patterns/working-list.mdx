@@ -18,52 +18,67 @@ La pantalla más repetida de un plugin es una lista sobre la que se trabaja: cur
 ## Anatomía
 
 1. **Cabecera de página** (`data-region="page-header"`): dónde estás, el título con su contexto y la acción principal de la página.
-2. **Chips de filtro** (`btn-sm btn-outline-secondary rounded-pill`): los tres a seis filtros que se usan siempre, con sus cuentas.
-3. **Tarjeta con la tabla**: la **barra de herramientas** (búsqueda, acciones secundarias), la **tabla** y, debajo, el **paginador**.
+2. **Tarjeta con la lista**: la **barra de herramientas** (`data-region="filters"`), la **tabla** en su caja (`data-region="tablewrap"`) y, debajo, el **paginador** (`data-region="foot"`).
+3. **Barra de herramientas**: la búsqueda al principio; al final, los **chips de filtro** (`btn-sm btn-outline-secondary rounded-pill`), cuando son el único filtro, y el botón que quita todos los filtros (`data-action="clearfilters"`). Una lista con menús de filtro lleva menús en lugar de chips (consulta [buscar y filtrar](../search-filter/)).
 4. **Acciones de una fila**, siempre visibles, al final de la fila.
 
 <Example title="Una lista para trabajar" src="patterns/working-list" />
+
+## Variante: la barra fuera de la tarjeta
+
+La búsqueda, los chips y el botón que los quita van justo encima de la tarjeta, y la tarjeta empieza en los títulos de las columnas. La barra y la tarjeta van en un bloque (`data-region="list"`, `d-grid gap-3 mt-2`): 1 rem entre la barra y la tabla y 1,5 rem bajo las pestañas. El paginador sigue dentro de la tarjeta.
+
+Úsala cuando la lista está **bajo pestañas** (cada pestaña es una lista de otro tipo): la barra se lee como la herramienta de la pestaña y la tarjeta contiene solo la tabla. Deja la barra dentro de la tarjeta cuando la página tiene una sola lista, o cuando la tarjeta tiene algo más que la tabla (una cabecera, una barra de selección).
+
+<Example title="La barra fuera de la tarjeta, bajo pestañas" src="patterns/working-list-outside" />
 
 ## Disposición y espacios
 
 | Entre | Distancia |
 |---|---|
-| Cabecera y chips | 1 rem |
-| Chips y tarjeta | 1 rem |
-| Barra de herramientas y tabla | 0, una línea fina las separa |
-| Tabla y paginador | 0, dentro de la misma tarjeta |
+| Cabecera y tarjeta | 1 rem |
+| Pestañas y barra (barra fuera) | 1,5 rem |
+| Barra de herramientas y tabla | 0 dentro de la tarjeta, una línea fina las separa; 1 rem fuera de ella |
+| Tabla y paginador | 0, dentro de la misma tarjeta: la línea de la última fila y la del paginador caen en el mismo píxel |
 | Celdas | 0,75 rem arriba y abajo, 1 rem a los lados |
 | Acciones de fila | 2 px entre botones de icono |
 
-La tarjeta ocupa todo el ancho de la columna. La primera columna crece; los números y las acciones mantienen su ancho natural.
+La tarjeta ocupa todo el ancho de la columna. Las columnas las fija la tabla, nunca lo que contienen sus filas: un `<colgroup>` dice qué contiene cada columna y la tabla da a cada tipo su ancho (consulta [tablas](../../bootstrap/tables/)), así una búsqueda, un filtro, otra página o el esqueleto nunca las mueven.
 
 ## Comportamiento
 
 1. Escribir en la búsqueda acota la lista tras una pausa corta (unos 300 ms), nunca a cada tecla, y la cuenta de la cabecera cambia con ella.
-2. Un chip se aplica al instante y vuelve a la primera página. Varios chips de tipos distintos se combinan; los del mismo tipo se sustituyen.
+2. Un chip se aplica al instante y vuelve a la primera página. Las cuentas de los chips se calculan con la búsqueda aplicada, así un chip nunca promete filas que no hay.
 3. Pulsar una cabecera ordenable ordena por esa columna; pulsar de nuevo la invierte. Solo se ordena una columna a la vez y la flecha muestra cuál.
 4. Una fila se abre por su nombre; los botones de icono del final son las acciones rápidas (editar, ocultar). Una destructiva pide confirmación. Las acciones de un mismo tipo están siempre en el mismo sitio: mostrar y ocultar comparten un hueco, editar tiene el siguiente y eliminar el último; una fila sin alguna de ellas deja su hueco vacío, de modo que cada acción se encuentra en una columna.
 5. Cambiar las filas por página vuelve a la primera página.
-6. El estado de la lista (búsqueda, chips, orden, página) se guarda en la dirección, así un enlace o una recarga vuelven a la misma lista.
+6. El estado de la lista (pestaña, búsqueda, chips, orden, página) se guarda en la dirección, así un enlace o una recarga vuelven a la misma lista.
 
 ## Estados
 
 | Estado | Qué ve la persona |
 |---|---|
-| Cargando | La tabla mantiene su altura con filas de esqueleto; el paginador se oculta |
+| Cargando una pestaña o una sección | Filas de esqueleto al instante, en las columnas de la lista; el paginador se oculta |
+| Cargando tras una búsqueda, un filtro o una página | Las filas que hay se atenúan; filas de esqueleto solo si la respuesta tarda más de 300 ms, y entonces durante al menos 300 ms |
 | Vacía, la primera vez | El estado vacío de la primera vez, dentro de la tarjeta, con la acción que crea el primer elemento |
 | Vacía, tras una búsqueda o un filtro | El estado vacío de una búsqueda, con un botón que quita los filtros |
-| Error | Una alerta sobre la tabla que dice qué falló y un botón "Reintentar" |
+| Error | Una alerta en la tarjeta, donde estaban las filas, que dice qué falló y un botón "Reintentar" |
 | Sin permiso | Un estado vacío que dice quién puede ver la lista |
+
+Una fila de esqueleto mide lo mismo que la fila a la que sustituye y ocupa las mismas columnas, así nada se mueve cuando llegan las filas (consulta [estados](../states/)).
+
+<Example title="La misma lista cargando y cargada" src="patterns/working-list-loading" />
 
 ## Pantallas estrechas
 
-La tabla se desplaza hacia los lados dentro de su tarjeta; la primera columna sigue visible. La barra de herramientas se reparte en líneas: la búsqueda ocupa todo el ancho y las acciones van debajo. El paginador mantiene las flechas y quita "Filas por página".
+La tabla mantiene el espacio de sus columnas y se desplaza hacia los lados dentro de su tarjeta; la primera columna sigue visible. La búsqueda ocupa la primera fila de la barra; los chips van debajo y pasan a otra línea cuando no caben, y el botón que los quita se queda al final, siempre a la vista. Las pestañas se reparten el ancho de la fila (consulta [adaptable](../../foundations/responsive/)). El paginador mantiene las flechas y quita "Filas por página".
 
 ## Accesibilidad
 
 - La tabla tiene un título (visible u oculto) que la nombra, cada cabecera es un `th scope="col"` y la primera celda de una fila es un `th scope="row"`.
 - La columna ordenada lleva `aria-sort`; los controles de orden son botones.
+- Los chips son un `role="group"` con etiqueta; cada chip lleva `aria-pressed`.
+- Mientras carga, la caja de la tabla lleva `aria-busy="true"` y las filas de esqueleto son `aria-hidden`.
 - La cuenta y los resultados se anuncian en una región viva educada ("7 resultados").
 - Los botones de icono tienen título y un `aria-label` que nombra la fila ("Editar Álgebra I").
 
@@ -71,6 +86,7 @@ La tabla se desplaza hacia los lados dentro de su tarjeta; la primera columna si
 
 - [ ] Un botón relleno en toda la pantalla.
 - [ ] Existen todos los estados de arriba.
+- [ ] Las columnas no se mueven entre páginas, filtros y el esqueleto.
 - [ ] El estado de la lista está en la dirección.
 - [ ] Ordenar, filtrar y paginar funcionan solo con el teclado.
 - [ ] Una acción destructiva de fila pregunta antes.

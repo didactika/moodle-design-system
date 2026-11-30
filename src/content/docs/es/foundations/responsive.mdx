@@ -27,11 +27,11 @@ La disposición usa la rejilla y las utilidades de Bootstrap (`col-md-*`, `d-non
 <div class="ds-do-dont">
 <Rule kind="do" title="Úsalo">
 
-- Mantener toda la página dentro de la pantalla: solo una tabla, una fila de pestañas o una fila de chips se desplazan hacia los lados, dentro de su propia caja.
+- Mantener toda la página dentro de la pantalla: solo una tabla se desplaza hacia los lados, dentro de su propia caja.
 - Conservar el mismo orden de partes que en un escritorio: cabecera, barra, lista, paginador.
 - Dar a cada control al menos 36 px de alto y dejar 8 px entre los controles que se pulsan con el dedo.
 - Dejar que una barra se reparta en líneas: primero la búsqueda, después los menús; el botón que quita los filtros se queda arriba a la derecha.
-- Mantener las pestañas y los chips en una fila que se desplaza hacia los lados.
+- Mantener a la vista cada pestaña y cada chip: las pestañas se reparten el ancho de su fila, los chips pasan a otra línea.
 - Hacer flotar los popovers, los menús y las ayudas sobre la página; nunca ocupan sitio en una celda ni empujan el contenido.
 
 </Rule>
@@ -39,7 +39,7 @@ La disposición usa la rejilla y las utilidades de Bootstrap (`col-md-*`, `d-non
 
 - Ocultar una función en un teléfono; se mueve, nunca se quita.
 - Dejar que una celda parta una palabra o que una columna aplaste a las demás hasta que no se puedan leer.
-- Apilar pestañas o chips en varias filas.
+- Ocultar una pestaña o un chip tras un desplazamiento lateral sin barra: con un ratón no se llega.
 - Poner un ancho fijo a un campo, un menú o una tarjeta.
 - Abrir un diálogo más ancho que la pantalla; un diálogo ocupa todo el ancho por debajo de 576 px.
 
@@ -64,7 +64,12 @@ La búsqueda ocupa la primera fila y los menús de filtro pasan a las siguientes
 
 ## Cabeceras, pestañas y chips
 
-La cabecera de la página se apila: el título, después el contexto, después las acciones, que se reparten en líneas. Las pestañas y los chips mantienen una fila que se desplaza hacia los lados (`flex-wrap: nowrap; overflow-x: auto`), con la elegida a la vista.
+La cabecera de la página se apila: el título, después el contexto, después las acciones, que se reparten en líneas. Cada pestaña y cada chip se quedan a la vista, sin nada oculto tras un desplazamiento lateral al que un ratón no llega:
+
+- **Pestañas, por debajo de 576 px**: se reparten el ancho de su fila según lo que necesitan sus nombres, con menos espacio a los lados; un nombre (envuelto en un `<span>`) que no cabe pasa a dos líneas y su recuento sigue a su lado.
+- **Pestañas, por debajo de 400 px**: todas ponen el recuento bajo el nombre, por igual; se reparten el ancho a partes iguales y llevan su contenido abajo, así los recuentos quedan en una línea.
+- **Más de cuatro pestañas** no caben en un teléfono por mucho que se repartan la fila: las que no caben pasan a un menú **Más**, como hace la navegación secundaria de Moodle (`more-nav` con `core/moremenu`), que la gente ya conoce.
+- **Chips**: la búsqueda ocupa la primera fila de la barra; los chips van debajo y pasan a otra línea cuando no caben, y el botón que los quita se queda al final, siempre a la vista.
 
 ## Diálogos y elementos flotantes
 
@@ -75,5 +80,5 @@ Un diálogo ocupa todo el ancho por debajo de 576 px y se desplaza dentro de su 
 - [ ] La página no se desplaza hacia los lados a 360 px.
 - [ ] Cada tabla conserva su altura, se desplaza hacia los lados dentro de su caja y mantiene su primera columna a la vista.
 - [ ] Ninguna acción queda fuera de la pantalla sin una forma de alcanzarla.
-- [ ] Las pestañas y los chips mantienen una fila.
+- [ ] Cada pestaña y cada chip están a la vista a 320 px, sin desplazamiento lateral.
 - [ ] Abrir un popover no mueve nada.

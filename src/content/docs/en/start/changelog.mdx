@@ -10,10 +10,16 @@ The design system and the theme have their own versions, chosen in the bar at th
 ## Design system v0.1
 
 - Every list keeps one height and scrolls inside it, with the header in view and the room of the scrollbar kept; with nothing to show, its empty state with its icon takes that height.
+- The line under the fixed header of a list moves with it (separate borders) and is as light as the lines between the rows; the last row and the pager share one line, and the card of a list never covers the controls Moodle fixes over the page.
+- Columns that do not move: a `<colgroup>` gives each kind of column its width (name, select, toggle, number, actions, status, date, progress, datetime) for the rows and the skeleton alike.
+- Skeleton rows as tall as the rows: at once for a new tab or section; after 300 ms, and for at least 300 ms, for a search, a filter or a page, while the rows on show dim.
+- Filter chips in the toolbar of the list, primary light when chosen, with counts in primary light; the status of a row is a soft pill with no dot.
+- A list can take its toolbar outside its card, under tabs.
+- An element shown and hidden with `hidden` carries no `d-*` utility.
 - The rows per page offer only the sizes smaller than the list, and All: 12, 24, 48 and 96 as the list grows.
 - A select that filters does not offer its base state as an option, and once a value is chosen its arrow becomes a cross that clears it.
 - Search and filter: one menu for each filter beside the search, the button that clears them at the end of the row, and chips only when they are the only filter.
-- Narrow screens: the breakpoints of Bootstrap, tables that keep one line per cell and scroll sideways with their first column fixed, tabs and chips in one scrolling row, and popovers that float without moving anything.
+- Narrow screens: the breakpoints of Bootstrap, tables that keep one line per cell and scroll sideways with their first column fixed, tabs that share their row (with their counts under their names on a phone) and chips that wrap, never hidden behind a sideways scroll, and popovers that float without moving anything.
 - Buttons with Moodle's shape but flatter (8 px radius, 36 px tall), round icon-only buttons, tonal buttons and counters on the corner of an icon.
 - Fields, selects with their own list, checks, switches, range, input group, floating labels and validation.
 - Alerts, badges, progress with joined segments, toasts, tooltips, popovers and dialogs with their variants.

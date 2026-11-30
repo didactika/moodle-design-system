@@ -70,7 +70,8 @@
 .ds-v-scope [data-region="floatbar"].position-static { position: static; transform: none; }
 @media (max-width: 576px) { .ds-v-scope [data-region="floatbar"] { flex-wrap: wrap; justify-content: center; border-radius: var(--dd-radius-lg); } }
 
-/* ------------------------------------------------------------------ gaps (Bootstrap 4 has no gap utilities) */
+/* ------------------------------------------------------------------ gaps and grid (Bootstrap 4 has no gap utilities and no d-grid) */
+.ds-v-scope .d-grid { display: grid !important; }
 .ds-v-scope .gap-1 { gap: .25rem; }
 .ds-v-scope .gap-2 { gap: .5rem; }
 .ds-v-scope .gap-3 { gap: 1rem; }

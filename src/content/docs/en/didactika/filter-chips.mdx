@@ -31,7 +31,7 @@ A filter chip narrows a list with one press. A group of chips is a filter bar; a
 
 ## Anatomy
 
-A button (`btn btn-sm btn-outline-secondary rounded-pill`) with a **label**, an optional **count** (`badge rounded-pill`) and, once chosen (`aria-pressed="true"`, `active`), the tint of the primary colour. An applied filter is a `badge rounded-pill text-bg-primary` that holds a **remove button** (`btn btn-link btn-icon btn-sm p-0`). The group is a `d-flex flex-wrap gap-2` with `role="group"`.
+A button (`btn btn-sm btn-outline-secondary rounded-pill`, with `aria-pressed`) with a **label** and an optional **count** (`badge rounded-pill text-bg-primary`), which the chip draws primary light. Once chosen (`aria-pressed="true"`, `active`) the chip is primary light, as an icon box is: the soft tint of the primary behind the label, a border of the same tint and a heavier label; its count turns to the grey of the counts of the tabs. An applied filter is a `badge rounded-pill text-bg-primary` that holds a **remove button** (`btn btn-link btn-icon btn-sm p-0`). The group is a `d-flex flex-wrap gap-2` with `role="group"`.
 
 ## Variants and states
 
@@ -43,7 +43,8 @@ The bar of filters, the applied filters with their remove buttons, and the state
 
 | Combination | Use it for |
 |---|---|
-| Chips × list | The chips sit over the list and the list answers at once, with a pager under it. |
+| Chips × list | The chips sit in the toolbar of the list, after the search and before the button that clears every filter (`data-region="chips"` before `data-action="clearfilters"`); the list answers at once, with a pager under it. |
+| Chips × filter menus | Never in one toolbar: a list that needs filter menus has a menu for its status too (see [search and filter](../../patterns/search-filter/)). |
 | Applied × empty state | A filter with no results shows the empty state of a search and a way to clear the chips. |
 | Chips × search field | The field filters by text, the chips by kind; both show as applied filters. |
 
@@ -52,7 +53,8 @@ The bar of filters, the applied filters with their remove buttons, and the state
 | What it gives | Why it helps |
 |---|---|
 | A pill with a count | It is the one place in the system where a pill shape is the best fit: it reads as a switch and the count tells what will be left before pressing. |
-| The chosen chip changes tint, weight and count | Three signals, so it is clear without relying on colour. |
+| The chosen chip changes tint, weight and count | Three signals, so it is clear without relying on colour: primary light with a bold label, and its count turns from primary light to grey. |
+| The chosen chip sets the role of its colour to the primary | It redefines `--dd-c`, `--dd-c-soft`, `--dd-c-soft-2` and `--dd-c-ink`, so any rule that paints a pressed or active button paints it the same, never with the grey of `btn-outline-secondary`. Its selector weighs more than the pressed state of a button (`.btn.btn.btn.rounded-pill[aria-pressed]`): a plugin whose layer of states also paints `.active` buttons, and says it later, would turn it grey otherwise. |
 | Applied filters can be removed one by one | The user undoes a single decision instead of starting over. |
 
 ## Classes
@@ -61,7 +63,7 @@ The bar of filters, the applied filters with their remove buttons, and the state
 |---|---|
 | `d-flex flex-wrap align-items-center gap-2` | A group of chips, with `role="group"` and a label |
 | `btn btn-sm btn-outline-secondary rounded-pill` | A chip; `aria-pressed` and `active` when chosen |
-| `badge rounded-pill` | The number of results |
+| `badge rounded-pill text-bg-primary` | The number of results, primary light |
 | `badge rounded-pill text-bg-primary` | An applied filter |
 | `btn btn-link btn-icon btn-sm p-0` | The button that removes it |
 
@@ -70,3 +72,4 @@ The bar of filters, the applied filters with their remove buttons, and the state
 - `aria-pressed` on chips that toggle, with the group labelled by `aria-label` or a heading.
 - The remove button has a label that names the filter ("Remove Mathematics").
 - Announce the new number of results after a change.
+- On a narrow screen the chips wrap to a new line when they do not fit: none is hidden behind a sideways scroll.

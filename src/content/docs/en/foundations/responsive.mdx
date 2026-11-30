@@ -27,11 +27,11 @@ Layout uses the grid and the utilities of Bootstrap (`col-md-*`, `d-none d-md-ta
 <div class="ds-do-dont">
 <Rule kind="do" title="Do">
 
-- Keep the whole page inside the screen: only a table, a row of tabs or a row of chips scroll sideways, inside their own box.
+- Keep the whole page inside the screen: only a table scrolls sideways, inside its own box.
 - Keep the same order of parts as on a desktop: header, toolbar, list, pager.
 - Make every control at least 36 px tall and leave 8 px between controls a finger can press.
 - Let a toolbar wrap: the search first, then the menus; the button that clears the filters stays at the top right.
-- Keep tabs and chips on one row that scrolls sideways.
+- Keep every tab and every chip in view: tabs share the width of their row, chips wrap to a new line.
 - Float popovers, menus and tooltips over the page; they never take room in a cell or push content.
 
 </Rule>
@@ -39,7 +39,7 @@ Layout uses the grid and the utilities of Bootstrap (`col-md-*`, `d-none d-md-ta
 
 - Hide a function on a phone; move it, never remove it.
 - Let a cell break a word in pieces or a column squeeze the others until they cannot be read.
-- Pile tabs or chips in several rows.
+- Hide a tab or a chip behind a sideways scroll with no bar: a mouse cannot reach it.
 - Put a fixed width on a field, a menu or a card.
 - Open a dialog wider than the screen; a dialog takes the whole width under 576 px.
 
@@ -64,7 +64,12 @@ The search takes the first row and the filter menus wrap under it, each with its
 
 ## Headers, tabs and chips
 
-The page header stacks: the title, then the context, then the actions, which wrap. Tabs and chips keep one row that scrolls sideways (`flex-wrap: nowrap; overflow-x: auto`), with the chosen one in view.
+The page header stacks: the title, then the context, then the actions, which wrap. Every tab and every chip stays in view, with nothing hidden behind a sideways scroll a mouse cannot reach:
+
+- **Tabs, under 576 px**: they share the width of their row as their names need it, with less room at their sides; a name (wrapped in a `<span>`) that does not fit takes two lines and its count stays beside it.
+- **Tabs, under 400 px**: every tab puts its count under its name, all alike; the tabs share the width in equal parts and keep their content at the bottom, so the counts stand on one line.
+- **More than four tabs** do not fit on a phone however they share the row: the ones that do not fit go to a **More** menu, as Moodle's secondary navigation does (`more-nav` with `core/moremenu`), which people already know.
+- **Chips**: the search takes the first row of the toolbar; the chips go under it and wrap to a new line when they do not fit, and the button that clears them stays at the end, always in view.
 
 ## Dialogs and floating elements
 
@@ -75,5 +80,5 @@ A dialog takes the whole width under 576 px and scrolls inside its body. A popov
 - [ ] The page does not scroll sideways at 360 px.
 - [ ] Every table keeps its height, scrolls sideways inside its box and keeps its first column in view.
 - [ ] No action leaves the screen without a way to reach it.
-- [ ] Tabs and chips keep one row.
+- [ ] Every tab and every chip is in view at 320 px, with no sideways scroll.
 - [ ] Opening a popover moves nothing.

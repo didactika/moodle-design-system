@@ -13,7 +13,7 @@ People find things in two ways: by typing what they remember and by narrowing a 
 
 - The list is long enough that scrolling is not a way to find something (more than about twenty items).
 - Use only the search for a list with one obvious thing to type.
-- Use only [filter chips](../../didactika/filter-chips/) when the list has a single filter with two to four values and nothing else to narrow it (for example the activity types that are on or off). Chips are never mixed with filter menus in the same toolbar.
+- Use only [filter chips](../../didactika/filter-chips/) when the list has a single filter with two to four values and nothing else to narrow it (for example the activity types that are on or off). The chips then sit in the toolbar, after the search and before the button that clears every filter, which clears the search and the chosen chip at once. Chips are never mixed with filter menus in the same toolbar: a list that needs menus has a menu for its status too.
 
 ## Anatomy
 
@@ -67,7 +67,7 @@ The toolbar never breaks in two rows. The search shrinks down to its own room (1
 
 ## Narrow screens
 
-The search takes the whole width; the menus wrap below it; the clear button stays at the end of the first row.
+The search takes the whole width; the menus wrap below it; the clear button stays at the end of the first row. In a toolbar with chips the search takes the first row and the chips go under it, wrapping to a new line when they do not fit, with the clear button at the end, always in view.
 
 ## Accessibility
 

@@ -63,7 +63,14 @@ Una cabecera ordenable es un botón dentro del `th`. Solo una columna está orde
 
 ### La altura de una lista
 
-Una tabla con la que se trabaja conserva **una sola altura** contenga lo que contenga (`--dd-table-h`): el espacio que le deja la ventana desde donde empieza, menos su paginador, y al menos 18 rem, de modo que en un ordenador los filtros, la tabla y el paginador caben en la ventana sin desplazar la página. Con pocas filas queda espacio debajo; con muchas, la tabla se desplaza dentro de su caja y la cabecera se mantiene a la vista. La línea de cada fila llega hasta el final de la fila, y la última fila conserva su línea debajo. No se reserva espacio para una barra de desplazamiento que no está: cuando las filas superan la caja y aparece la barra, las columnas se vuelven a medir una vez. Sin nada que mostrar, el [estado vacío](../../didactika/empty-states/) con su icono ocupa el lugar de la tabla, con la misma altura, para que la página no salte mientras la persona busca, filtra o cambia de página.
+Una tabla con la que se trabaja conserva **una sola altura** contenga lo que contenga (`--dd-table-h`): el espacio que le deja la ventana desde donde empieza, menos su paginador, y al menos 18 rem, de modo que en un ordenador los filtros, la tabla y el paginador caben en la ventana sin desplazar la página. Con pocas filas queda espacio debajo; con muchas, la tabla se desplaza dentro de su caja y la cabecera se mantiene a la vista. Sin nada que mostrar, el [estado vacío](../../didactika/empty-states/) con su icono ocupa el lugar de la tabla, con la misma altura, para que la página no salte mientras la persona busca, filtra o cambia de página.
+
+Las líneas de una lista:
+
+- **La línea bajo la cabecera** es una línea de la tabla, tan fina y tan clara como las líneas entre filas (`--dd-hairline`), y se mueve con la cabecera cuando las filas se desplazan por debajo. La tabla de una caja usa bordes separados (`border-collapse: separate; border-spacing: 0`): un borde colapsado pertenece a la tabla, no a la celda, y se queda atrás cuando la cabecera o la primera columna están fijas.
+- **La primera fila** no dibuja línea encima; ya la ha dibujado la cabecera (Bootstrap 4 dibuja la línea de una celda encima de la celda).
+- **La última fila** conserva su línea debajo dentro de la caja, también cuando las filas dejan espacio debajo. El **paginador** (`data-region="foot"` o `table-foot`) tiene una línea encima y sube un píxel sobre la lista, así cuando la última fila llega a él las dos líneas caen en el mismo píxel y nunca se leen como una línea el doble de gruesa. Una tabla sin paginador que cierra su tarjeta no dibuja línea bajo su última fila: la dibuja la tarjeta.
+- **La tarjeta** de una lista guarda sus capas para sí (`isolation: isolate`): la cabecera fija, la primera columna fija y el paginador quedan sobre las filas, pero nunca sobre los controles que Moodle fija sobre la página, como el botón que abre el cajón de bloques.
 
 La caja es el `table-responsive` de la tabla con `data-region="tablewrap"`; una lista que no es una tabla (un grupo de versiones o de capacidades) usa el mismo atributo en su propia caja.
 
@@ -71,7 +78,34 @@ La caja es el `table-responsive` de la tabla con `data-region="tablewrap"`; una 
 
 ### Columnas que no se mueven
 
-Las columnas de una lista nunca se mueven cuando un filtro, un orden u otra página cambian sus filas. La primera vez que la tabla tiene filas, se mide y se conserva el ancho que el navegador da a cada columna (`table-layout: fixed` con los anchos medidos); todas las páginas siguientes usan los mismos anchos, que solo se vuelven a medir cuando la caja de la tabla cambia de ancho. Un texto más largo que su columna pasa a la línea siguiente entre palabras, y un valor que ocupa una sola línea termina con puntos suspensivos.
+Las columnas de una lista nunca se mueven cuando una búsqueda, un filtro, un orden, otra página o el esqueleto de una lista que carga cambian sus filas. Las fija la tabla, no lo que contienen sus filas: un `<colgroup>` con un `<col>` por columna dice qué contiene cada columna (`data-column`) y la tabla da a cada tipo su ancho (`table-layout: fixed`). Las columnas sin tipo se reparten a partes iguales lo que queda. Las filas y el esqueleto usan el mismo `<colgroup>`, así nada se mueve cuando llegan las filas, y la caja conserva siempre el espacio de su barra de desplazamiento (`scrollbar-gutter: stable`), así las columnas tampoco se mueven cuando las filas la superan.
+
+| `data-column` | Ancho | Para |
+|---|---|---|
+| `name` | 28 % | El nombre que abre la fila, con su nombre corto debajo |
+| `select` | 2,75 rem | La casilla de una fila |
+| `toggle` | 5 rem | Un interruptor |
+| `number` | 7 rem | Una cuenta, una nota o un porcentaje, alineado al final (`text-end`) |
+| `actions` | 7,5 rem | Hasta tres botones de icono (`table-actions`) |
+| `status` | 9 rem | Un badge de estado |
+| `date` | 10 rem | Una fecha ("12 ene 2026", `strftimedatemonthabbr` de Moodle) |
+| `progress` | 10 rem | Una barra de progreso con su porcentaje |
+| `datetime` | 13 rem | Una fecha con su hora ("12 ene 2026, 14:30") |
+| (ninguno) | El resto, a partes iguales | Texto de cualquier longitud: una categoría, una persona, un correo |
+
+En una pantalla estrecha la tabla mantiene el espacio de sus columnas (`--dd-table-min`, 48 rem) y se desplaza hacia los lados dentro de su caja en lugar de apretarlas. 48 rem bastan para un nombre, una columna libre y tres con tipo; una lista con más columnas sube `--dd-table-min` en su caja, así cada columna libre conserva unos 8 rem (los anchos de sus tipos, más 8 rem por cada columna libre, divididos entre 0,72 por el nombre). Un texto más largo que su columna pasa a la línea siguiente entre palabras; un nombre que ocupa una sola línea termina con puntos suspensivos (`text-truncate`, con el nombre completo en su `title`), y también una cabecera.
+
+Una lista cuyas columnas no se conocen de antemano (columnas que elige la persona) puede medirlas en su lugar: la primera vez que la tabla tiene filas se mide y se conserva el ancho que el navegador da a cada columna, y solo se vuelve a medir cuando la caja cambia de ancho.
+
+```html
+<table class="table">
+  <caption class="visually-hidden">Cursos</caption>
+  <colgroup>
+    <col data-column="name"><col><col data-column="number"><col data-column="date"><col data-column="status"><col data-column="actions">
+  </colgroup>
+  …
+</table>
+```
 
 ### El detalle de una fila
 
@@ -81,12 +115,12 @@ Lo que una fila tiene que explicar (por qué una fecha, que un valor aún no se 
 
 | Combinación | Para qué usarla |
 |---|---|
-| Tabla × barra de herramientas | Búsqueda y filtros a la izquierda, la acción principal a la derecha; la barra va dentro de la misma tarjeta que la tabla. |
+| Tabla × barra de herramientas | Búsqueda y filtros a la izquierda, la acción principal a la derecha; la barra va dentro de la misma tarjeta que la tabla, o justo encima cuando la lista está bajo pestañas (consulta [una lista para trabajar](../../patterns/working-list/)). |
 | Tabla × selección | Una columna de casillas; al seleccionar filas una barra muestra cuántas y las acciones que se les aplican. |
 | Tabla × acciones de fila | Botones de icono al final de la fila (editar, ocultar, eliminar), siempre visibles, nunca ocultos hasta pasar el ratón. Cada tipo tiene su hueco, en un mismo orden para toda la lista: una fila sin una acción deja su hueco vacío (`btn btn-link btn-icon invisible`, `aria-hidden="true"`), de modo que las acciones de un tipo forman una columna. |
 | Tabla × icono antes del nombre | Un hueco del mismo ancho en todas las filas, con icono o sin él, para que todos los nombres empiecen a la misma altura. |
 | Tabla × paginador | El paginador de una lista en el pie: filas por página, rango y flechas. |
-| Tabla × estado | Un badge suave con un punto para el estado de cada fila. |
+| Tabla × estado | Un badge suave para el estado de cada fila (`badge badge-soft rounded-pill`); un punto (`badge-dot`) solo para un estado en vivo (conectado, en curso). |
 | Compacta × personas | Poco relleno, un avatar con un nombre, un rol en un badge y una barra de progreso fina. |
 
 ## Qué cambia Didactika y por qué
@@ -114,7 +148,9 @@ Lo que una fila tiene que explicar (por qué una fecha, que un valor aún no se 
 | `table-select` | La columna estrecha de la casilla (Didactika) |
 | `table-actions` | La celda con las acciones de una fila (Didactika) |
 | `table-sort` | Una cabecera ordenable (Didactika) |
-| `table-foot` | El pie de una tabla, para el paginador (Didactika) |
+| `table-foot`, `data-region="foot"` | El pie de una tabla, para el paginador (Didactika) |
+| `data-region="tablewrap"` | La caja de una lista: una altura, la cabecera fija y el espacio de su barra (Didactika) |
+| `col[data-column]` | El ancho de una columna según lo que contiene (Didactika) |
 
 ## En esta versión
 
