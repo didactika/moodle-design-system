@@ -22,10 +22,11 @@
 
 /* tabs: drawn as Moodle draws its secondary navigation. Plain text; the open tab in the primary colour with a line under it, drawn as a
    shadow so it never moves the row. A tab never shows a frame, a ring, a halo or lines at its sides, neither when it is clicked nor
-   when it has the focus from the keyboard: the tab with the focus takes the grey line of a tab under the pointer. One row that scrolls
-   sideways only when it does not fit, with no scroll bar. Moodle paints a halo around a pressed tab with rules as heavy as these and
-   loaded later, which the row clips to two lines at its sides; the line and the outline of a tab are said with !important. */
-.ds-v-scope .nav-tabs:not(.more-nav) { flex-wrap: nowrap; gap: .25rem; overflow-x: auto; overflow-y: hidden; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--dd-hairline); scrollbar-width: none; }
+   when it has the focus from the keyboard: the tab with the focus takes the grey line of a tab under the pointer. One row; on a narrow
+   screen the tabs share its width (below), so none is hidden behind a sideways scroll a mouse cannot reach, and more than four tabs go
+   to the "More" menu of Moodle (.more-nav). Moodle paints a halo around a pressed tab with rules as heavy as these and loaded later, which
+   the row clips to two lines at its sides; the line and the outline of a tab are said with !important. */
+.ds-v-scope .nav-tabs:not(.more-nav) { flex-wrap: nowrap; gap: .25rem; overflow-x: auto; overflow-y: hidden; border-bottom: 0; background-color: transparent; box-shadow: inset 0 -1px 0 var(--dd-hairline); scrollbar-width: none; }
 .ds-v-scope .nav-tabs:not(.more-nav)::-webkit-scrollbar { display: none; }
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-item { flex: none; }
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-link { margin: 0; padding: .75rem 1rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--dd-muted); font-weight: 500; white-space: nowrap; }
@@ -34,6 +35,24 @@
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-link:is(:active, .ds-is-active):not(.active):not(.disabled) { background: none; }
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-link.active, .ds-v-scope .nav-tabs:not(.more-nav) .nav-link.active:is(:hover, :focus, :focus-visible, :active, .focus, .ds-is-focus), .ds-v-scope .nav-tabs:not(.more-nav) .nav-item.show .nav-link { outline: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: inset 0 -3px 0 var(--dd-primary) !important; color: var(--dd-primary-ink) !important; }
 .ds-v-scope .tab-content > .tab-pane { color: var(--dd-ink); }
+.ds-v-scope .nav-tabs:not(.more-nav) .nav-link > .badge { flex: none; }
+
+/* A narrow screen: every tab stays in view. The tabs share the width of the row as their names need it, with less room at their sides; a
+   name (wrapped in a <span>) that does not fit takes two lines while its count stays beside it. A tab never gets narrower than its longest
+   word, so two tabs never overlap; if the names still do not fit, the row scrolls with a thin bar in view, never a hidden one. Moodle paints
+   the row of tabs grey on a phone; here it keeps the line under it only. */
+@media (max-width: 575.98px) {
+  .ds-v-scope .nav-tabs:not(.more-nav) { overflow-x: auto; scrollbar-width: thin; }
+  .ds-v-scope .nav-tabs:not(.more-nav) .nav-item { flex: 1 1 auto; }
+  .ds-v-scope .nav-tabs:not(.more-nav) .nav-link { display: flex; align-items: center; justify-content: center; gap: .375rem; width: 100%; padding: .625rem .375rem; font-size: .875rem; line-height: 1.25; text-align: center; white-space: normal; }
+}
+/* A phone: there is no room for the names with their counts beside them. Every tab puts its count under its name, all alike, the tabs share
+   the width in equal parts, and each keeps its name and count at the bottom, so the counts stand on one line whether a name takes one line
+   or two. */
+@media (max-width: 399.98px) {
+  .ds-v-scope .nav-tabs:not(.more-nav) .nav-item { display: flex; flex: 1 1 0; }
+  .ds-v-scope .nav-tabs:not(.more-nav) .nav-link { flex: 1 1 auto; flex-direction: column; justify-content: flex-end; gap: .25rem; }
+}
 
 /* pills: the selected one is filled, the rest are quiet */
 .ds-v-scope .nav-pills:not(.more-nav) .nav-link.active, .ds-v-scope .nav-pills:not(.more-nav) .show > .nav-link { background-color: var(--dd-primary); color: #fff; box-shadow: var(--dd-shadow-sm); }

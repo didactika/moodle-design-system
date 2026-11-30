@@ -37,3 +37,4 @@ La accesibilidad es parte de cada componente, no una capa encima. Las páginas d
 4. Da a cada campo una etiqueta visible y enlaza la ayuda y el error con `aria-describedby`.
 5. Anuncia los cambios que ocurren sin recargar la página (un formulario guardado, una fila borrada) con una región viva.
 6. Prueba con el tema del sitio apagado y encendido, y en modo oscuro donde exista.
+7. Oculta con `hidden` solo lo que no lleva una utilidad de visualización (`d-flex`, `d-grid`...): Bootstrap las declara con `!important`, así un elemento oculto sigue a la vista, también para los lectores de pantalla. Pon la disposición en un hijo (consulta [estados](../../patterns/states/)).

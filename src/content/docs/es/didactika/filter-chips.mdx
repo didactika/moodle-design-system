@@ -31,7 +31,7 @@ Un chip de filtro acota una lista con una pulsación. Un grupo de chips es una b
 
 ## Anatomía
 
-Un botón (`btn btn-sm btn-outline-secondary rounded-pill`) con una **etiqueta**, un **recuento** opcional (`badge rounded-pill`) y, una vez elegido (`aria-pressed="true"`, `active`), el tinte del color primario. Un filtro aplicado es un `badge rounded-pill text-bg-primary` que contiene un **botón de quitar** (`btn btn-link btn-icon btn-sm p-0`). El grupo es un `d-flex flex-wrap gap-2` con `role="group"`.
+Un botón (`btn btn-sm btn-outline-secondary rounded-pill`, con `aria-pressed`) con una **etiqueta** y un **recuento** opcional (`badge rounded-pill text-bg-primary`), que el chip dibuja en primario claro. Una vez elegido (`aria-pressed="true"`, `active`) el chip es primario claro, como una caja de icono: el tinte suave del primario detrás de la etiqueta, un borde del mismo tinte y una etiqueta más gruesa; su recuento pasa al gris de los recuentos de las pestañas. Un filtro aplicado es un `badge rounded-pill text-bg-primary` que contiene un **botón de quitar** (`btn btn-link btn-icon btn-sm p-0`). El grupo es un `d-flex flex-wrap gap-2` con `role="group"`.
 
 ## Variantes y estados
 
@@ -43,7 +43,8 @@ La barra de filtros, los filtros aplicados con sus botones de quitar y los estad
 
 | Combinación | Para qué usarla |
 |---|---|
-| Chips × lista | Los chips van sobre la lista y la lista responde al instante, con un paginador debajo. |
+| Chips × lista | Los chips van en la barra de la lista, tras la búsqueda y antes del botón que quita todos los filtros (`data-region="chips"` antes de `data-action="clearfilters"`); la lista responde al instante, con un paginador debajo. |
+| Chips × menús de filtro | Nunca en una misma barra: una lista que necesita menús de filtro lleva también un menú para su estado (consulta [buscar y filtrar](../../patterns/search-filter/)). |
 | Aplicados × estado vacío | Un filtro sin resultados muestra el estado vacío de una búsqueda y una forma de quitar los chips. |
 | Chips × campo de búsqueda | El campo filtra por texto, los chips por tipo; ambos se muestran como filtros aplicados. |
 
@@ -52,7 +53,8 @@ La barra de filtros, los filtros aplicados con sus botones de quitar y los estad
 | Qué aporta | Por qué ayuda |
 |---|---|
 | Una píldora con cuenta | Es el único sitio del sistema donde la forma de píldora encaja mejor: se lee como un interruptor y la cuenta dice qué quedará antes de pulsar. |
-| El chip elegido cambia tinte, peso y cuenta | Tres señales, para que quede claro sin depender del color. |
+| El chip elegido cambia tinte, peso y cuenta | Tres señales, para que quede claro sin depender del color: primario claro con la etiqueta en negrita, y su cuenta pasa de primario claro a gris. |
+| El chip elegido fija el rol de su color en el primario | Redefine `--dd-c`, `--dd-c-soft`, `--dd-c-soft-2` y `--dd-c-ink`, así cualquier regla que pinta un botón pulsado o activo lo pinta igual, nunca con el gris de `btn-outline-secondary`. Su selector pesa más que el estado pulsado de un botón (`.btn.btn.btn.rounded-pill[aria-pressed]`): un plugin cuya capa de estados pinta también los botones `.active`, y lo dice después, lo volvería gris si no. |
 | Los filtros aplicados se quitan uno a uno | El usuario deshace una decisión en vez de empezar de cero. |
 
 ## Clases
@@ -61,7 +63,7 @@ La barra de filtros, los filtros aplicados con sus botones de quitar y los estad
 |---|---|
 | `d-flex flex-wrap align-items-center gap-2` | Un grupo de chips, con `role="group"` y una etiqueta |
 | `btn btn-sm btn-outline-secondary rounded-pill` | Un chip; `aria-pressed` y `active` cuando está elegido |
-| `badge rounded-pill` | El número de resultados |
+| `badge rounded-pill text-bg-primary` | El número de resultados, en primario claro |
 | `badge rounded-pill text-bg-primary` | Un filtro aplicado |
 | `btn btn-link btn-icon btn-sm p-0` | El botón que lo quita |
 
@@ -70,3 +72,4 @@ La barra de filtros, los filtros aplicados con sus botones de quitar y los estad
 - `aria-pressed` en los chips que se alternan, con el grupo etiquetado con `aria-label` o un encabezado.
 - El botón de quitar tiene una etiqueta que nombra el filtro ("Quitar Matemáticas").
 - Anuncia el nuevo número de resultados tras un cambio.
+- En una pantalla estrecha los chips pasan a otra línea cuando no caben: ninguno queda oculto tras un desplazamiento lateral.

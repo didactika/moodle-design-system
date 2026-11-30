@@ -1,18 +1,26 @@
 <div style="max-width:360px;--dd-table-h:18rem">
-  <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filter by status" style="flex-wrap:nowrap;overflow-x:auto">
-    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill active" aria-pressed="true" style="flex:none">All <span class="badge rounded-pill text-bg-secondary">5</span></button>
-    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false" style="flex:none">On <span class="badge rounded-pill text-bg-secondary">3</span></button>
-    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false" style="flex:none">Off <span class="badge rounded-pill text-bg-secondary">2</span></button>
+  <ul class="nav nav-tabs" aria-label="Autograder">
+    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#"><span>Activity types</span> <span class="badge rounded-pill text-bg-secondary">5</span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#"><span>Rules</span> <span class="badge rounded-pill text-bg-secondary">12</span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#"><span>Logs</span> <span class="badge rounded-pill text-bg-secondary">240</span></a></li>
+  </ul>
+  <div class="d-flex align-items-center justify-content-between gap-3" data-region="filters" style="margin-top:1.5rem">
+    <div class="d-flex align-items-center gap-2 flex-grow-1"><div class="position-relative" role="search"><i data-pix="a/search"></i><input class="form-control" type="search" placeholder="Search" aria-label="Search activity types"></div></div>
+    <div class="d-flex align-items-center gap-2 flex-shrink-0"><div class="d-flex align-items-center gap-2" role="group" aria-label="Filter by status">
+      <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill active" aria-pressed="true">All <span class="badge rounded-pill text-bg-primary">5</span></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">On <span class="badge rounded-pill text-bg-primary">3</span></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Off <span class="badge rounded-pill text-bg-primary">2</span></button>
+    </div><button type="button" class="btn btn-link btn-icon" data-action="clearfilters" title="Clear filters" aria-label="Clear filters" disabled><i data-pix="i/reload"></i></button></div>
   </div>
   <div class="card" style="margin-top:1rem">
-    <div class="table-responsive" data-region="tablewrap" style="border:0;border-radius:0">
+    <div class="table-responsive" data-region="tablewrap" >
       <table class="table mb-0">
         <caption class="visually-hidden">Activity types</caption>
         <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" class="text-end">Autograder</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Assignment<br><span class="small text-muted">Reads the hand-ins of students</span></th><td><span class="badge badge-soft badge-dot rounded-pill text-bg-success">On</span></td><td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Assignment"></div></td></tr>
-          <tr><th scope="row">Forum<br><span class="small text-muted">Reads the posts of students</span></th><td><span class="badge badge-soft badge-dot rounded-pill text-bg-success">On</span></td><td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Forum"></div></td></tr>
-          <tr><th scope="row">Workshop<br><span class="small text-muted">Follows the completion of the activity</span></th><td><span class="badge badge-soft badge-dot rounded-pill text-bg-secondary">Off</span></td><td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" aria-label="Workshop"></div></td></tr>
+          <tr><th scope="row">Assignment<br><span class="small text-muted">Reads the hand-ins of students</span></th><td><span class="badge badge-soft rounded-pill text-bg-success">On</span></td><td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Assignment"></div></td></tr>
+          <tr><th scope="row">Forum<br><span class="small text-muted">Reads the posts of students</span></th><td><span class="badge badge-soft rounded-pill text-bg-success">On</span></td><td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Forum"></div></td></tr>
+          <tr><th scope="row">Workshop<br><span class="small text-muted">Follows the completion of the activity</span></th><td><span class="badge badge-soft rounded-pill text-bg-secondary">Off</span></td><td class="text-end"><div class="form-check form-switch d-inline-block mb-0"><input class="form-check-input" type="checkbox" role="switch" aria-label="Workshop"></div></td></tr>
         </tbody>
       </table>
     </div>

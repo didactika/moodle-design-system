@@ -37,3 +37,4 @@ Accessibility is part of each component, not a layer on top. The pages of the co
 4. Give every field a visible label and tie the help and the error to it with `aria-describedby`.
 5. Announce changes that happen without a page load (a saved form, a deleted row) with a live region.
 6. Test with the theme of the site off and on, and in dark mode where it exists.
+7. Hide with `hidden` only what has no display utility (`d-flex`, `d-grid`...): Bootstrap says those with `!important`, so a hidden element stays on show, for screen readers too. Put the layout in a child (see [states](../../patterns/states/)).

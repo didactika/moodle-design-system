@@ -1,0 +1,41 @@
+<section class="d-grid gap-3" style="--dd-table-h:18rem">
+  <header data-region="page-header" class="d-flex flex-column gap-3 pb-3 border-bottom">
+    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+      <div><h1 class="h3 fw-bold mb-0">Courses</h1><p class="text-muted mb-0">6 courses in 4 categories</p></div>
+      <div class="d-flex flex-wrap align-items-center gap-2"><button type="button" class="btn btn-primary"><i data-pix="t/add"></i> New course</button></div>
+    </div>
+  </header>
+  <ul class="nav nav-tabs" aria-label="Catalogue">
+    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#"><span>Courses</span> <span class="badge rounded-pill text-bg-secondary">6</span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#"><span>Categories</span> <span class="badge rounded-pill text-bg-secondary">4</span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#"><span>Course templates</span> <span class="badge rounded-pill text-bg-secondary">12</span></a></li>
+  </ul>
+  <div class="d-grid gap-3 mt-2" data-region="list">
+    <div class="d-flex align-items-center justify-content-between gap-3" data-region="filters">
+      <div class="d-flex align-items-center gap-2 flex-grow-1"><div class="position-relative" role="search"><i data-pix="a/search"></i><input class="form-control" type="search" id="wo-q" placeholder="Search courses" aria-label="Search courses"></div></div>
+      <div class="d-flex align-items-center gap-2 flex-shrink-0"><div class="d-flex align-items-center gap-2" role="group" aria-label="Status">
+        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">All <span class="badge rounded-pill text-bg-primary">6</span></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill active" aria-pressed="true">Open <span class="badge rounded-pill text-bg-primary">3</span></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Draft <span class="badge rounded-pill text-bg-primary">2</span></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Closed <span class="badge rounded-pill text-bg-primary">1</span></button>
+      </div><button type="button" class="btn btn-link btn-icon" data-action="clearfilters" title="Clear filters" aria-label="Clear filters"><i data-pix="i/reload"></i></button></div>
+    </div>
+  <div class="card">
+    <div class="table-responsive" data-region="tablewrap">
+      <table class="table table-hover">
+        <caption class="visually-hidden">Courses</caption>
+        <colgroup><col data-column="name"><col><col data-column="date"><col data-column="status"><col data-column="actions"></colgroup>
+        <thead><tr><th scope="col">Course</th><th scope="col">Category</th><th scope="col">Starts</th><th scope="col">Status</th><th scope="col" class="table-actions"><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="d-flex flex-column"><a class="fw-bold text-truncate" href="#" title="Algebra I">Algebra I</a><span class="small text-muted text-truncate">ALG1</span></span></th><td>Mathematics</td><td>12 Jan 2026</td><td><span class="badge badge-soft rounded-pill text-bg-success">Open</span></td><td class="table-actions"><button type="button" class="btn btn-link btn-icon btn-sm" title="Hide" aria-label="Hide Algebra I"><i data-pix="t/hide"></i></button><button type="button" class="btn btn-link btn-icon btn-sm text-primary" title="Edit" aria-label="Edit Algebra I"><i data-pix="t/edit"></i></button><button type="button" class="btn btn-link btn-icon btn-sm text-danger" title="Delete" aria-label="Delete Algebra I"><i data-pix="t/delete"></i></button></td></tr>
+          <tr><th scope="row"><span class="d-flex flex-column"><a class="fw-bold text-truncate" href="#" title="Introduction to programming">Introduction to programming</a><span class="small text-muted text-truncate">PRG1</span></span></th><td>Computing</td><td>15 Sept 2025</td><td><span class="badge badge-soft rounded-pill text-bg-success">Open</span></td><td class="table-actions"><button type="button" class="btn btn-link btn-icon btn-sm" title="Hide" aria-label="Hide Introduction to programming"><i data-pix="t/hide"></i></button><button type="button" class="btn btn-link btn-icon btn-sm text-primary" title="Edit" aria-label="Edit Introduction to programming"><i data-pix="t/edit"></i></button><button type="button" class="btn btn-link btn-icon btn-sm text-danger" title="Delete" aria-label="Delete Introduction to programming"><i data-pix="t/delete"></i></button></td></tr>
+          <tr><th scope="row"><span class="d-flex flex-column"><a class="fw-bold text-truncate" href="#" title="Organic chemistry">Organic chemistry</a><span class="small text-muted text-truncate">CHE3</span></span></th><td>Sciences</td><td>3 Mar 2026</td><td><span class="badge badge-soft rounded-pill text-bg-success">Open</span></td><td class="table-actions"><button type="button" class="btn btn-link btn-icon btn-sm" title="Hide" aria-label="Hide Organic chemistry"><i data-pix="t/hide"></i></button><button type="button" class="btn btn-link btn-icon btn-sm text-primary" title="Edit" aria-label="Edit Organic chemistry"><i data-pix="t/edit"></i></button><button type="button" class="btn btn-link btn-icon btn-sm text-danger" title="Delete" aria-label="Delete Organic chemistry"><i data-pix="t/delete"></i></button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-foot" data-region="foot">
+      <div data-region="pager" class="d-flex flex-wrap align-items-center justify-content-between gap-3"><div class="d-flex align-items-center gap-2"><label for="wo-size">Rows per page</label><select class="form-select form-select-sm" id="wo-size"><option>All</option></select></div><div class="d-flex flex-wrap align-items-center gap-3"><span class="text-nowrap" role="status"><b>1–3</b> of 3</span><div class="d-flex gap-1"><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="Previous" aria-label="Previous"><i data-pix="t/left"></i></button><button type="button" class="btn btn-outline-secondary btn-sm btn-icon" disabled title="Next" aria-label="Next"><i data-pix="t/right"></i></button></div></div></div>
+    </div>
+  </div>
+  </div>
+</section>

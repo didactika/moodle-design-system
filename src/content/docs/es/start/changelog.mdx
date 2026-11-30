@@ -10,10 +10,16 @@ El sistema de diseño y el tema tienen sus propias versiones, que se eligen en l
 ## Sistema de diseño v0.1
 
 - Toda lista conserva una sola altura y se desplaza dentro de ella, con la cabecera a la vista y el espacio de la barra de desplazamiento reservado; sin nada que mostrar, su estado vacío con su icono ocupa esa altura.
+- La línea bajo la cabecera fija de una lista se mueve con ella (bordes separados) y es tan clara como las líneas entre filas; la última fila y el paginador comparten una línea, y la tarjeta de una lista nunca tapa los controles que Moodle fija sobre la página.
+- Columnas que no se mueven: un `<colgroup>` da a cada tipo de columna su ancho (name, select, toggle, number, actions, status, date, progress, datetime) para las filas y el esqueleto por igual.
+- Filas de esqueleto tan altas como las filas: al instante para una pestaña o sección nueva; tras 300 ms, y durante al menos 300 ms, para una búsqueda, un filtro o una página, mientras las filas que hay se atenúan.
+- Chips de filtro en la barra de la lista, primario claro cuando están elegidos, con recuentos en primario claro; el estado de una fila es una píldora suave sin punto.
+- Una lista puede llevar su barra fuera de la tarjeta, bajo pestañas.
+- Un elemento que se muestra y se oculta con `hidden` no lleva utilidades `d-*`.
 - Las filas por página ofrecen solo los tamaños menores que la lista, y Todos: 12, 24, 48 y 96 a medida que la lista crece.
 - Un select que filtra no ofrece su estado base como opción y, al elegir un valor, su flecha se convierte en una cruz que lo quita.
 - Búsqueda y filtros: un menú para cada filtro junto a la búsqueda, el botón que los quita al final de la fila, y chips solo cuando son el único filtro.
-- Pantallas estrechas: los puntos de corte de Bootstrap, tablas con una línea por celda que se desplazan hacia los lados con la primera columna fija, pestañas y chips en una fila desplazable, y popovers que flotan sin mover nada.
+- Pantallas estrechas: los puntos de corte de Bootstrap, tablas con una línea por celda que se desplazan hacia los lados con la primera columna fija, pestañas que se reparten su fila (con el recuento bajo el nombre en un teléfono) y chips que pasan a otra línea, nunca ocultos tras un desplazamiento lateral, y popovers que flotan sin mover nada.
 
 
 - Botones con la forma de Moodle pero más planos (radio de 8 px, 36 px de alto), botones de solo icono redondos, botones tonales y contadores en la esquina de un icono.
