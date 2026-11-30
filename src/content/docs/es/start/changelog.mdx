@@ -9,6 +9,7 @@ El sistema de diseño y el tema tienen sus propias versiones, que se eligen en l
 
 ## Sistema de diseño v1.0.0
 
+- Ningún botón se muestra desactivado porque la persona no pueda usarlo: una acción sin permiso o bloqueada por una regla no se dibuja (en una lista su hueco queda vacío), y el botón que quita los filtros solo aparece mientras algo acota la lista. Un select de un formulario de Moodle puede abrir la lista del sistema mientras el select nativo conserva su valor y sus eventos.
 - Los plugins aplican el sistema sin tocar el marcado de Moodle: CSS sobre las clases de Bootstrap y de los formularios de Moodle, limitado a su propio contenido, de modo que los campos, selects y casillas de un formulario de Moodle toman su aspecto; ningún script mueve ni sustituye lo que dibuja Moodle, y en su lugar se usa lo que Moodle ofrece por API (capacidades, `hideIf`, el contenido de una actividad, hooks).
 - Los botones de solo icono (`btn-icon`) son cuadrados redondeados en todas partes, entre ellos las flechas de un paginador; el círculo queda para las personas.
 - El paginador de una lista tiene cuatro flechas por defecto: primera, anterior, siguiente y última página, botones de icono pequeños de contorno con los iconos que Moodle da en cada versión (`t/angles-left`, `i/previous`, `i/next`, `t/angles-right`; `t/left` y `t/right` para la primera y la última página en 4.1). Anterior y siguiente solos son la variante para una lista corta.

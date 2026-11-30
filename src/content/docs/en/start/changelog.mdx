@@ -9,6 +9,7 @@ The design system and the theme have their own versions, chosen in the bar at th
 
 ## Design system v1.0.0
 
+- No button is shown disabled because the person cannot use it: an action without permission or locked by a rule is not drawn (its slot stays empty in a list), and the button that clears the filters only appears while something narrows the list. A select of a Moodle form may open the list of the system while the native select keeps its value and events.
 - Plugins apply the system without touching the markup of Moodle: CSS over the Bootstrap classes and the classes of Moodle forms, scoped to their own content, so the fields, selects and checks of a Moodle form take its look; no script moves or replaces what Moodle draws, and what Moodle offers by API (capabilities, `hideIf`, the content of an activity, hooks) is used instead.
 - Icon-only buttons (`btn-icon`) are rounded squares everywhere, the arrows of a pager among them; the circle is kept for people.
 - The pager of a list has four arrows by default: first, previous, next and last page, small outline icon buttons with the icons Moodle gives each version (`t/angles-left`, `i/previous`, `i/next`, `t/angles-right`; `t/left` and `t/right` for the first and the last page on 4.1). Previous and next alone are the variant for a short list.

@@ -40,4 +40,4 @@ Un plugin aplica el sistema de diseño con CSS sobre las clases de Bootstrap y l
 - Ningún script mueve, sustituye, oculta ni rehace un elemento que dibuja Moodle (el nombre de una actividad, su menú, su finalización, un campo de un formulario, un select): una actualización de Moodle puede cambiar ese marcado y el plugin se rompe con él.
 - Ningún estilo alcanza marcado de Moodle fuera del plugin (la página del curso, el menú de acciones de una actividad, `.activity-item`, `.fitem`).
 - En su lugar se usa lo que Moodle ofrece por sus API: capacidades (Moodle omite lo que una persona no puede hacer), `hideIf` y `disabledIf` en un formulario, el contenido y el texto tras el enlace de una actividad (`cm_info::set_content`, `set_after_link`), y los callbacks y hooks de Moodle.
-- Un select nativo conserva su lista nativa; solo su estado cerrado toma el aspecto del sistema.
+- Un select de un formulario de Moodle puede abrir la lista del sistema como mejora: el select nativo sigue en su sitio y conserva su valor, sus eventos y su validación, la lista del sistema solo se abre a su lado, y sin el script la lista nativa sigue funcionando.

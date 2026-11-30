@@ -50,7 +50,7 @@ The card is the whole width of the column. The columns are set by the table, nev
 1. Typing in the search narrows the list after a short pause (about 300 ms), never on every key press, and the count in the header changes with it.
 2. A chip applies at once and goes to the first page. The counts of the chips are counted with the search applied, so a chip never promises rows that are not there.
 3. Clicking a sortable header sorts by that column; the same click again reverses it. One column is sorted at a time and the arrow shows which.
-4. A row is opened by its name; the icon buttons at its end are the quick actions (edit, hide). A destructive one asks for confirmation. Actions of one kind are always in the same place: show and hide share one slot, edit has the next and delete the last; a row without one of them leaves its slot empty, so the eye finds each action in one column.
+4. A row is opened by its name; the icon buttons at its end are the quick actions (edit, hide). A destructive one asks for confirmation. Actions of one kind are always in the same place: show and hide share one slot, edit has the next and delete the last; a row without one of them leaves its slot empty, so the eye finds each action in one column. An action the person cannot do now (no permission, or a rule locks it) is not drawn and leaves its slot empty too; it is never shown disabled.
 5. Changing the rows per page goes back to the first page.
 6. The state of the list (tab, search, chips, sort, page) is kept in the address, so a link or a reload comes back to the same list.
 
