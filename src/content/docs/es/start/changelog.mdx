@@ -9,6 +9,7 @@ El sistema de diseño y el tema tienen sus propias versiones, que se eligen en l
 
 ## Sistema de diseño v0.1
 
+- Todo contenedor de icono es un cuadrado de esquinas redondeadas: los iconos de actividad recuperan su ficha en Moodle 4.5 y 5.3, teñida con el color de su propósito (los colores que Moodle 5.3 da a cada propósito, claros y oscuros; el color del tema más cercano en 4.5), y el cuadrado de 4.1 recibe las mismas esquinas. Las cajas de icono de alertas, diálogos y toasts también son cuadrados redondeados; el círculo queda para las personas y para los botones de solo icono.
 - Toda lista conserva una sola altura y se desplaza dentro de ella, con la cabecera a la vista y el espacio de la barra de desplazamiento reservado; sin nada que mostrar, su estado vacío con su icono ocupa esa altura.
 - La línea bajo la cabecera fija de una lista se mueve con ella (bordes separados) y es tan clara como las líneas entre filas; la última fila y el paginador comparten una línea, y la tarjeta de una lista nunca tapa los controles que Moodle fija sobre la página.
 - Columnas que no se mueven: un `<colgroup>` da a cada tipo de columna su ancho (name, select, toggle, number, actions, status, date, progress, datetime) para las filas y el esqueleto por igual.

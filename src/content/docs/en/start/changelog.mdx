@@ -9,6 +9,7 @@ The design system and the theme have their own versions, chosen in the bar at th
 
 ## Design system v0.1
 
+- Every icon container is a square with rounded corners: activity icons get back their tile on Moodle 4.5 and 5.3, tinted with the colour of their purpose (the colours Moodle 5.3 gives each purpose, light and dark; the closest colour of the theme on 4.5), and the square of 4.1 gets the same corners. The icon boxes of alerts, dialogs and toasts are rounded squares too; the circle is kept for people and for icon-only buttons.
 - Every list keeps one height and scrolls inside it, with the header in view and the room of the scrollbar kept; with nothing to show, its empty state with its icon takes that height.
 - The line under the fixed header of a list moves with it (separate borders) and is as light as the lines between the rows; the last row and the pager share one line, and the card of a list never covers the controls Moodle fixes over the page.
 - Columns that do not move: a `<colgroup>` gives each kind of column its width (name, select, toggle, number, actions, status, date, progress, datetime) for the rows and the skeleton alike.

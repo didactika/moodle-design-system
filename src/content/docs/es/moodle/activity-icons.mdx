@@ -1,0 +1,53 @@
+---
+title: Iconos de actividad
+summary: "El icono de una actividad o un recurso sobre su ficha: un cuadrado de esquinas redondeadas teñido con el color de su propósito, en tres tamaños."
+group: moodle
+order: 3
+---
+
+import Example from '../../../../components/Example.astro';
+
+Moodle dibuja el icono de cada actividad dentro de un contenedor (`activityiconcontainer`) que lleva el propósito de la actividad: administración, evaluación, colaboración, comunicación, contenido o contenido interactivo. Moodle 4.1 lo pinta en blanco sobre un cuadrado del color del propósito; 4.5 y 5.3 dibujan el icono de color y sin fondo. El sistema de diseño devuelve la ficha a 4.5 y 5.3: **un cuadrado de esquinas redondeadas teñido con el color del propósito**, con el icono en su color encima. En 4.1 el cuadrado conserva su color y recibe las mismas esquinas redondeadas.
+
+## Propósitos
+
+<Example title="Un icono por propósito" src="activity-icons/purposes" />
+
+| Propósito | Clase | De dónde sale el tinte |
+|---|---|---|
+| Administración | `administration` | Moodle 5.3: `--activityadministration`; 4.5: el color secundario del tema |
+| Evaluación | `assessment` | Moodle 5.3: `--activityassessment`; 4.5: el color de peligro |
+| Colaboración | `collaboration` | Moodle 5.3: `--activitycollaboration`; 4.5: el color primario |
+| Comunicación | `communication` | Moodle 5.3: `--activitycommunication`; 4.5: el color de aviso |
+| Contenido | `content` | Moodle 5.3: `--activitycontent`; 4.5: el color de información |
+| Contenido interactivo | `interactivecontent` | Moodle 5.3: `--activityinteractivecontent`; 4.5: el color de aviso |
+
+El tinte es el color del propósito mezclado con el fondo (12 %, 22 % en modo oscuro), así que el icono conserva su contraste. Moodle 5.3 da a cada propósito un color propio y otro para el modo oscuro, y la ficha los usa; 4.5 solo recolorea sus iconos, así que la ficha toma el color del tema más cercano. Un icono con marca propia (`isbranded`) trae sus colores y va sobre la superficie neutra.
+
+## Tamaños
+
+<Example title="Los tres tamaños y la ficha junto a un nombre" src="activity-icons/sizes" />
+
+| Clase | Ficha | Radio | Uso |
+|---|---|---|---|
+| `activityiconcontainer` | 52 px | 16 px | La página del curso, la cabecera de una actividad |
+| `small` | 42 px | 12 px | Filas de una lista de actividades o recursos |
+| `smaller` | 32 px | 8 px | Listas densas, menús |
+
+Moodle 4.1 mide 50 y 40 px, no tiene `smaller` y llama `interface` al contenido interactivo; la ficha toma de allí sus medidas y sus colores.
+
+## Reglas
+
+- **Todo contenedor de icono es un cuadrado de esquinas redondeadas**: la ficha de una actividad, la caja de icono (`icon-box`) de una tarjeta, un estado vacío, una alerta, un diálogo o un toast. El círculo queda para las personas (fotos e iniciales) y para los botones de solo icono.
+- La ficha lleva siempre el propósito de la actividad; sin él toma el color primario.
+- En una fila, la ficha va antes del nombre, con el mismo tamaño en todas las filas, para que los nombres se alineen.
+- La ficha es decoración: el nombre de la actividad está al lado o en su `title`, nunca solo en el icono.
+
+## Clases
+
+| Clase | Qué hace |
+|---|---|
+| `activityiconcontainer` | La ficha del icono, escrita por Moodle |
+| `administration` … `interactivecontent` | El propósito, que da el tinte |
+| `small`, `smaller` | Los otros tamaños |
+| `isbranded` | Un icono con sus propios colores, sobre la superficie neutra |
