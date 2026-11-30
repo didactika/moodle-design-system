@@ -45,7 +45,7 @@
   height: 2rem;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--dd-radius-icon-sm);
   background-color: transparent;
   background-position: center;
   background-size: .8125rem;
@@ -73,6 +73,14 @@
   width: 1em; height: 1em; margin: 0 !important; flex: none; line-height: 1; text-align: center;
 }
 .ds-v-scope :is(.btn, .page-link, .nav-link, .table-sort) { gap: .4375rem; }
+
+/* An icon in a line of text outside a flex box (a cell, a heading, a list item, a breadcrumb link, a label) sits on the middle of the text, not
+ * on its baseline: Moodle aligns it to the bottom of the line (text-bottom), which leaves it low next to the letters. The link of a breadcrumb
+ * with an icon centres both on one line. */
+.ds-v-scope :is(td, th, p, label, h1, h2, h3, h4, h5, h6, .card-title, .modal-title, .list-group-item, .alert) > .icon,
+.ds-v-scope :is(td, th, p, label, h1, h2, h3, h4, h5, h6, .card-title, .modal-title, .list-group-item, .alert) > i.fa { width: 1em; height: 1em; line-height: 1; vertical-align: -.125em; }
+.ds-v-scope .breadcrumb-item > a:has(> .icon) { display: inline-flex; align-items: center; gap: .375rem; }
+.ds-v-scope .breadcrumb-item > a > .icon { width: 1em; height: 1em; margin: 0 !important; flex: none; line-height: 1; }
 .ds-v-scope .btn > .icon:first-child:not(:only-child) { margin-inline-start: -.125rem !important; }
 .ds-v-scope .btn > .icon:last-child:not(:only-child) { margin-inline-end: -.125rem !important; }
 

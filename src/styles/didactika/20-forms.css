@@ -22,10 +22,10 @@
 }
 .ds-v-scope .btn-sm { min-height: var(--dd-h-sm); padding: .1875rem .75rem; border-radius: var(--dd-radius-btn); font-size: .8125rem; }
 .ds-v-scope .btn-lg { min-height: var(--dd-h-lg); padding: .375rem 1.5rem; border-radius: var(--dd-radius-btn); font-size: 1.0625rem; }
-/* a button that holds only an icon is always round, a circle as wide as it is tall; a counter (badge-float) can sit on its corner */
-.ds-v-scope .btn-icon { position: relative; flex: none; width: var(--dd-h); height: var(--dd-h); padding: 0; border-radius: 50%; }
-.ds-v-scope .btn-icon.btn-sm { width: var(--dd-h-sm); height: var(--dd-h-sm); }
-.ds-v-scope .btn-icon.btn-lg { width: var(--dd-h-lg); height: var(--dd-h-lg); }
+/* a button that holds only an icon is always a rounded square, as wide as it is tall (the circle is for people); a counter (badge-float) can sit on its corner */
+.ds-v-scope .btn-icon { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--dd-h); height: var(--dd-h); min-height: 0; padding: 0; border-radius: var(--dd-radius-icon); line-height: 1; }
+.ds-v-scope .btn-icon.btn-sm { width: var(--dd-h-sm); height: var(--dd-h-sm); border-radius: var(--dd-radius-icon-sm); }
+.ds-v-scope .btn-icon.btn-lg { width: var(--dd-h-lg); height: var(--dd-h-lg); border-radius: var(--dd-radius-icon-lg); }
 .ds-v-scope .btn-primary, .ds-v-scope .btn-secondary, .ds-v-scope .btn-success, .ds-v-scope .btn-danger,
 .ds-v-scope .btn-warning, .ds-v-scope .btn-info, .ds-v-scope .btn-light, .ds-v-scope .btn-dark { box-shadow: 0 1px 2px rgb(15 23 42 / 14%); }
 /* the ring of a button is its own colour, lighter: a danger button is ringed in red, not in the primary colour */
@@ -236,7 +236,7 @@
 .ds-v-scope [data-region="tags"]::after { content: ""; position: absolute; right: 1rem; top: 50%; width: .5rem; height: .5rem; border-right: 2px solid var(--dd-muted); border-bottom: 2px solid var(--dd-muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 .ds-v-scope [data-region="tags"][aria-expanded="true"]::after { transform: translateY(-30%) rotate(225deg); }
 .ds-v-scope [data-region="tags"] .badge { display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; padding: .125rem .25rem .125rem .625rem; border-radius: 999px; background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-size: .8125rem; font-weight: 600; line-height: 1.5; }
-.ds-v-scope [data-region="tags"] .badge > .btn-link { position: relative; flex: none; width: 1.25rem; height: 1.25rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: .75; transition: background-color var(--dd-ease), opacity var(--dd-ease); }
+.ds-v-scope [data-region="tags"] .badge > .btn-link { position: relative; flex: none; width: 1.25rem; height: 1.25rem; padding: 0; border: 0; border-radius: .375rem; background: none; color: inherit; cursor: pointer; opacity: .75; transition: background-color var(--dd-ease), opacity var(--dd-ease); }
 .ds-v-scope [data-region="tags"] .badge > .btn-link::before, .ds-v-scope [data-region="tags"] .badge > .btn-link::after { content: ""; position: absolute; top: 50%; left: 50%; width: .5625rem; height: 2px; border-radius: 2px; background: currentColor; }
 .ds-v-scope [data-region="tags"] .badge > .btn-link::before { transform: translate(-50%, -50%) rotate(45deg); }
 .ds-v-scope [data-region="tags"] .badge > .btn-link::after { transform: translate(-50%, -50%) rotate(-45deg); }
@@ -311,7 +311,7 @@
 /*
  * The search of a list : the magnifier inside a round field, at the start of the toolbar.
  */
-.ds-v-scope div[role="search"] { position: relative; flex: 1 1 16rem; max-width: 22rem; }
+.ds-v-scope div[role="search"] { position: relative; flex: 1 1 12rem; max-width: 22rem; }
 @media (max-width: 400px) { .ds-v-scope .table-toolbar-start > div[role="search"] { min-width: 7rem; } }
 .ds-v-scope div[role="search"] > .icon, .ds-v-scope div[role="search"] > i { position: absolute; top: 50%; left: .875rem; margin: 0; color: var(--dd-muted); transform: translateY(-50%); pointer-events: none; }
 .ds-v-scope div[role="search"] .form-control { min-height: var(--dd-h); padding-left: 2.25rem; border-radius: 999px; }
@@ -333,7 +333,7 @@
 .ds-v-scope [data-region="select-filter"] .form-select:has(+ [data-menu-clear]) { padding-right: 2.5rem; background-image: none; }
 /* A menu drawn as a button cuts a long value with an ellipsis where its text ends, so it never runs under the cross. */
 .ds-v-scope [data-region="select-filter"] button.form-select { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] { position: absolute; top: 50%; right: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 50%; background-color: transparent; color: var(--dd-primary-ink); transform: translateY(-50%); transition: background-color var(--dd-ease); }
+.ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] { position: absolute; top: 50%; right: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--dd-radius-icon-sm); background-color: transparent; color: var(--dd-primary-ink); transform: translateY(-50%); transition: background-color var(--dd-ease); }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] .icon, .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] i { width: .875rem; height: .875rem; margin: 0; font-size: .875rem; }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear]:hover { background-color: color-mix(in srgb, var(--dd-primary) 14%, transparent); }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear]:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--dd-ring); }

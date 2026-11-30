@@ -57,6 +57,22 @@
 .ds-v-scope .table-hover tbody tr:hover > * { background-color: color-mix(in srgb, var(--dd-primary) 5%, var(--dd-surface)); }
 .ds-v-scope .table-striped tbody tr:nth-of-type(odd) > * { background-color: var(--dd-surface-2); }
 .ds-v-scope .table tbody tr.table-active > * { background-color: var(--dd-primary-soft); box-shadow: none; }
+/* Row and cell colours (table-success, table-warning, table-danger...): the tint of the colour of the role over the surface, with the ink of the
+ * theme, so they read in light and in dark mode. Bootstrap paints them with fixed light colours and a dark text, which in dark mode leaves a
+ * black text on a dark row. */
+.ds-v-scope .table :is(tr, td, th):is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger, .table-light, .table-dark) {
+  --bs-table-bg: var(--dd-c-soft);
+  --bs-table-color: var(--dd-ink);
+  --bs-table-border-color: var(--dd-c-line);
+  --bs-table-striped-bg: var(--dd-c-soft);
+  --bs-table-hover-bg: var(--dd-c-soft-2);
+  color: var(--dd-ink);
+}
+.ds-v-scope .table tr:is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger, .table-light, .table-dark) > *,
+.ds-v-scope .table :is(td, th):is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger, .table-light, .table-dark) { background-color: var(--dd-c-soft); border-color: var(--dd-c-line); box-shadow: none; color: var(--dd-ink); }
+.ds-v-scope .table-hover tbody tr:is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger, .table-light, .table-dark):hover > * { background-color: var(--dd-c-soft-2); }
+/* the first cell of a coloured row carries a bar of the colour, so the meaning does not rest on the tint alone */
+.ds-v-scope .table tr:is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger) > :first-child { box-shadow: inset 3px 0 0 var(--dd-c); }
 /* The last row keeps its line, except in a table that closes its box: the box draws that line. The box of a list (tablewrap) keeps it, as its
  * rows may leave room under them. */
 .ds-v-scope .table tbody tr:last-child > * { border-bottom: 1px solid var(--dd-hairline); }
@@ -71,9 +87,33 @@
 .ds-v-scope .table .table-select .form-check:not(.form-check-inline):not(.form-switch) .form-check-input { position: static; margin: 0; float: none; }
 .ds-v-scope .table .table-actions { width: 1%; text-align: right; white-space: nowrap; }
 .ds-v-scope .table .table-actions .btn + .btn { margin-left: .125rem; }
+/* The buttons of a row sit on the middle of the cell, not on the baseline of its line: the row is as tall as its buttons, never taller, so the
+ * rows with actions and the rows without them keep one height, and the icons of every row line up. */
+.ds-v-scope .table :is(.table-actions, [data-column="actions"]) { line-height: 1; }
+.ds-v-scope .table :is(.table-actions, td[data-column="actions"]) > .btn { vertical-align: middle; }
+/* figures line up by their digits; a header over them is aligned the same way */
+.ds-v-scope .table :is(td, th).text-end { font-variant-numeric: tabular-nums; }
+.ds-v-scope .table th.text-end .table-sort { justify-content: flex-end; max-width: 100%; }
+/* a sortable header keeps one line; the arrow stays with the last word */
+.ds-v-scope .table th .table-sort { white-space: nowrap; }
+/* an icon, a user picture or a badge beside a name in a cell is centred on the line of the name */
+.ds-v-scope .table td > :is(.d-flex, .d-inline-flex), .ds-v-scope .table th > :is(.d-flex, .d-inline-flex) { align-items: center; }
 .ds-v-scope .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: .75rem 1rem; border-bottom: 1px solid var(--dd-hairline); }
 .ds-v-scope .table-toolbar-start, .ds-v-scope .table-toolbar-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.ds-v-scope .table-toolbar .form-control, .ds-v-scope .table-toolbar .input-group { max-width: 18rem; }
+/* The start of a toolbar (the search and the filters) takes the room the end leaves, and wraps its own items inside it: the buttons at the end
+ * never fall to a row of their own, one button alone under the filters. It only goes to its own row when it has less than 20 rem. */
+.ds-v-scope .table-toolbar-start { flex: 1 1 0; min-width: min(100%, 20rem); }
+.ds-v-scope .table-toolbar .form-control { max-width: 18rem; }
+/* The search of a toolbar shares the row with its filters: a group is as wide as its field asks (Bootstrap makes it the whole row, so the
+ * filter dropped under it). Like the filters and the buttons beside it, it is a pill, one height, whatever the size of its classes. */
+.ds-v-scope .table-toolbar .input-group { flex: 1 1 14rem; width: auto; min-width: 10rem; max-width: 18rem; border-radius: 999px; }
+.ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control, .btn) { min-height: var(--dd-h); border-radius: 999px; font-size: .9375rem; }
+.ds-v-scope .table-toolbar .input-group > .input-group-text, .ds-v-scope .table-toolbar .input-group-prepend .input-group-text { padding-inline: 1rem .5rem; }
+.ds-v-scope .table-toolbar .input-group > .form-control { padding-inline: .5rem 1rem; }
+/* the addon and the field are one pill: rounded at the outer ends, square where they join (in both versions of Bootstrap) */
+.ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control):not(:only-child):first-child, .ds-v-scope .table-toolbar .input-group-prepend .input-group-text { border-radius: 999px 0 0 999px; }
+.ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control):not(:only-child):last-child:not(:first-child), .ds-v-scope .table-toolbar .input-group-prepend + .form-control { border-radius: 0 999px 999px 0; }
+.ds-v-scope .table-toolbar .input-group-prepend { display: flex; }
 .ds-v-scope .table-toolbar-selection { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-size: .875rem; font-weight: 600; }
 .ds-v-scope .table-foot { padding: .75rem 1rem; }
 
@@ -129,13 +169,13 @@
  * The skeleton of a list: rows as tall as the rows they stand for, drawn the same on Bootstrap 4, which has no placeholders. A bar takes the
  * height of a line of text (1lh, whatever the line height of the theme); a name with a second line (its short name, in small text) holds its
  * two bars in a column (d-flex flex-column), as the name does, and the second is a smaller bar on a line of small text (small); the actions are
- * circles of the size of their buttons (btn-icon btn-sm). The rows are aria-hidden and the box says it is busy (aria-busy).
+ * rounded squares of the size of their buttons (btn-icon btn-sm). The rows are aria-hidden and the box says it is busy (aria-busy).
  */
 .ds-v-scope [data-region="tablewrap"] tbody .placeholder { display: block; height: .875rem; min-height: 0; margin-block: calc((1lh - .875rem) / 2); border-radius: .375rem; background: linear-gradient(90deg, var(--dd-hairline) 0%, var(--dd-surface-3) 50%, var(--dd-hairline) 100%); background-size: 200% 100%; opacity: 1; cursor: default; animation: dd-shimmer 1.4s linear infinite; }
 .ds-v-scope [data-region="tablewrap"] tbody .flex-column > .placeholder + .placeholder { height: .625rem; margin-block: calc((1lh - .625rem) / 2); }
 /* a short name written as code keeps the line of its small text: the line of the code itself would make it taller than its bar */
 .ds-v-scope [data-region="tablewrap"] tbody code { line-height: 1; }
-.ds-v-scope [data-region="tablewrap"] tbody .table-actions .placeholder, .ds-v-scope [data-region="tablewrap"] tbody [data-column="actions"] .placeholder { display: inline-block; width: var(--dd-h-sm); height: var(--dd-h-sm); margin-block: 0; margin-inline-start: 0; border-radius: 50%; vertical-align: middle; }
+.ds-v-scope [data-region="tablewrap"] tbody .table-actions .placeholder, .ds-v-scope [data-region="tablewrap"] tbody [data-column="actions"] .placeholder { display: inline-block; width: var(--dd-h-sm); height: var(--dd-h-sm); margin-block: 0; margin-inline-start: 0; border-radius: var(--dd-radius-icon-sm); vertical-align: middle; }
 .ds-v-scope [data-region="tablewrap"] tbody :is(.table-actions, [data-column="actions"]) .placeholder + .placeholder { margin-inline-start: .125rem; }
 @keyframes dd-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) {
@@ -180,7 +220,7 @@
 
 /* ------------------------------------------------------------------ carousel */
 .ds-v-scope .carousel { border-radius: var(--dd-radius-lg); overflow: hidden; }
-.ds-v-scope .carousel-control-prev, .ds-v-scope .carousel-control-next { top: 50%; bottom: auto; width: 2.5rem; height: 2.5rem; margin: 0 .75rem; border-radius: 50%; background-color: rgb(15 23 42 / 55%); opacity: 1; transform: translateY(-50%); transition: background-color var(--dd-ease), box-shadow var(--dd-ease); }
+.ds-v-scope .carousel-control-prev, .ds-v-scope .carousel-control-next { top: 50%; bottom: auto; width: 2.5rem; height: 2.5rem; margin: 0 .75rem; border-radius: var(--dd-radius-icon); background-color: rgb(15 23 42 / 55%); opacity: 1; transform: translateY(-50%); transition: background-color var(--dd-ease), box-shadow var(--dd-ease); }
 .ds-v-scope .carousel-control-prev:hover, .ds-v-scope .carousel-control-next:hover { background-color: rgb(15 23 42 / 75%); }
 .ds-v-scope .carousel-control-prev:focus-visible, .ds-v-scope .carousel-control-next:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--dd-ring); }
 .ds-v-scope .carousel-control-prev-icon, .ds-v-scope .carousel-control-next-icon { width: 1rem; height: 1rem; }

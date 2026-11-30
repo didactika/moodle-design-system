@@ -80,9 +80,9 @@ Los iconos se escriben con el identificador de icono de Moodle (`{{#pix}}t/add, 
 
 ## Botones de icono con contador
 
-Un botón que solo lleva un icono es siempre un círculo. Un contador en su esquina (`badge-float`) dice cuántas cosas esperan detrás; sin número, la insignia se vuelve un punto que solo dice que hay algo nuevo. El contador no sustituye la etiqueta del botón: sigue teniendo `title` y `aria-label` que incluyen el número.
+Un botón que solo lleva un icono es siempre un cuadrado de esquinas redondeadas (radio de 10 px; 8 px en `btn-sm`, 12 px en `btn-lg`), tan ancho como alto. Un contador en su esquina (`badge-float`) dice cuántas cosas esperan detrás; sin número, la insignia se vuelve un punto que solo dice que hay algo nuevo. El contador no sustituye la etiqueta del botón: sigue teniendo `title` y `aria-label` que incluyen el número.
 
-<Example title="Botones de icono redondos con contador" src="buttons/counts" />
+<Example title="Botones de icono con contador" src="buttons/counts" />
 
 ## Botones tonales y planos
 
@@ -106,7 +106,7 @@ Entre el botón relleno y el de contorno hay uno **tonal** (`btn-tonal`): un tin
 |---|---|
 | Un rectángulo redondeado (radio de 8 px), de 36 px de alto, con más relleno a los lados que arriba y abajo | Se lee como clicable, mantiene la etiqueta centrada y es un paso más redondo que los botones cuadrados de Bootstrap sin llegar a ser una píldora. |
 | Los botones de contorno y de enlace responden con un tinte de su propio color | Bootstrap los inunda de color sólido al pasar el ratón y la etiqueta se vuelve blanca sobre una página clara. Un tinte mantiene la etiqueta legible y muestra el estado pulsado sin gritar. |
-| Los botones solo con icono son siempre redondos (`btn-icon`) | El objetivo tiene el mismo alto y ancho y ninguna esquina que llame la atención, así que una fila de acciones con icono queda alineada y es fácil de pulsar. |
+| Los botones solo con icono son siempre cuadrados redondeados (`btn-icon`) | El objetivo tiene el mismo alto y ancho y las mismas esquinas que cualquier otro contenedor de icono (fichas, cajas de icono), así que una fila de acciones con icono queda alineada y es fácil de pulsar. El círculo se reserva a las personas. |
 | Un solo anillo de foco de 3 px en todos los botones | Quien usa el teclado ve siempre dónde está, con la misma señal que tiene en campos y enlaces. |
 | Un grupo es una sola pieza y el disparador de un botón dividido la cierra | El grupo se lee como un solo control y no como dos botones que se tocan. |
 
@@ -123,7 +123,7 @@ Entre el botón relleno y el de contorno hay uno **tonal** (`btn-tonal`): un tin
 | <Only of="v53" inline>`d-grid gap-2`</Only><Only of="v45,v41" inline>`btn-block`</Only> | Pila a ancho completo |
 | <Only of="v53" inline>`btn-close`</Only><Only of="v45,v41" inline>`close`</Only> | Botón de cerrar dentro de alertas y modales, lo escribe Moodle |
 | `btn-tonal` | Un tinte suave del color del rol en vez de un fondo relleno (Didactika) |
-| `btn-icon` | Botón redondo que solo contiene un icono. Añade `btn-sm` o `btn-lg` para los otros tamaños (Didactika) |
+| `btn-icon` | Botón cuadrado redondeado que solo contiene un icono. Añade `btn-sm` o `btn-lg` para los otros tamaños (Didactika) |
 
 ## En esta versión
 

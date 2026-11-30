@@ -16,7 +16,10 @@ const renamed: Record<string, string> = {
 /** The empty close button of Bootstrap 5 is drawn with a background image; the one of Bootstrap 4 needs its cross inside. */
 const fillClose = (html: string): string => html.replace(/<button([^>]*class="[^"]*\bclose\b[^"]*"[^>]*)><\/button>/g, '<button$1><span aria-hidden="true">&times;</span></button>');
 
-export const toBootstrap4 = (html: string): string => fillClose(html.replace(/class="([^"]*)"/g, (_match: string, value: string) => {
+/** Bootstrap 4 joins an addon to its field only inside `input-group-prepend`; Bootstrap 5 takes the addon straight inside the group. */
+const wrapAddon = (html: string): string => html.replace(/(<div class="[^"]*\binput-group\b[^"]*">\s*)(<span class="input-group-text">(?:(?!<\/span>)[\s\S])*<\/span>)/g, '$1<div class="input-group-prepend">$2</div>');
+
+export const toBootstrap4 = (html: string): string => wrapAddon(fillClose(html.replace(/class="([^"]*)"/g, (_match: string, value: string) => {
     const names = value.split(/\s+/).filter(Boolean).map((name) => {
         if (name in renamed) { return renamed[name]; }
         const spacing = name.match(/^([mp])([se])-((?:sm|md|lg|xl|xxl)-)?(\d|auto)$/);
@@ -24,4 +27,4 @@ export const toBootstrap4 = (html: string): string => fillClose(html.replace(/cl
         return name;
     });
     return `class="${[...new Set(names.join(' ').split(/\s+/).filter(Boolean))].join(' ')}"`;
-}).replace(/ data-bs-/g, ' data-'));
+}).replace(/ data-bs-/g, ' data-')));
