@@ -61,13 +61,13 @@ A select with the attribute `multiple` is drawn as a field of tags: what is chos
 
 <Example title="A select with several values, free tags and an empty field" src="selects/tags" />
 
-## A select that filters a list
+## A menu that filters a list
 
-In the toolbar of a list a select is a filter, and it follows three rules:
+In the toolbar of a list a filter is never a native select: it is a button with the shape of a select (`button.form-select`, with `aria-haspopup` and `aria-expanded`) that opens its own list, and it follows three rules:
 
-1. **Its base state is not an option.** "All groups" is what the select says while nothing is chosen (a `hidden` option, or the label of a button with the shape of a select); the list it opens never offers it.
-2. **A chosen value tints it.** The select shows the value with `border-primary`, the primary border and the soft primary background.
-3. **Its arrow becomes a cross.** Once a value is chosen, the select is tinted (`border-primary`), loses its arrow and a `btn btn-link p-0` button with the `e/cancel` icon and `data-menu-clear` takes its place; pressing it goes back to the base state. Both sit inside a `data-region="select-filter"`.
+1. **Its base state is not an option.** "All groups" is the label of the button while nothing is chosen; the list it opens never offers it.
+2. **A chosen value tints it.** The menu shows the value with `border-primary`, the primary border and the soft primary background.
+3. **Its arrow becomes a cross.** Once a value is chosen, the menu is tinted (`border-primary`), loses its arrow and a `btn btn-link p-0` button with the `e/cancel` icon and `data-menu-clear` takes its place; pressing it goes back to the base state. Both sit inside a `data-region="select-filter"`.
 
 <Example title="Before and after a choice" src="selects/filter-select" />
 

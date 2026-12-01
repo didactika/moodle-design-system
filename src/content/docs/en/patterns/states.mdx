@@ -24,7 +24,7 @@ A screen is not finished when it looks good with data. People see the other stat
 
 1. **Something new** (a page, a tab, a section of a list) shows its skeleton **at once**: what is on show belongs to something else, and showing it while the new one loads would be wrong, not only old.
 2. **The same thing again** (a search, a filter, another page of a list) dims what is on show at once and shows skeletons only if the answer takes more than **300 ms**; once they are on show they stay at least **300 ms**, so a fast response never flashes them.
-3. The skeletons keep the **height** and the **columns** of the final content. In a table, rows of the right height in the same `<colgroup>` as the rows (a bar is as tall as a line of text, the second line of a name is a smaller bar, the actions are circles of the size of their buttons); in a card, the lines of its text. Nothing moves when the data arrives.
+3. The skeletons keep the **height** and the **columns** of the final content. In a table, rows of the right height in the same `<colgroup>` as the rows (a bar is as tall as a line of text, the second line of a name is a smaller bar, the actions are rounded squares of the size of their buttons); in a card, the lines of its text. Nothing moves when the data arrives.
 4. A pager or a count that depends on the data is hidden while it loads, and comes back with it.
 5. For a long wait (more than ten seconds), say what is happening and offer to cancel if it can be.
 6. Mark the region as busy (`aria-busy="true"`) and keep its label; the skeleton itself is `aria-hidden`.

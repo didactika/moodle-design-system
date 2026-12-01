@@ -103,18 +103,18 @@ Bootstrap 5.3 keeps its colours in CSS variables (`--bs-*`), so a theme recolour
 
 <Only of="v45">
 
-Bootstrap 4.6 compiles its colours into the classes, so a theme recolours the component by rebuilding its stylesheet. The `role` goes on each bar.
+Bootstrap 4.6 compiles its colours into the classes, so a theme recolours the component by rebuilding its stylesheet. The `role` goes on the track, as in 5.3, so one markup serves every version.
 
 </Only>
 
 <Only of="v41">
 
-Bootstrap 4.6 compiles its colours into the classes, so a theme recolours the component by rebuilding its stylesheet. The `role` goes on each bar.
+Bootstrap 4.6 compiles its colours into the classes, so a theme recolours the component by rebuilding its stylesheet. The `role` goes on the track, as in 5.3, so one markup serves every version.
 
 </Only>
 
 ## Accessibility
 
-- `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and an `aria-label`.
+- `role="progressbar"` on the track (`progress`), with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and an `aria-label`; the bars inside carry no role. A bar of several parts gives its total as the value and names the parts in `aria-valuetext`; in a bar of steps the row of segments is the track.
 - The value is also written as text when it matters.
 - Animated stripes respect the reduced motion preference.

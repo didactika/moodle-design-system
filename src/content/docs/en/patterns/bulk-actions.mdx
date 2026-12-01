@@ -52,9 +52,9 @@ On Moodle 4.5 and 4.1 the floating bar is drawn the same way; where the theme of
 
 | Piece | Rule |
 |---|---|
-| Floating bar | 1.5 rem above the bottom edge; 1 rem between count, actions and clear; padding .5 rem and 1.25 rem at the left; `max-width: calc(100vw - 2rem)` |
+| Floating bar | 1 rem radius; 1.5 rem above the bottom edge; 1 rem between count, actions and clear; padding .5 rem and 1.25 rem at the left; `max-width: calc(100vw - 2rem)` |
 | Actions | Small tonal buttons (`btn-sm btn-tonal`), .4 rem apart; the destructive one in the danger tone, last |
-| Clear | 2 rem square, 8 px radius, tinted on hover |
+| Clear | A plain icon button (`btn-link btn-icon btn-sm`): a 1.75 rem rounded square with the small icon radius (8 px), tinted on hover |
 | Checkbox column | 2.75 rem wide, no padding on the right |
 
 ## States
@@ -64,7 +64,7 @@ On Moodle 4.5 and 4.1 the floating bar is drawn the same way; where the theme of
 
 ## Narrow screens
 
-The bar wraps and is centred: count and clear on the first line, the actions below, with a radius like a card. Actions that do not fit go into a "More" dropdown, with the destructive one always last.
+The bar wraps and is centred: count and clear on the first line, the actions below, with the radius of a card (12 px) instead of 1 rem. Actions that do not fit go into a "More" dropdown, with the destructive one always last.
 
 ## Accessibility
 

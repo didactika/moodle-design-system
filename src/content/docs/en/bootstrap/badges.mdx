@@ -26,7 +26,7 @@ A badge is a short label: a count (4 messages) or a status (Completed, Hidden). 
 <Rule kind="dont" title="Don't">
 
 - Write sentences in a badge.
-- Use badges as buttons.
+- Use badges as buttons; the one exception is the "+N" that opens the badges a row hides (see the combinations).
 - Use many colours in one list: it stops meaning anything.
 
 </Rule>
@@ -44,7 +44,7 @@ A `badge` with a **background colour** and text that contrasts with it. Inside a
 
 ### Soft, outline and with a dot
 
-Didactika adds the variants most statuses need. Soft (`badge-soft`) is the tint of the colour and is the one to use in lists; outline (`badge-outline`) is the quietest; a dot (`badge-dot`) marks a state that is live (online, running, recording). The status of a row in a list is the soft pill alone: the word and the tint already say it.
+Didactika adds the variants most statuses need. Soft (`badge-soft`) is the tint of the colour and is the one to use in lists; outline (`badge-outline`) is the quietest; a dot (`badge-dot`) marks a state that is live (online, running, recording), and names a colour in the legend of a chart or of a bar of several parts; nowhere else. The status of a row in a list is the soft pill alone: the word and the tint already say it.
 
 <Example title="Soft, outline and dot" src="badges/soft" />
 
@@ -64,6 +64,7 @@ Didactika adds the variants most statuses need. Soft (`badge-soft`) is the tint 
 | Filled × count | Counters on buttons and icons: filled, in a pill, in danger when it asks for attention. |
 | Outline × secondary | A tag that describes without alerting (a category, a version). |
 | Badge + icon | An icon before the text for a status that has one (Completed with a check). Not both an icon and a dot. |
+| Badges × overflow | When only a few badges fit (three on the course page), the last one is a "+N" that opens the rest in a dialog: a `button` with the look of a soft badge (`badge badge-soft rounded-pill`), a stronger tint on hover and the focus ring. |
 | Badge × corner | A counter on the corner of an icon button or an avatar (`badge-float` inside `position-relative`). |
 
 ## What Didactika changes and why
@@ -83,7 +84,7 @@ Didactika adds the variants most statuses need. Soft (`badge-soft`) is the tint 
 | <Only of="v53" inline>`text-bg-primary`, `text-bg-success`…</Only><Only of="v45,v41" inline>`badge-primary`, `badge-success`…</Only> | Colour and text colour together |
 | `rounded-pill` | Fully rounded |
 | `badge-soft`, `badge-outline` | Tinted and outlined badge, with the role colour (Didactika) |
-| `badge-dot` | A status dot before the text (Didactika) |
+| `badge-dot` | A dot before the text, for a live state or a legend (Didactika) |
 | `badge-sm`, `badge-lg` | Smaller and larger badge (Didactika) |
 | `badge-float` | A counter on the corner of its parent (Didactika) |
 

@@ -84,7 +84,7 @@ The columns of a list never move when a search, a filter, a sort, another page o
 |---|---|---|
 | `name` | 28 % | The name that opens the row, with its short name under it |
 | `select` | 2.75 rem | The checkbox of a row |
-| `toggle` | 5 rem | A switch |
+| `toggle` | 6.5 rem | A switch, with room for a header such as ENABLED |
 | `number` | 7 rem | A count, a grade or a percentage, aligned to the end (`text-end`) |
 | `actions` | 7.5 rem | Up to three icon buttons (`table-actions`) |
 | `status` | 9 rem | A status badge |
@@ -117,9 +117,9 @@ What a row has to explain (why a date, that a value is not saved yet, why there 
 |---|---|
 | Table × toolbar | Search and filters on the left, the main action on the right; the toolbar sits inside the same card as the table, or just above it when the list sits under tabs (see [a list people work with](../../patterns/working-list/)). |
 | Table × selection | A checkbox column; when rows are selected a bar shows how many and the actions that apply to them. |
-| Table × row actions | Icon buttons at the end of the row (edit, hide, delete), always visible, never hidden until hover. Each kind has a slot of its own, in one order for the whole list: a row that lacks an action keeps its slot empty (`btn btn-link btn-icon invisible`, `aria-hidden="true"`), so the actions of one kind make one column. |
+| Table × row actions | Icon buttons at the end of the row (edit, hide, delete), always visible, never hidden until hover. Each kind has a slot of its own, in one order for the whole list: a row that lacks an action keeps its slot empty (`btn btn-link btn-icon invisible`, `aria-hidden="true"`), so the actions of one kind make one column. An action the person cannot do now (no permission, or a rule locks it) is not drawn either and leaves its slot empty: a button is never shown disabled for that, only while an action of its row is in progress. |
 | Table × icon before the name | One slot of one width in every row, empty or not, so every name starts at one line. |
-| Table × pager | The pager of a list in the foot: rows per page, range and arrows. |
+| Table × pager | The pager of a list in the foot: rows per page, range and the four arrows (first, previous, next, last). |
 | Table × status | A soft badge for the status of each row (`badge badge-soft rounded-pill`); a dot (`badge-dot`) only for a state that is live (online, running). |
 | Compact × people | Small padding, an avatar with a name, a role in a badge and a thin progress bar. |
 

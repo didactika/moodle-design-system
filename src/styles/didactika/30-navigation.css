@@ -170,20 +170,21 @@
  * The magnifier of a bar is an icon, not a field: it opens a search component under the bar (field, filters, results and the keys). The field
  * has room for a long query and the results say what each one is, so a bar never has to fit a text box.
  */
-.ds-v-scope .nav-search-toggle { width: 2.5rem; height: 2.5rem; min-height: 0; padding: 0; border-radius: 50%; color: var(--dd-ink); font-size: 1.125rem; }
+.ds-v-scope .nav-search-toggle { width: 2.5rem; height: 2.5rem; min-height: 0; padding: 0; border-radius: var(--dd-radius-icon); color: var(--dd-ink); font-size: 1.125rem; }
 .ds-v-scope .nav-search-toggle:hover, .ds-v-scope .nav-search-toggle.ds-is-hover, .ds-v-scope .nav-search-toggle[aria-expanded="true"] { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink, var(--dd-primary)); }
 .ds-v-scope [data-region="search"] { padding: .5rem; border: 1px solid var(--dd-hairline); border-radius: var(--dd-radius-lg); background-color: var(--dd-surface); box-shadow: var(--dd-shadow-md); }
 .ds-v-scope [data-region="search"] form { position: relative; display: flex; align-items: center; gap: .75rem; margin: 0; padding: .25rem .75rem; border-radius: var(--dd-radius); background-color: var(--dd-surface-2, var(--dd-primary-soft)); color: var(--dd-muted); font-size: 1.125rem; }
 .ds-v-scope [data-region="search"] form .form-control { flex: 1; min-width: 0; padding: .5rem 0; border: 0; background: none; box-shadow: none; font-size: 1.0625rem; }
 .ds-v-scope [data-region="search"] kbd { padding: .1rem .4rem; border: 1px solid var(--dd-hairline); border-radius: .375rem; background-color: var(--dd-surface); color: var(--dd-muted); font: 500 .6875rem/1.4 var(--bs-font-monospace, monospace); box-shadow: none; }
 
-/* the buttons of a pager are one group of small icon buttons: square-ish, joined, the ends rounded (the pager of Filebank) */
 .ds-v-scope [data-region="pager"] .text-nowrap small { color: var(--dd-muted); }
 
-/* Buttons that have a border are never stuck together: a group of icon buttons (the arrows of a pager) keeps a gap between its buttons, each
- * with the shape of an icon button. Only borderless buttons (plain icon buttons, a segmented control) may touch. */
+/* Buttons that have a border are never stuck together: a group of icon buttons keeps a gap between its buttons, each a rounded square with
+ * the radius of its size. The arrows of a pager are such a group: first, previous, next and last (only previous and next on a short list),
+ * small outline icon buttons. Only borderless buttons (plain icon buttons, a segmented control) may touch. */
 .ds-v-scope .btn-group:has(> .btn-icon) { gap: .25rem; }
-.ds-v-scope .btn-group:has(> .btn-icon) > .btn.btn-icon { margin-left: 0; border-radius: 50%; }
+.ds-v-scope .btn-group:has(> .btn-icon) > .btn.btn-icon { margin-left: 0; border-radius: var(--dd-radius-icon); }
+.ds-v-scope .btn-group:has(> .btn-icon.btn-sm) > .btn.btn-icon { border-radius: var(--dd-radius-icon-sm); }
 .ds-v-scope .btn-group:has(> .btn-icon.btn-link) { gap: 0; }
 .ds-v-scope [data-region="pager"] .btn-group > .btn-icon { width: var(--dd-h-sm); }
 /* no underline in a pagination: the current page is the blue one */

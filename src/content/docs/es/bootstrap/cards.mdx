@@ -54,7 +54,7 @@ Una cifra, su etiqueta y su tendencia, junto a una caja de icono. Para paneles y
 
 ### Tarjetas que son enlaces
 
-Una tarjeta que lleva a algún sitio (`card-hover`) se eleva un poco bajo el puntero y dibuja el anillo de foco alrededor de toda la tarjeta.
+Una tarjeta que lleva a algún sitio (`card-hover`) oscurece su borde y aumenta su sombra bajo el puntero, sin moverse, y dibuja el anillo de foco alrededor de toda la tarjeta. El tema de Didactika además la eleva un píxel.
 
 <Example title="Tarjetas de acción" src="cards/actions" />
 
@@ -90,7 +90,7 @@ Badges, una barra de progreso, iconos y un pie con acciones en la misma tarjeta:
 | Un borde finísimo y una sombra muy suave | La tarjeta se separa de la página sin el contorno pesado que hace que una página de tarjetas parezca un formulario. |
 | Un radio mayor y más relleno | Se lee como una superficie sobre la que poner cosas; el contenido nunca toca el borde. |
 | El encabezado y el pie no tienen relleno | Son metadatos, así que no compiten con el título del cuerpo. |
-| Las tarjetas que son enlaces se elevan y muestran un anillo alrededor de toda la tarjeta | El usuario sabe que toda la tarjeta es el objetivo y ve dónde está el teclado. |
+| Las tarjetas que son enlaces aumentan su sombra al pasar el puntero, sin moverse, y muestran un anillo alrededor de toda la tarjeta | El usuario sabe que toda la tarjeta es el objetivo y ve dónde está el teclado. |
 | Los iconos van en una caja de icono | La misma pieza se usa en alertas, avisos, diálogos y tarjetas, así que un icono significa siempre el mismo tipo de cosa. |
 
 ## Clases
@@ -103,7 +103,7 @@ Badges, una barra de progreso, iconos y un pie con acciones en la misma tarjeta:
 | `card-img-top` | Imagen arriba |
 | `card-link` | Enlaces en fila |
 | `row g-0`, `col-md-*` | Disposición horizontal |
-| `card-hover` | Una tarjeta que es un enlace: se eleva al pasar el ratón y muestra el anillo de foco (Didactika) |
+| `card-hover` | Una tarjeta que es un enlace: un borde y una sombra más marcados al pasar el puntero y el anillo de foco (Didactika) |
 | `card-flat` | Una tarjeta sin sombra (Didactika) |
 | `icon-box`, `p-1`, `p-3` | La caja de icono, un cuadrado de esquinas redondeadas, en otros tamaños (Moodle); `rounded-circle` solo para una persona |
 | `d-flex flex-column`, `h3 fw-bold mb-0`, `small text-muted`, `fw-semibold` | Una cifra con su etiqueta y tendencia |

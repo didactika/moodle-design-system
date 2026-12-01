@@ -61,13 +61,13 @@ Un select con el atributo `multiple` se dibuja como un campo de etiquetas: lo el
 
 <Example title="Un select con varios valores, etiquetas libres y un campo vacío" src="selects/tags" />
 
-## Un select que filtra una lista
+## Un menú que filtra una lista
 
-En la barra de una lista un select es un filtro, y sigue tres reglas:
+En la barra de una lista un filtro nunca es un select nativo: es un botón con forma de select (`button.form-select`, con `aria-haspopup` y `aria-expanded`) que abre su propia lista, y sigue tres reglas:
 
-1. **Su estado base no es una opción.** "Todos los grupos" es lo que dice el select mientras no se elige nada (una opción `hidden`, o la etiqueta de un botón con forma de select); la lista que abre nunca la ofrece.
-2. **Un valor elegido lo tiñe.** El select muestra el valor con `border-primary`, el borde primario y el fondo primario suave.
-3. **Su flecha se convierte en una cruz.** Al elegir un valor, el selector se tiñe (`border-primary`), pierde su flecha y un botón `btn btn-link p-0` con el icono `e/cancel` y `data-menu-clear` ocupa su lugar; al pulsarlo se vuelve al estado base. Ambos van dentro de un `data-region="select-filter"`.
+1. **Su estado base no es una opción.** "Todos los grupos" es la etiqueta del botón mientras no se elige nada; la lista que abre nunca la ofrece.
+2. **Un valor elegido lo tiñe.** El menú muestra el valor con `border-primary`, el borde primario y el fondo primario suave.
+3. **Su flecha se convierte en una cruz.** Al elegir un valor, el menú se tiñe (`border-primary`), pierde su flecha y un botón `btn btn-link p-0` con el icono `e/cancel` y `data-menu-clear` ocupa su lugar; al pulsarlo se vuelve al estado base. Ambos van dentro de un `data-region="select-filter"`.
 
 <Example title="Antes y después de elegir" src="selects/filter-select" />
 

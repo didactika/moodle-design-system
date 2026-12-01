@@ -3,8 +3,9 @@ import {langFromPath, ui} from '../i18n/ui';
 
 /**
  * A live example. The markup is a real HTML file in src/examples (written with the classes of Bootstrap 5 and the Moodle icon ids as
- * `<i data-pix="t/edit">`), drawn with the CSS of the selected Moodle version; for Bootstrap 4 versions the page translates the class
- * names, or uses `<name>.bs4.html` when the markup has to be different.
+ * `<i data-pix="t/edit">`, and `data-pix-v41="..."` for the icon a version uses when it has no icon with that id), drawn with the CSS of
+ * the selected Moodle version; for Bootstrap 4 versions the page translates the class names, or uses `<name>.bs4.html` when the markup has
+ * to be different.
  */
 interface Props {
     title: string;

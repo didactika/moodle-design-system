@@ -26,7 +26,7 @@ Un badge es una etiqueta corta: un recuento (4 mensajes) o un estado (Completado
 <Rule kind="dont" title="No">
 
 - Escribir frases en un badge.
-- Usar badges como botones.
+- Usar badges como botones; la única excepción es el «+N» que abre los badges que una fila oculta (ver las combinaciones).
 - Usar muchos colores en una lista: deja de significar algo.
 
 </Rule>
@@ -44,7 +44,7 @@ Una `badge` con un **color de fondo** y un texto que contrasta con él. Dentro d
 
 ### Suaves, de contorno y con punto
 
-Didactika añade las variantes que necesitan la mayoría de los estados. La suave (`badge-soft`) es el tinte del color y es la que se usa en listas; la de contorno (`badge-outline`) es la más discreta; un punto (`badge-dot`) marca un estado en vivo (conectado, en curso, grabando). El estado de una fila en una lista es la píldora suave sola: la palabra y el tinte ya lo dicen.
+Didactika añade las variantes que necesitan la mayoría de los estados. La suave (`badge-soft`) es el tinte del color y es la que se usa en listas; la de contorno (`badge-outline`) es la más discreta; un punto (`badge-dot`) marca un estado en vivo (conectado, en curso, grabando) y nombra un color en la leyenda de un gráfico o de una barra de varias partes; en ningún otro sitio. El estado de una fila en una lista es la píldora suave sola: la palabra y el tinte ya lo dicen.
 
 <Example title="Suaves, de contorno y con punto" src="badges/soft" />
 
@@ -64,6 +64,7 @@ Didactika añade las variantes que necesitan la mayoría de los estados. La suav
 | Relleno × recuento | Contadores en botones e iconos: relleno, en píldora, en peligro cuando pide atención. |
 | Contorno × secundario | Una etiqueta que describe sin alertar (una categoría, una versión). |
 | Badge + icono | Un icono antes del texto para un estado que lo tiene (Completado con una marca). No un icono y un punto a la vez. |
+| Badges × desbordamiento | Cuando solo caben unos pocos badges (tres en la página del curso), el último es un «+N» que abre el resto en un diálogo: un `button` con el aspecto de un badge suave (`badge badge-soft rounded-pill`), un tono más intenso al pasar el puntero y el anillo de foco. |
 | Badge × esquina | Un contador en la esquina de un botón de icono o un avatar (`badge-float` dentro de `position-relative`). |
 
 ## Qué cambia Didactika y por qué
@@ -83,7 +84,7 @@ Didactika añade las variantes que necesitan la mayoría de los estados. La suav
 | <Only of="v53" inline>`text-bg-primary`, `text-bg-success`…</Only><Only of="v45,v41" inline>`badge-primary`, `badge-success`…</Only> | Color y color del texto a la vez |
 | `rounded-pill` | Totalmente redondeada |
 | `badge-soft`, `badge-outline` | Badge teñido y de contorno, con el color del rol (Didactika) |
-| `badge-dot` | Un punto de estado antes del texto (Didactika) |
+| `badge-dot` | Un punto antes del texto, para un estado en vivo o una leyenda (Didactika) |
 | `badge-sm`, `badge-lg` | Badge más pequeño y más grande (Didactika) |
 | `badge-float` | Un contador en la esquina de su elemento padre (Didactika) |
 

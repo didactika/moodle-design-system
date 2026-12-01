@@ -11,20 +11,20 @@ Motion explains what changed: a menu that opens from its button, a row that appe
 
 | Use | Duration | Where it is used |
 |---|---|---|
-| Feedback | 120–140 ms | Hover, focus, colour of a button, a chip or a link |
-| Change of state | 200 ms | A menu or a tooltip appearing, a switch moving, a bar filling |
-| Entrance | 300 ms | A dialog, an offcanvas panel, a toast |
+| Feedback | 120–140 ms | Hover, focus, colour of a button, a chip or a link; a tooltip appearing (120 ms) |
+| Change of state | 200 ms | A menu appearing, a switch moving, a bar filling |
+| Entrance (theme) | 280 ms | A dialog or a toast rising into place |
 | Ripple (theme) | 600 ms | The circle that grows from the point of a click and fades |
 
 All of them use one curve: `cubic-bezier(.2, 0, 0, 1)`, which starts fast and settles slowly, so what the user did is answered at once.
 
 ## What the design system does
 
-The design system, which plugins publish for the whole community, only fades colours (140 ms) and shows the focus ring. It does not lift, scale or ripple anything: a plugin must not make a Moodle site feel different from the rest of the site.
+The design system, which plugins publish for the whole community, only fades colours and shadows (140 ms) and shows the focus ring. It does not lift, scale or ripple anything: a plugin must not make a Moodle site feel different from the rest of the site.
 
 ## What the Didactika theme adds
 
-With the theme on, buttons, chips, page links and the magnifier of a bar answer a click with a **ripple** that starts where the pointer was. Filled buttons **lift** one pixel and get a tinted shadow on hover. Icon buttons grow slightly on hover. The pressed state of a button is not drawn: the ripple is the answer.
+With the theme on, buttons, chips, page links and the magnifier of a bar answer a click with a **ripple** that starts where the pointer was. Filled buttons and cards that are links (`card-hover`) **lift** one pixel on hover, and filled buttons get a tinted shadow. A dialog and a toast rise into place when they enter. Icon buttons grow slightly on hover. The pressed state of a button is not drawn: the ripple is the answer.
 
 ## Rules
 

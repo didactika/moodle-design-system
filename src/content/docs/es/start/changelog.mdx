@@ -7,9 +7,20 @@ order: 3
 
 El sistema de diseño y el tema tienen sus propias versiones, que se eligen en la barra de arriba. Una versión del tema nunca cambia el sistema de diseño.
 
-## Sistema de diseño v0.1
+## Sistema de diseño v1.0.0
 
-- Todo contenedor de icono es un cuadrado de esquinas redondeadas: los iconos de actividad recuperan su ficha en Moodle 4.5 y 5.3, teñida con el color de su propósito (los colores que Moodle 5.3 da a cada propósito, claros y oscuros; el color del tema más cercano en 4.5), y el cuadrado de 4.1 recibe las mismas esquinas. Las cajas de icono de alertas, diálogos y toasts también son cuadrados redondeados; el círculo queda para las personas y para los botones de solo icono.
+- Ningún botón se muestra desactivado porque la persona no pueda usarlo: una acción sin permiso o bloqueada por una regla no se dibuja (en una lista su hueco queda vacío), y el botón que quita los filtros solo aparece mientras algo acota la lista. Un select de un formulario de Moodle puede abrir la lista del sistema mientras el select nativo conserva su valor y sus eventos.
+- Los plugins aplican el sistema sin tocar el marcado de Moodle: CSS sobre las clases de Bootstrap y de los formularios de Moodle, limitado a su propio contenido, de modo que los campos, selects y casillas de un formulario de Moodle toman su aspecto; ningún script mueve ni sustituye lo que dibuja Moodle, y en su lugar se usa lo que Moodle ofrece por API (capacidades, `hideIf`, el contenido de una actividad, hooks).
+- Los botones de solo icono (`btn-icon`) son cuadrados redondeados en todas partes, entre ellos las flechas de un paginador; el círculo queda para las personas.
+- El paginador de una lista tiene cuatro flechas por defecto: primera, anterior, siguiente y última página, botones de icono pequeños de contorno con los iconos que Moodle da en cada versión (`t/angles-left`, `i/previous`, `i/next`, `t/angles-right`; `t/left` y `t/right` para la primera y la última página en 4.1). Anterior y siguiente solos son la variante para una lista corta.
+- Los menús de filtro junto a la búsqueda son siempre un botón con forma de select que abre su propia lista (`aria-haspopup`, `aria-expanded`), nunca un select nativo: sin el estado base entre las opciones y con una cruz que quita el valor elegido.
+- Un botón dentro de un grupo de entrada es recto donde se une al campo y redondeado en su extremo exterior, en Bootstrap 4 y 5.
+- El sistema de diseño no eleva nada: una tarjeta que es un enlace (`card-hover`) solo marca más su borde y su sombra al pasar el puntero. La elevación de un píxel es del tema de Didactika.
+- Con el tema de Didactika todos los botones del marco de una lista son píldoras (las acciones de una tabla, la barra de herramientas, el pie de la tabla, el paginador, la búsqueda y la barra flotante); la cabecera de página conserva los botones de 8 px.
+- Los ejemplos cumplen sus propias reglas: un punto solo en un estado en vivo, contadores en píldora, hasta cuatro niveles completos en unas migas, un toast de éxito educado, `role="progressbar"` en el riel, `aria-invalid` en un campo con error, radios en un `fieldset` con `legend`, el valor de un deslizador en un `output`, las fechas de una línea de tiempo completas en un elemento `time`, títulos etiquetados por su papel y el flujo guiado con su columna de pasos de 14 rem.
+- Las páginas dan las medidas del CSS: celdas con 0,8125 rem arriba y abajo, la barra flotante con radio de 1 rem, tooltips que aparecen en 120 ms, diálogos y toasts que entran en 280 ms y etiquetas flotantes con 0,875 rem a los lados.
+- Todo contenedor de icono es un cuadrado de esquinas redondeadas: los iconos de actividad recuperan su ficha en Moodle 4.5 y 5.3, teñida con el color de su propósito (los colores que Moodle 5.3 da a cada propósito, claros y oscuros; el color del tema más cercano en 4.5), y el cuadrado de 4.1 recibe las mismas esquinas. Las cajas de icono de alertas, diálogos y toasts también son cuadrados redondeados; el círculo queda para las personas. Los botones de solo icono (`btn-icon`), el botón de cerrar, el botón de búsqueda, las flechas de un paginador y de un carrusel, el botón de borrar de un filtro y el esqueleto de una acción de fila también son cuadrados redondeados (radio de 10 px, 8 px pequeño, 12 px grande).
+- Tablas: los botones de una fila quedan en el centro de su celda, así que las filas con acciones no son más altas que las demás; las cifras se alinean por sus dígitos; las cabeceras ordenables mantienen una línea. Los iconos junto a un texto en una celda, un título, un elemento de lista o un enlace de migas quedan en el centro de la línea y no abajo.
 - Toda lista conserva una sola altura y se desplaza dentro de ella, con la cabecera a la vista y el espacio de la barra de desplazamiento reservado; sin nada que mostrar, su estado vacío con su icono ocupa esa altura.
 - La línea bajo la cabecera fija de una lista se mueve con ella (bordes separados) y es tan clara como las líneas entre filas; la última fila y el paginador comparten una línea, y la tarjeta de una lista nunca tapa los controles que Moodle fija sobre la página.
 - Columnas que no se mueven: un `<colgroup>` da a cada tipo de columna su ancho (name, select, toggle, number, actions, status, date, progress, datetime) para las filas y el esqueleto por igual.
@@ -18,12 +29,10 @@ El sistema de diseño y el tema tienen sus propias versiones, que se eligen en l
 - Una lista puede llevar su barra fuera de la tarjeta, bajo pestañas.
 - Un elemento que se muestra y se oculta con `hidden` no lleva utilidades `d-*`.
 - Las filas por página ofrecen solo los tamaños menores que la lista, y Todos: 12, 24, 48 y 96 a medida que la lista crece.
-- Un select que filtra no ofrece su estado base como opción y, al elegir un valor, su flecha se convierte en una cruz que lo quita.
+- Un menú que filtra no ofrece su estado base como opción y, al elegir un valor, su flecha se convierte en una cruz que lo quita.
 - Búsqueda y filtros: un menú para cada filtro junto a la búsqueda, el botón que los quita al final de la fila, y chips solo cuando son el único filtro.
 - Pantallas estrechas: los puntos de corte de Bootstrap, tablas con una línea por celda que se desplazan hacia los lados con la primera columna fija, pestañas que se reparten su fila (con el recuento bajo el nombre en un teléfono) y chips que pasan a otra línea, nunca ocultos tras un desplazamiento lateral, y popovers que flotan sin mover nada.
-
-
-- Botones con la forma de Moodle pero más planos (radio de 8 px, 36 px de alto), botones de solo icono redondos, botones tonales y contadores en la esquina de un icono.
+- Botones con la forma de Moodle pero más planos (radio de 8 px, 36 px de alto), botones de solo icono en cuadrado redondeado, botones tonales y contadores en la esquina de un icono.
 - Campos, selects con su propia lista, casillas, interruptores, rango, grupo de entrada, etiquetas flotantes y validación.
 - Alertas, insignias, progreso con segmentos unidos, toasts, tooltips, popovers y diálogos con sus variantes.
 - Pestañas dibujadas como la navegación secundaria de Moodle (texto plano, una línea bajo la abierta, sin marco ni halo al pulsarlas o con el foco), migas de pan, paginación, desplegables, navbar con el diseño de cada versión de Moodle y el componente de búsqueda.
@@ -34,9 +43,9 @@ El sistema de diseño y el tema tienen sus propias versiones, que se eligen en l
 
 ## Tema de Didactika v0.1
 
-- Inter como tipografía, botones en píldora, mayor radio en superficies y diálogos.
+- Inter como tipografía, botones en píldora en el marco de una lista (no en la cabecera de página), mayor radio en superficies y diálogos.
 - Un gradiente desde el color primario, elevación teñida y un halo en el foco.
-- Movimiento: onda al hacer clic y una pequeña elevación al pasar el puntero.
+- Movimiento: onda al hacer clic y una elevación de un píxel al pasar el puntero en los botones rellenos y las tarjetas que son enlaces.
 - La paleta sobre los roles de Bootstrap, con gris pizarra como color secundario.
 
 ## Sitio

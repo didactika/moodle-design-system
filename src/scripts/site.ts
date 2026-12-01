@@ -37,7 +37,7 @@ const state: {version: string; mode: Mode | null; brand: boolean; themeVersion: 
     mode: (root.dataset.theme as Mode | undefined) || null,
     brand: root.dataset.brand === '1',
     themeVersion: root.dataset.themeVersion ?? '0.1',
-    systemVersion: root.dataset.systemVersion ?? '0.1',
+    systemVersion: root.dataset.systemVersion ?? '1.0.0',
     designer: root.dataset.designer === '1',
     itab: 'design',
 };
@@ -63,9 +63,16 @@ const iconClass = (pix: string, version: VersionInfo): string | null => {
     if (version.icons === 'fa4') { return `fa fa-${value}`; }
     return /^(regular|brands) /.test(value) ? `fa-${value}` : `fa-solid fa-${value}`;
 };
+/** An icon of an example may name the Moodle icon a version uses instead, when that version has no icon with the first id
+ * (`<i data-pix="t/angles-left" data-pix-v41="t/left">`): the example of that version, and its code, use that one. */
+const iconsFor = (html: string, version: VersionInfo): string => html.replace(/<i\b[^>]*>/g, (tag) => {
+    const other = new RegExp(`\\sdata-pix-${version.id}="([^"]*)"`).exec(tag)?.[1];
+    const clean = tag.replace(/\sdata-pix-v\d+="[^"]*"/g, '');
+    return other ? clean.replace(/data-pix="[^"]*"/, `data-pix="${other}"`) : clean;
+});
 const drawIcons = (scope: ParentNode, version: VersionInfo): void => {
     $$('[data-pix]', scope).forEach((icon) => {
-        const pix = icon.dataset.pix ?? '';
+        const pix = icon.getAttribute(`data-pix-${version.id}`) ?? icon.dataset.pix ?? '';
         const classes = iconClass(pix, version);
         icon.className = `icon fa-fw ${classes ?? 'ds-icon-missing'}`;
         icon.title = classes ? '' : `${pix}: ${text.unavailable}`;
@@ -147,7 +154,7 @@ const apply = (): void => {
     });
     frames.forEach((frame) => {
         const source = frame.dataset.source ?? '';
-        const shown = version.bootstrap.startsWith('4') ? (frame.dataset.sourceBs4 ?? toBootstrap4(source)) : source;
+        const shown = iconsFor(version.bootstrap.startsWith('4') ? (frame.dataset.sourceBs4 ?? toBootstrap4(source)) : source, version);
         frame.innerHTML = shown;
         const block = frame.closest('.ds-example');
         const note = block?.querySelector<HTMLElement>('.ds-nodark');

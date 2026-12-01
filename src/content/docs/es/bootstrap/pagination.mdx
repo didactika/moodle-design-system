@@ -36,7 +36,7 @@ La paginación deja moverse por las páginas de una lista o una tabla. Muestra l
 
 ## Anatomía
 
-**La paginación de una lista** es la que usan todos los plugins (es la de Delegate account): una fila en el pie de la tarjeta con, a la izquierda, la etiqueta **Filas por página** y un select pequeño, y a la derecha el **rango** ("21–40 de 312") y **dos botones de icono redondos**, anterior y siguiente. Un botón que no se puede usar se desactiva, nunca se oculta, para que la fila no cambie de ancho.
+**La paginación de una lista** es la que usan todos los plugins (es la de Delegate account): una fila en el pie de la tarjeta con, a la izquierda, la etiqueta **Filas por página** y un select pequeño, y a la derecha el **rango** ("21–40 de 312") y **cuatro flechas**: primera, anterior, siguiente y última página. Cada flecha es un botón de icono pequeño de contorno (`btn btn-outline-secondary btn-sm btn-icon`), un cuadrado redondeado con el icono que Moodle le da en cada versión, y las cuatro forman un grupo (`btn-group`) que mantiene un espacio entre ellas. Una lista corta, de dos o tres páginas, puede quedarse solo con anterior y siguiente. Una flecha que no lleva a ninguna parte (primera y anterior en la primera página, siguiente y última en la última) no se dibuja y su hueco queda vacío (`invisible`), para que la fila no cambie de ancho.
 
 **Las páginas numeradas** (`pagination`, `page-item`, `page-link`) son para los sitios donde la persona necesita saltar a una página concreta de una lista corta, y para las páginas propias de Moodle que ya las usan.
 
@@ -46,7 +46,7 @@ La paginación deja moverse por las páginas de una lista o una tabla. Muestra l
 
 <Example title="Paginación de una lista" src="pagination/list" />
 
-La primera fila es la versión completa, para listas de muchas filas. La segunda es la versión corta, para una lista que solo avanza (un feed, un registro que carga más). La tercera es la versión con texto, para un flujo donde solo importa la página siguiente.
+La primera fila es la versión por defecto, para cualquier lista: filas por página, el rango y las cuatro flechas. La segunda es la variante para una lista corta (dos o tres páginas): la misma fila solo con anterior y siguiente. La tercera es la versión con texto, para un flujo donde solo importa la página siguiente.
 
 ### Páginas numeradas
 
@@ -89,7 +89,8 @@ El select siempre muestra una de sus opciones: cuando todas las filas caben en l
 | Combinación | Para qué usarla |
 |---|---|
 | Páginas numeradas × pocas páginas | Hasta unas nueve páginas: muéstralas todas, con anterior y siguiente. |
-| Paginador de lista × muchas filas | Filas por página, el rango («21–40 de 312») y las cuatro flechas. Bajo una tabla, dentro de la tarjeta que la contiene. |
+| Paginador de lista × muchas filas | Filas por página, el rango («21–40 de 312») y las cuatro flechas (primera, anterior, siguiente, última). Bajo una tabla, dentro de la tarjeta que la contiene. Es la versión por defecto. |
+| Paginador de lista × lista corta | La misma fila solo con anterior y siguiente, para una lista de dos o tres páginas. |
 | Anterior / Siguiente × asistente | Dos botones y «Página 3 de 16» para un flujo donde solo importa la página siguiente. |
 | Tamaño | Pequeña bajo una tabla densa, normal en el resto. |
 
@@ -99,7 +100,7 @@ El select siempre muestra una de sus opciones: cuando todas las filas caben en l
 |---|---|
 | El paginador dice «21–40 de 312» en vez de solo numerar páginas | La gente quiere saber cuánto hay, no en qué número de página está. |
 | Las filas por página son un selector junto al recuento | El usuario puede mostrar más filas sin salir de la lista, y la elección está donde está el recuento. |
-| Las flechas son un grupo de botones con icono | Se alinean con el resto de botones y son fáciles de pulsar. |
+| Las flechas son un grupo de botones de icono pequeños, separados por un espacio, cada uno un cuadrado redondeado | Se alinean con el resto de botones, un borde nunca toca otro y cada uno es fácil de pulsar. |
 | La página actual va rellena y las demás son simples | Hay un «estás aquí» claro. |
 
 ## Clases
@@ -110,7 +111,7 @@ El select siempre muestra una de sus opciones: cuando todas las filas caben en l
 | `pagination-sm`, `pagination-lg` | Más pequeña y más grande |
 | `page-item`, `page-link` | Un elemento y su enlace |
 | `active`, `disabled` | Estado de un elemento |
-| `data-region="pager"`, `form-select form-select-sm`, `btn btn-outline-secondary btn-icon` | La paginación de una lista: filas por página, rango y dos flechas redondas |
+| `data-region="pager"`, `form-select form-select-sm`, `btn-group`, `btn btn-outline-secondary btn-sm btn-icon` | La paginación de una lista: filas por página, rango y las cuatro flechas (primera, anterior, siguiente, última) sobre cuadrados redondeados |
 
 ## En esta versión
 
@@ -130,6 +131,8 @@ Bootstrap 4.6 compila sus colores en las clases, así que un tema recolorea el c
 
 Bootstrap 4.6 compila sus colores en las clases, así que un tema recolorea el componente recompilando su hoja de estilos.
 
+Moodle 4.1 no tiene icono para la primera y la última página (`t/angles-left`, `t/angles-right`): su paginador usa `t/left` y `t/right` para ellas, e `i/previous` e `i/next` como las demás versiones.
+
 </Only>
 
 ## Accesibilidad
@@ -137,4 +140,4 @@ Bootstrap 4.6 compila sus colores en las clases, así que un tema recolorea el c
 - El envoltorio es un `nav` con `aria-label`.
 - La página actual lleva `aria-current="page"`.
 - Un enlace desactivado lleva `aria-disabled="true"` y `tabindex="-1"`.
-- Anterior y siguiente llevan palabras o un `aria-label`, nunca solo una flecha.
+- Primera, anterior, siguiente y última llevan palabras o un `aria-label` y un `title`, nunca solo una flecha.

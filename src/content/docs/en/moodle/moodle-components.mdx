@@ -32,3 +32,12 @@ Moodle 5.3 ships a design system of its own, a set of components with the prefix
 - In Moodle 5.3, where a page shows one of these parts, write the `mds-` markup; the design system does not restyle it.
 - In Moodle 4.x there are no `mds-` classes: use the Bootstrap component of the same name, which the rest of this reference documents.
 - Never mix both in the same screen: the 4.x and 5.x versions of a plugin may differ in markup and share the look.
+
+## Without touching the markup of Moodle
+
+A plugin applies the design system with CSS over the Bootstrap classes and the classes of Moodle forms (`.mform`, `.form-control`, `.form-select`, `.form-check-input`), scoped to its own content: a wrapper of the plugin around what it draws (a form it displays, a dialog it opens) or the id of the body of its own pages. That is how the fields, selects, checkboxes and radios of a Moodle form, a settings page of the plugin or an activity form take the look of the system while Moodle still draws them.
+
+- No script moves, replaces, hides or rebuilds an element Moodle draws (the name of an activity, its menu, its completion, a field of a form, a select): an update of Moodle may change that markup and the plugin breaks with it.
+- No style reaches markup of Moodle outside the plugin (the course page, the action menu of an activity, `.activity-item`, `.fitem`).
+- What Moodle offers through its APIs is used instead: capabilities (Moodle leaves out what a person may not do), `hideIf` and `disabledIf` in a form, the content and the text after the link of an activity (`cm_info::set_content`, `set_after_link`), and the callbacks and hooks of Moodle.
+- A select of a Moodle form may open the list of the system as an enhancement: the native select stays in its place and keeps its value, its events and its validation, the list of the system only opens beside it, and without the script the native list still works.

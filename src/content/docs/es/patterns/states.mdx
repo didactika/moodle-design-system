@@ -24,7 +24,7 @@ Una pantalla no está terminada cuando se ve bien con datos. La gente ve los otr
 
 1. **Algo nuevo** (una página, una pestaña, una sección de una lista) muestra su esqueleto **al instante**: lo que hay en pantalla pertenece a otra cosa, y mostrarlo mientras carga lo nuevo sería incorrecto, no solo viejo.
 2. **Lo mismo otra vez** (una búsqueda, un filtro, otra página de una lista) atenúa lo que hay en pantalla al instante y muestra esqueletos solo si la respuesta tarda más de **300 ms**; una vez a la vista se quedan al menos **300 ms**, así una respuesta rápida nunca los hace parpadear.
-3. Los esqueletos mantienen la **altura** y las **columnas** del contenido final. En una tabla, filas de la altura correcta en el mismo `<colgroup>` que las filas (una barra mide lo que una línea de texto, la segunda línea de un nombre es una barra más pequeña, las acciones son círculos del tamaño de sus botones); en una tarjeta, las líneas de su texto. Nada se mueve cuando llegan los datos.
+3. Los esqueletos mantienen la **altura** y las **columnas** del contenido final. En una tabla, filas de la altura correcta en el mismo `<colgroup>` que las filas (una barra mide lo que una línea de texto, la segunda línea de un nombre es una barra más pequeña, las acciones son cuadrados redondeados del tamaño de sus botones); en una tarjeta, las líneas de su texto. Nada se mueve cuando llegan los datos.
 4. Un paginador o una cuenta que dependen de los datos se ocultan mientras cargan y vuelven con ellos.
 5. Para una espera larga (más de diez segundos), di qué ocurre y ofrece cancelar si se puede.
 6. Marca la región como ocupada (`aria-busy="true"`) y conserva su etiqueta; el esqueleto en sí es `aria-hidden`.

@@ -54,7 +54,7 @@ A figure, its label and its trend, next to an icon box. For dashboards and summa
 
 ### Cards that are links
 
-A card that leads somewhere (`card-hover`) lifts a little under the pointer and draws the focus ring around the whole card.
+A card that leads somewhere (`card-hover`) darkens its border and deepens its shadow under the pointer, without moving, and draws the focus ring around the whole card. The Didactika theme also lifts it one pixel.
 
 <Example title="Action cards" src="cards/actions" />
 
@@ -90,7 +90,7 @@ Badges, a progress bar, icons and a footer with actions in the same card: a cour
 | A hairline border and a very soft shadow | The card separates from the page without the heavy outline that makes a page of cards look like a form. |
 | A larger radius and more padding | It reads as a surface you can put things on; content never touches the edge. |
 | The header and footer have no fill | They are metadata, so they do not compete with the title in the body. |
-| Cards that are links lift and show one ring around the whole card | The user knows the whole card is the target and sees where the keyboard is. |
+| Cards that are links deepen their shadow on hover, without moving, and show one ring around the whole card | The user knows the whole card is the target and sees where the keyboard is. |
 | Icons sit in an icon box | The same piece is used in alerts, toasts, dialogs and cards, so an icon always means the same kind of thing. |
 
 ## Classes
@@ -103,7 +103,7 @@ Badges, a progress bar, icons and a footer with actions in the same card: a cour
 | `card-img-top` | Image at the top |
 | `card-link` | Links in a row |
 | `row g-0`, `col-md-*` | Horizontal layout |
-| `card-hover` | A card that is a link: it lifts on hover and shows the focus ring (Didactika) |
+| `card-hover` | A card that is a link: a stronger border and shadow on hover and the focus ring (Didactika) |
 | `card-flat` | A card without a shadow (Didactika) |
 | `icon-box`, `p-1`, `p-3` | The icon box, a square with rounded corners, in other sizes (Moodle); `rounded-circle` only for a person |
 | `d-flex flex-column`, `h3 fw-bold mb-0`, `small text-muted`, `fw-semibold` | A figure with its label and trend |

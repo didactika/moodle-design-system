@@ -18,7 +18,7 @@ La pantalla más repetida de un plugin es una lista sobre la que se trabaja: cur
 ## Anatomía
 
 1. **Cabecera de página** (`data-region="page-header"`): dónde estás, el título con su contexto y la acción principal de la página.
-2. **Tarjeta con la lista**: la **barra de herramientas** (`data-region="filters"`), la **tabla** en su caja (`data-region="tablewrap"`) y, debajo, el **paginador** (`data-region="foot"`).
+2. **Tarjeta con la lista**: la **barra de herramientas** (`data-region="filters"`), la **tabla** en su caja (`data-region="tablewrap"`) y, debajo, el **paginador** (`data-region="foot"`): filas por página, el rango y las cuatro flechas (primera, anterior, siguiente, última), botones de icono pequeños de contorno sobre cuadrados redondeados.
 3. **Barra de herramientas**: la búsqueda al principio; al final, los **chips de filtro** (`btn-sm btn-outline-secondary rounded-pill`), cuando son el único filtro, y el botón que quita todos los filtros (`data-action="clearfilters"`). Una lista con menús de filtro lleva menús en lugar de chips (consulta [buscar y filtrar](../search-filter/)).
 4. **Acciones de una fila**, siempre visibles, al final de la fila.
 
@@ -40,7 +40,7 @@ La búsqueda, los chips y el botón que los quita van justo encima de la tarjeta
 | Pestañas y barra (barra fuera) | 1,5 rem |
 | Barra de herramientas y tabla | 0 dentro de la tarjeta, una línea fina las separa; 1 rem fuera de ella |
 | Tabla y paginador | 0, dentro de la misma tarjeta: la línea de la última fila y la del paginador caen en el mismo píxel |
-| Celdas | 0,75 rem arriba y abajo, 1 rem a los lados |
+| Celdas | 0,8125 rem (13 px) arriba y abajo, 1 rem a los lados |
 | Acciones de fila | 2 px entre botones de icono |
 
 La tarjeta ocupa todo el ancho de la columna. Las columnas las fija la tabla, nunca lo que contienen sus filas: un `<colgroup>` dice qué contiene cada columna y la tabla da a cada tipo su ancho (consulta [tablas](../../bootstrap/tables/)), así una búsqueda, un filtro, otra página o el esqueleto nunca las mueven.
@@ -50,7 +50,7 @@ La tarjeta ocupa todo el ancho de la columna. Las columnas las fija la tabla, nu
 1. Escribir en la búsqueda acota la lista tras una pausa corta (unos 300 ms), nunca a cada tecla, y la cuenta de la cabecera cambia con ella.
 2. Un chip se aplica al instante y vuelve a la primera página. Las cuentas de los chips se calculan con la búsqueda aplicada, así un chip nunca promete filas que no hay.
 3. Pulsar una cabecera ordenable ordena por esa columna; pulsar de nuevo la invierte. Solo se ordena una columna a la vez y la flecha muestra cuál.
-4. Una fila se abre por su nombre; los botones de icono del final son las acciones rápidas (editar, ocultar). Una destructiva pide confirmación. Las acciones de un mismo tipo están siempre en el mismo sitio: mostrar y ocultar comparten un hueco, editar tiene el siguiente y eliminar el último; una fila sin alguna de ellas deja su hueco vacío, de modo que cada acción se encuentra en una columna.
+4. Una fila se abre por su nombre; los botones de icono del final son las acciones rápidas (editar, ocultar). Una destructiva pide confirmación. Las acciones de un mismo tipo están siempre en el mismo sitio: mostrar y ocultar comparten un hueco, editar tiene el siguiente y eliminar el último; una fila sin alguna de ellas deja su hueco vacío, de modo que cada acción se encuentra en una columna. Una acción que la persona no puede hacer ahora (sin permiso, o bloqueada por una regla) tampoco se dibuja y deja su hueco vacío; nunca se muestra desactivada.
 5. Cambiar las filas por página vuelve a la primera página.
 6. El estado de la lista (pestaña, búsqueda, chips, orden, página) se guarda en la dirección, así un enlace o una recarga vuelven a la misma lista.
 
