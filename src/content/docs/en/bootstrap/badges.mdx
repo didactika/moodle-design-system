@@ -26,7 +26,7 @@ A badge is a short label: a count (4 messages) or a status (Completed, Hidden). 
 <Rule kind="dont" title="Don't">
 
 - Write sentences in a badge.
-- Use badges as buttons.
+- Use badges as buttons; the one exception is the "+N" that opens the badges a row hides (see the combinations).
 - Use many colours in one list: it stops meaning anything.
 
 </Rule>
@@ -64,6 +64,7 @@ Didactika adds the variants most statuses need. Soft (`badge-soft`) is the tint 
 | Filled × count | Counters on buttons and icons: filled, in a pill, in danger when it asks for attention. |
 | Outline × secondary | A tag that describes without alerting (a category, a version). |
 | Badge + icon | An icon before the text for a status that has one (Completed with a check). Not both an icon and a dot. |
+| Badges × overflow | When only a few badges fit (three on the course page), the last one is a "+N" that opens the rest in a dialog: a `button` with the look of a soft badge (`badge badge-soft rounded-pill`), a stronger tint on hover and the focus ring. |
 | Badge × corner | A counter on the corner of an icon button or an avatar (`badge-float` inside `position-relative`). |
 
 ## What Didactika changes and why

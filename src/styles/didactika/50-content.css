@@ -159,7 +159,7 @@
 .ds-v-scope [data-region="tablewrap"] .table:has(> colgroup) thead th { overflow: hidden; text-overflow: ellipsis; }
 .ds-v-scope .table col[data-column="name"] { width: 28%; }
 .ds-v-scope .table col[data-column="select"] { width: 2.75rem; }
-.ds-v-scope .table col[data-column="toggle"] { width: 5rem; }
+.ds-v-scope .table col[data-column="toggle"] { width: 6.5rem; }
 .ds-v-scope .table col[data-column="number"] { width: 7rem; }
 .ds-v-scope .table col[data-column="actions"] { width: 7.5rem; }
 .ds-v-scope .table col[data-column="status"] { width: 9rem; }
