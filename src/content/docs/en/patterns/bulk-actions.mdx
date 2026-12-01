@@ -28,7 +28,7 @@ The example draws the bar in the flow of the page (`position-static`); on a real
 
 1. The bar **appears with the first selected row** and goes away when the last one is unchecked or when the user clears the selection. It slides in; it never moves the table.
 2. The checkbox of the header selects the rows of the **current page** and shows a mixed state when only some are selected. When the page is selected and the list has more, the bar offers **"Select all 48"** next to the count.
-3. The actions are the same as the row actions, in the same order, with their label: in a bar there is room for words. The destructive one is last, in the danger tone.
+3. The actions are the same as the row actions, in the same order, with their label: in a bar there is room for words. The destructive one is last, in the danger tone. The bar only holds the actions the person may take on at least one of the selected rows; the others are not drawn, not even disabled, and the bar changes with the selection.
 4. A destructive action confirms with the quantity ("Delete 3 courses?") and, where it can be undone, offers "Undo" afterwards (see "Confirm, do and undo").
 5. After an action the selection is cleared and the result is announced.
 6. Changing the filter, the search or the page clears the selection, unless "all" was chosen deliberately.
@@ -75,6 +75,7 @@ The bar wraps and is centred: count and clear on the first line, the actions bel
 ## Before shipping
 
 - [ ] Every action of the bar also exists for a single row.
+- [ ] The bar shows no action the person cannot take on what is selected.
 - [ ] "Select all N" says the real number.
 - [ ] The destructive action confirms with the quantity.
 - [ ] A partial failure is reported and can be retried.
