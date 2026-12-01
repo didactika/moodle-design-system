@@ -7,6 +7,10 @@ order: 3
 
 The design system and the theme have their own versions, chosen in the bar at the top. A version of the theme never changes the design system.
 
+## Design system v1.0.1
+
+- Not drawing what the person cannot use applies only to the actions of a table row, which keep their slot empty. Every other control is drawn and disabled while it cannot act: the arrows of a pager that lead nowhere, and the button that clears the filters while nothing narrows the list.
+
 ## Design system v1.0.0
 
 - No button is shown disabled because the person cannot use it: an action without permission or locked by a rule is not drawn (its slot stays empty in a list), and the button that clears the filters only appears while something narrows the list. A select of a Moodle form may open the list of the system while the native select keeps its value and events.
