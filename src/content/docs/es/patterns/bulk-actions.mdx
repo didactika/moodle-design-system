@@ -28,7 +28,7 @@ El ejemplo dibuja la barra en el flujo de la página (`position-static`); en una
 
 1. La barra **aparece con la primera fila seleccionada** y se va cuando se desmarca la última o la persona quita la selección. Entra deslizándose; nunca mueve la tabla.
 2. La casilla de la cabecera selecciona las filas de la **página actual** y muestra un estado mixto cuando solo algunas están seleccionadas. Cuando la página está seleccionada y la lista tiene más, la barra ofrece **"Seleccionar las 48"** junto a la cuenta.
-3. Las acciones son las mismas que las acciones de fila, en el mismo orden, con su etiqueta: en una barra hay sitio para palabras. La destructiva va la última, en el tono de peligro.
+3. Las acciones son las mismas que las acciones de fila, en el mismo orden, con su etiqueta: en una barra hay sitio para palabras. La destructiva va la última, en el tono de peligro. La barra solo lleva las acciones que la persona puede hacer sobre al menos una de las filas seleccionadas; las demás no se dibujan, ni siquiera desactivadas, y la barra cambia con la selección.
 4. Una acción destructiva confirma con la cantidad ("¿Eliminar 3 cursos?") y, donde se puede deshacer, ofrece "Deshacer" después (mira "Confirmar, hacer y deshacer").
 5. Tras una acción se quita la selección y se anuncia el resultado.
 6. Cambiar el filtro, la búsqueda o la página quita la selección, salvo que se haya elegido "todas" a propósito.
@@ -75,6 +75,7 @@ La barra se reparte en líneas y se centra: cuenta y quitar en la primera, las a
 ## Antes de publicar
 
 - [ ] Cada acción de la barra existe también para una sola fila.
+- [ ] La barra no muestra ninguna acción que la persona no pueda hacer sobre lo seleccionado.
 - [ ] "Seleccionar las N" dice el número real.
 - [ ] La acción destructiva confirma con la cantidad.
 - [ ] Un fallo parcial se informa y se puede reintentar.

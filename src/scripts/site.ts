@@ -37,7 +37,7 @@ const state: {version: string; mode: Mode | null; brand: boolean; themeVersion: 
     mode: (root.dataset.theme as Mode | undefined) || null,
     brand: root.dataset.brand === '1',
     themeVersion: root.dataset.themeVersion ?? '0.1',
-    systemVersion: root.dataset.systemVersion ?? '1.0.0',
+    systemVersion: root.dataset.systemVersion ?? '1.0.1',
     designer: root.dataset.designer === '1',
     itab: 'design',
 };

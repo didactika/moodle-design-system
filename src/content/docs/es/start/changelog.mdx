@@ -7,6 +7,11 @@ order: 3
 
 El sistema de diseño y el tema tienen sus propias versiones, que se eligen en la barra de arriba. Una versión del tema nunca cambia el sistema de diseño.
 
+## Sistema de diseño v1.0.1
+
+- No dibujar lo que la persona no puede usar se aplica solo a las acciones de una fila de tabla, que dejan su hueco vacío. Cualquier otro control se dibuja y queda desactivado mientras no puede actuar: las flechas de un paginador que no llevan a ninguna parte y el botón que quita los filtros mientras nada acota la lista.
+- La barra de acciones en bloque aparece solo con una selección y lleva solo las acciones que la persona puede hacer sobre lo seleccionado; las demás no se dibujan.
+
 ## Sistema de diseño v1.0.0
 
 - Ningún botón se muestra desactivado porque la persona no pueda usarlo: una acción sin permiso o bloqueada por una regla no se dibuja (en una lista su hueco queda vacío), y el botón que quita los filtros solo aparece mientras algo acota la lista. Un select de un formulario de Moodle puede abrir la lista del sistema mientras el select nativo conserva su valor y sus eventos.
