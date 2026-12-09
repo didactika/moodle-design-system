@@ -17,7 +17,7 @@ const t = ui[lang];
 const f = t.foot;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const {organisation, repository, founders, funding} = project;
-const max = 8;
+const max = 3;
 const cofounders = new Set(founders.map((p) => p.login.toLowerCase()));
 /** Everyone who has contributed to the repositories of the organisation, except the co-founders, who are shown on their own. */
 const seed = project.contributors.filter((p) => !cofounders.has(p.login.toLowerCase()));
