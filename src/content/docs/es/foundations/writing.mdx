@@ -5,17 +5,48 @@ group: foundations
 order: 8
 ---
 
-El texto de la interfaz es parte del diseño: un botón claro ahorra una consulta al soporte. Estas reglas valen para todos los plugins, en español y en inglés.
+El texto de la interfaz es parte del diseño: un botón claro ahorra una consulta al soporte. Estas reglas valen para todos los plugins, en cada idioma que hablan, y siguen a Moodle: un plugin se lee como el Moodle que lo rodea.
 
 ## Reglas
 
 - **Un botón dice lo que hace**, con un verbo y, si hace falta, el objeto: "Guardar cambios", "Eliminar 3 cursos". Nunca "Aceptar", "Sí" o "Enviar".
 - **Un título dice qué hay aquí o qué se pide**, en minúscula salvo la primera letra, sin punto final.
-- **Un error dice qué pasó y cómo arreglarlo**, junto al campo, sin culpar: "Usa letras, números y guiones" y no "Valor no válido".
+- **Un error dice qué pasó y cómo arreglarlo**, junto al campo, sin culpar: "Use letras, números y guiones" y no "Valor no válido".
 - **Un estado vacío dice qué falta y qué hacer**, en dos líneas cortas como máximo.
 - **Una confirmación nombra lo que se perderá**, y su botón repite la acción ("Eliminar curso").
 - **Números, fechas y unidades siguen el idioma de la página** y se escriben igual en toda la pantalla.
 - **No grites**: ni mayúsculas para enfatizar, ni signos de exclamación, ni emoji en mensajes del sistema.
+
+## A quién habla el texto
+
+La mayor parte del texto no habla a nadie. Botones, etiquetas, títulos, opciones de menú, cabeceras de tabla y ajustes nombran la acción o la cosa, como hace Moodle: "Añadir un bloque", "Editar perfil", "Guardar cambios". No tienen trato que equivocar.
+
+Solo el texto que de verdad habla a alguien se dirige al lector: un mensaje, una confirmación, un error, un correo, una ayuda. Aun entonces, es mejor una frase que no necesite pronombre cuando suena natural: "Aún no hay cursos", y no "Usted aún no tiene cursos".
+
+Cuando el texto se dirige al lector, lo hace como el paquete de idioma de Moodle en ese idioma, nunca con otro trato:
+
+| Idioma | Al lector se le trata de | Botones y etiquetas | Moodle (`forgotten`) |
+|---|---|---|---|
+| Inglés | *you* | Imperativo: "Save changes" | Forgotten your username or password? |
+| Español (`es`) | *usted*, sin el pronombre | Infinitivo: "Guardar cambios" | ¿Olvidó su nombre de usuario o contraseña? |
+| Francés (`fr`) | *vous*; *veuillez* para pedir | Infinitivo: "Enregistrer", "Ajouter un bloc" | Nom d’utilisateur ou mot de passe oublié ? |
+| Portugués (`pt`, Portugal) | Tercera persona, sin *você* ni *tu* | Infinitivo: "Guardar alterações" | Esqueceu-se do seu nome de utilizador ou da senha? |
+| Italiano (`it`) | *tu* | Imperativo (*tu*): "Salva modifiche" | Hai dimenticato lo username o la password? |
+
+- **Una variante regional es un paquete propio**, con su trato y sus palabras: `pt_br` trata de *você* y dice *usuário* y *arquivo*, así que sus formas nunca van en `pt`, ni al revés.
+- **Se copia la norma de Moodle, no sus excepciones.** Algunas cadenas del núcleo se colaron con otro trato (el aviso de un nuevo inicio de sesión dice *tu cuenta* en español), y muchos plugins de terceros dentro de los paquetes no siguen a Moodle en absoluto. No son referencia.
+
+## Cadenas de idioma
+
+- **Todo texto sale de una cadena** (`get_string()`), y cada cadena se sostiene sola: una frase nunca se construye juntando cadenas. Los valores van en marcadores, `{$a}` o `{$a->nombre}` con un nombre que un traductor entienda, y una traducción puede moverlos.
+- **El inglés se escribe con mayúscula solo al principio y con ortografía británica**, como el de Moodle: *enrol*, *enrolment*, *behaviour*, *colour*, *organise*, *licence* para el sustantivo. Sin punto final en un botón, una etiqueta o un título; una frase termina con uno. *Log in* es el verbo y *login* el sustantivo.
+- **Palabras que se evitan**: *please* y *sorry*, salvo cuando algo es incómodo o el producto falló; *see*, porque no todos ven (*view*, *show*); *click here* y *read more*, porque un enlace dice adónde lleva.
+- **La ayuda** de un campo `foo` va en `foo_help`, y la descripción de un ajuste de administración en `foo_desc`, en frases completas.
+- **Las palabras de Moodle en cada idioma**: en español *Área personal* y *Calificaciones*; en francés *Tableau de bord* y *courriel*; en portugués *disciplina* para un curso, *utilizador* y *ficheiro*; en italiano *Dashboard*, *username* y *password*, que Moodle deja en inglés.
+- **La tipografía de cada idioma**: el español abre sus preguntas y exclamaciones (`¿`, `¡`); el francés usa el apóstrofo tipográfico (`’`), un espacio de no separación antes de `? ! : ;`, comillas latinas (`« »`) y el carácter de puntos suspensivos (`…`).
+- **Traducciones**: el directorio de plugins de Moodle espera solo `lang/en` dentro de un plugin; los demás idiomas se aportan en [lang.moodle.org](https://lang.moodle.org) una vez aprobado el plugin.
+
+Fuentes: el [estilo de código para las cadenas de idioma](https://moodledev.io/general/development/policies/codingstyle#language-strings) de Moodle, la [lista de comprobación para publicar un plugin](https://moodledev.io/general/community/plugincontribution/checklist#strings), sus guías de contenido sobre [gramática](https://moodledev.io/general/contentguidelines/styleguide/grammar), [palabras](https://moodledev.io/general/contentguidelines/styleguide/wordlist), [traducción](https://moodledev.io/general/contentguidelines/styleguide/translation) y [mensajes de error](https://moodledev.io/general/contentguidelines/productwriting/errormsg), y los paquetes de idioma oficiales.
 
 ## Antes y después
 
@@ -23,18 +54,28 @@ El texto de la interfaz es parte del diseño: un botón claro ahorra una consult
 |---|---|
 | Aceptar / Cancelar | Eliminar curso / Cancelar |
 | Error: entrada no válida | El ID del curso no puede tener espacios. |
-| Sin datos | Aún no hay cursos. Crea uno o importa una copia. |
+| Sin datos | Aún no hay cursos. Cree uno o importe una copia. |
+| Usted aún no tiene cursos | Aún no hay cursos |
 | ¿Seguro? | ¿Eliminar 3 cursos? También se borran sus calificaciones. |
 | Enviar | Crear curso |
 | Operación completada con éxito | 3 cursos eliminados. Deshacer |
+| Haga clic aquí para ver la guía | Leer la guía para importar |
 
 ## Dónde va el texto
 
 | Pieza | Longitud | Tono |
 |---|---|---|
-| Botón | 1–3 palabras | Imperativo |
+| Botón | 1–3 palabras | Un verbo, en la forma que Moodle da a los botones en ese idioma (infinitivo en español) |
 | Etiqueta de campo | 1–4 palabras | Un sustantivo, no una pregunta |
 | Ayuda bajo un campo | Una línea | Qué se permite, con un ejemplo si ayuda |
 | Alerta | Una o dos líneas | Qué pasó y luego qué hacer |
 | Toast | Una línea | El resultado; una acción solo si se puede deshacer |
 | Título de un diálogo | Una pregunta o una acción | Las mismas palabras que el botón que lo abre |
+
+## Antes de publicar
+
+- [ ] Botones, etiquetas y títulos nombran la acción o la cosa y no hablan a nadie.
+- [ ] El texto que habla al lector usa el trato de Moodle en ese idioma: *you*, *usted*, *vous*, la tercera persona en portugués, *tu* en italiano.
+- [ ] Cada cadena se sostiene sola, con marcadores, y ninguna se junta con otra.
+- [ ] El inglés va con mayúscula solo al principio y ortografía británica, sin *please*, *click here* ni *see*.
+- [ ] Cada idioma usa las palabras y la tipografía de Moodle en ese idioma.
