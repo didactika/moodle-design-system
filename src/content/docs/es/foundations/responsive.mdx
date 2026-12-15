@@ -48,7 +48,7 @@ La disposición usa la rejilla y las utilidades de Bootstrap (`col-md-*`, `d-non
 
 ## Listas y tablas
 
-Por debajo de 768 px una tabla conserva la altura de su caja y:
+Por debajo de 768 px se desplaza la página, no la tabla: su caja mide lo que miden sus filas. La tabla empieza abajo en la pantalla, así que la página se desplaza igualmente, y una caja que se desplazara dentro mostraría dos o tres filas y atraparía el dedo. La tabla:
 
 1. **Sus celdas ocupan una sola línea** (`white-space: nowrap`), de modo que ninguna palabra se parte.
 2. **Se desplaza hacia los lados dentro de su caja**, nunca la página.
@@ -78,7 +78,7 @@ Un diálogo ocupa todo el ancho por debajo de 576 px y se desplaza dentro de su 
 ## Antes de publicar
 
 - [ ] La página no se desplaza hacia los lados a 360 px.
-- [ ] Cada tabla conserva su altura, se desplaza hacia los lados dentro de su caja y mantiene su primera columna a la vista.
+- [ ] Cada tabla mide lo que miden sus filas, se desplaza hacia los lados dentro de su caja y mantiene su primera columna a la vista.
 - [ ] Ninguna acción queda fuera de la pantalla sin una forma de alcanzarla.
 - [ ] Cada pestaña y cada chip están a la vista a 320 px, sin desplazamiento lateral.
 - [ ] Abrir un popover no mueve nada.

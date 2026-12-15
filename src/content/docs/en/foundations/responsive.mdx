@@ -48,7 +48,7 @@ Layout uses the grid and the utilities of Bootstrap (`col-md-*`, `d-none d-md-ta
 
 ## Lists and tables
 
-Under 768 px a table keeps the height of its box and:
+Under 768 px the page scrolls, not the table: its box is as tall as its rows. The table starts low on the screen, so the page scrolls anyway, and a box that scrolls inside it would show two or three rows and trap the finger. The table:
 
 1. **Its cells keep one line** (`white-space: nowrap`), so no word is broken.
 2. **It scrolls sideways inside its box**, never the page.
@@ -78,7 +78,7 @@ A dialog takes the whole width under 576 px and scrolls inside its body. A popov
 ## Before shipping
 
 - [ ] The page does not scroll sideways at 360 px.
-- [ ] Every table keeps its height, scrolls sideways inside its box and keeps its first column in view.
+- [ ] Every table is as tall as its rows, scrolls sideways inside its box and keeps its first column in view.
 - [ ] No action leaves the screen without a way to reach it.
 - [ ] Every tab and every chip is in view at 320 px, with no sideways scroll.
 - [ ] Opening a popover moves nothing.

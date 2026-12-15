@@ -5,7 +5,7 @@ group: foundations
 order: 8
 ---
 
-Interface text is part of the design: a clear button saves a support question. These rules apply to every plugin, in English and in Spanish.
+Interface text is part of the design: a clear button saves a support question. These rules apply to every plugin, in every language it speaks, and they follow Moodle: a plugin reads like the Moodle around it.
 
 ## Rules
 
@@ -17,6 +17,37 @@ Interface text is part of the design: a clear button saves a support question. T
 - **Numbers, dates and units follow the language of the page** and are written the same way everywhere on a screen.
 - **Do not shout**: no capitals for emphasis, no exclamation marks, no emoji in system messages.
 
+## Who the text speaks to
+
+Most text speaks to no one. Buttons, labels, headings, menu items, table headers and settings name the action or the thing, as Moodle does: "Add a block", "Edit profile", "Changes saved". They have no register to get wrong.
+
+Only text that really speaks to someone addresses the reader: a message, a confirmation, an error, an email, a help text. Even then, a sentence that needs no pronoun is better when it reads naturally: "No courses yet", not "You have no courses yet".
+
+When the text addresses the reader, it does so as Moodle's own language pack does in that language, never in another register:
+
+| Language | The reader is | Buttons and labels | Moodle (`forgotten`) |
+|---|---|---|---|
+| English | *you* | Imperative: "Save changes" | Forgotten your username or password? |
+| Spanish (`es`) | *usted*, without the pronoun | Infinitive: "Guardar cambios" | ¿Olvidó su nombre de usuario o contraseña? |
+| French (`fr`) | *vous*; *veuillez* to ask | Infinitive: "Enregistrer", "Ajouter un bloc" | Nom d’utilisateur ou mot de passe oublié ? |
+| Portuguese (`pt`, Portugal) | Third person, without *você* or *tu* | Infinitive: "Guardar alterações" | Esqueceu-se do seu nome de utilizador ou da senha? |
+| Italian (`it`) | *tu* | Imperative (*tu*): "Salva modifiche" | Hai dimenticato lo username o la password? |
+
+- **A regional variant is a pack of its own**, with its own register and words: `pt_br` speaks to *você* and says *usuário* and *arquivo*, so its forms never go into `pt`, nor the other way round.
+- **Copy the norm of Moodle, not its exceptions.** A few core strings slipped into another register (the notice of a new login says *tu cuenta* in Spanish), and many third-party plugins inside the packs do not follow Moodle at all. They are not a reference.
+
+## Language strings
+
+- **Every text comes from a string** (`get_string()`), and each string stands alone: a sentence is never built by joining strings. Values go in placeholders, `{$a}` or `{$a->name}` with a name a translator understands, and a translation may move them.
+- **English is written in sentence case and British spelling**, as Moodle's: *enrol*, *enrolment*, *behaviour*, *colour*, *organise*, *licence* for the noun. No full stop on a button, a label or a heading; a sentence ends with one. *Log in* is the verb and *login* the noun.
+- **Words to avoid**: *please* and *sorry*, except when something is inconvenient or the product failed; *see*, which not everyone can (*view*, *show*); *click here* and *read more*, since a link says where it goes.
+- **Help** for a field `foo` goes in `foo_help`, and the description of an admin setting in `foo_desc`, in full sentences.
+- **The words of Moodle in each language**: in Spanish *Área personal* and *Calificaciones*; in French *Tableau de bord* and *courriel*; in Portuguese *disciplina* for a course, *utilizador* and *ficheiro*; in Italian *Dashboard*, *username* and *password*, which Moodle keeps in English.
+- **The typography of each language**: Spanish opens its questions and exclamations (`¿`, `¡`); French uses the typographic apostrophe (`’`), a non-breaking space before `? ! : ;`, guillemets (`« »`) and the ellipsis character (`…`).
+- **Translations**: Moodle's plugin directory expects only `lang/en` inside a plugin; the other languages are contributed on [lang.moodle.org](https://lang.moodle.org) once the plugin is approved.
+
+Sources: Moodle's [coding style for language strings](https://moodledev.io/general/development/policies/codingstyle#language-strings), the [plugin contribution checklist](https://moodledev.io/general/community/plugincontribution/checklist#strings), its content guidelines on [grammar](https://moodledev.io/general/contentguidelines/styleguide/grammar), [words](https://moodledev.io/general/contentguidelines/styleguide/wordlist), [translation](https://moodledev.io/general/contentguidelines/styleguide/translation) and [error messages](https://moodledev.io/general/contentguidelines/productwriting/errormsg), and the official language packs.
+
 ## Before and after
 
 | Instead of | Write |
@@ -24,17 +55,27 @@ Interface text is part of the design: a clear button saves a support question. T
 | OK / Cancel | Delete course / Cancel |
 | Error: invalid input | The course ID cannot have spaces. |
 | No data | No courses yet. Create one or import a backup. |
+| You have no courses yet | No courses yet |
 | Are you sure? | Delete 3 courses? Their grades are deleted too. |
 | Submit | Create course |
 | Operation completed successfully | 3 courses deleted. Undo |
+| Click here for the guide | Read the guide to importing |
 
 ## Where the text goes
 
 | Piece | Length | Tone |
 |---|---|---|
-| Button | 1–3 words | Imperative |
+| Button | 1–3 words | A verb, in the form Moodle gives buttons in that language |
 | Field label | 1–4 words | A noun, not a question |
 | Help under a field | One line | What is allowed, with an example if it helps |
 | Alert | One or two lines | What happened, then what to do |
 | Toast | One line | The result; an action only if it can be undone |
 | Dialog title | A question or an action | The same words as the button that opens it |
+
+## Before shipping
+
+- [ ] Buttons, labels and headings name the action or the thing and speak to no one.
+- [ ] Text that speaks to the reader uses the register of Moodle in that language: *you*, *usted*, *vous*, the third person in Portuguese, *tu* in Italian.
+- [ ] Every string stands alone, with placeholders, and none is joined to another.
+- [ ] English is in sentence case and British spelling, without *please*, *click here* or *see*.
+- [ ] Each language uses the words and the typography of Moodle in that language.

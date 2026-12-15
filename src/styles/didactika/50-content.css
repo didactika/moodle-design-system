@@ -87,7 +87,7 @@
 .ds-v-scope .table .table-select .form-check { min-height: 0; margin: 0; padding-left: 0; }
 .ds-v-scope .table .table-select .form-check:not(.form-check-inline):not(.form-switch) .form-check-input { position: static; margin: 0; float: none; }
 .ds-v-scope .table .table-actions { width: 1%; text-align: right; white-space: nowrap; }
-.ds-v-scope .table .table-actions .btn + .btn { margin-left: .125rem; }
+.ds-v-scope .table .table-actions .btn + .btn { margin-left: .25rem; }
 /* The buttons of a row sit on the middle of the cell, not on the baseline of its line: the row is as tall as its buttons, never taller, so the
  * rows with actions and the rows without them keep one height, and the icons of every row line up. */
 .ds-v-scope .table :is(.table-actions, [data-column="actions"]) { line-height: 1; }
@@ -132,7 +132,7 @@
 .ds-v-scope .card { isolation: isolate; }
 
 /*
- * The box of a list (data-region="tablewrap"): the same height whatever it holds. With few rows there is room under them; with many it
+ * The box of a list (data-region="tablewrap"): on a computer, the same height whatever it holds. With few rows there is room under them; with many it
  * scrolls inside and the header stays in view. The room of the scrollbar is always kept (scrollbar-gutter), so the columns do not move when
  * the rows outgrow the box. A row brought into view stops under the header. With nothing to show, the empty state with its icon takes the
  * place of the table, at the same height.
@@ -144,6 +144,13 @@
 .ds-v-scope [data-region="tablewrap"] .table { border-collapse: separate; border-spacing: 0; }
 .ds-v-scope [data-region="tablewrap"] thead th { position: sticky; inset-block-start: 0; z-index: 1; background-color: var(--dd-surface); }
 .ds-v-scope [data-region="tablewrap"] > [data-region="empty"] { display: grid; place-content: center; justify-items: center; min-block-size: 100%; }
+/* On a phone the page scrolls, not the table. The table starts low on the screen, so the page scrolls anyway, and a box that scrolls
+ * inside it would show two or three rows and trap the finger: the box is as tall as its rows, and the empty state keeps a room of its
+ * own. */
+@media (max-width: 767.98px) {
+  .ds-v-scope .table-responsive[data-region="tablewrap"], .ds-v-scope [data-region="tablewrap"] { block-size: auto; }
+  .ds-v-scope [data-region="tablewrap"]:has(> [data-region="empty"]) { min-block-size: 18rem; }
+}
 /* While a search, a filter or a page loads, the rows on show dim; the rows of a skeleton (aria-hidden) do not. */
 .ds-v-scope [data-region="tablewrap"] tbody tr { transition: opacity var(--dd-ease); }
 .ds-v-scope [data-region="tablewrap"][aria-busy="true"] tbody tr:not([aria-hidden="true"]) { opacity: .6; }
@@ -178,7 +185,7 @@
 /* a short name written as code keeps the line of its small text: the line of the code itself would make it taller than its bar */
 .ds-v-scope [data-region="tablewrap"] tbody code { line-height: 1; }
 .ds-v-scope [data-region="tablewrap"] tbody .table-actions .placeholder, .ds-v-scope [data-region="tablewrap"] tbody [data-column="actions"] .placeholder { display: inline-block; width: var(--dd-h-sm); height: var(--dd-h-sm); margin-block: 0; margin-inline-start: 0; border-radius: var(--dd-radius-icon-sm); vertical-align: middle; }
-.ds-v-scope [data-region="tablewrap"] tbody :is(.table-actions, [data-column="actions"]) .placeholder + .placeholder { margin-inline-start: .125rem; }
+.ds-v-scope [data-region="tablewrap"] tbody :is(.table-actions, [data-column="actions"]) .placeholder + .placeholder { margin-inline-start: .25rem; }
 @keyframes dd-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .ds-v-scope [data-region="tablewrap"] tbody .placeholder { animation: none; }
