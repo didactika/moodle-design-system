@@ -7,6 +7,10 @@ order: 3
 
 The design system and the theme have their own versions, chosen in the bar at the top. A version of the theme never changes the design system.
 
+## Design system v1.0.4
+
+- What cannot act says so under the pointer: a disabled button, field, check, switch, range, menu item, tab or pager arrow shows the not-allowed cursor, and hover no longer tints it. Bootstrap let the pointer pass through them, so the cursor never showed. A link with `disabled` keeps letting the pointer pass, and the item around it shows the cursor; a link with no `href` and an item of a list group show it themselves.
+
 ## Design system v1.0.3
 
 - A link button answers the pointer with the tint of its colour and no border: it has no outline at rest, and a border on hover drew a box that was never there. Moodle's help icon takes neither, as in the rest of Moodle.
