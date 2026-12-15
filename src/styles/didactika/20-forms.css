@@ -33,14 +33,23 @@
 .ds-v-scope .btn:focus, .ds-v-scope .btn:focus-visible, .ds-v-scope .btn.ds-is-focus,
 .ds-v-scope .btn-check:focus-visible + .btn { outline: 0; box-shadow: 0 0 0 3px var(--dd-ring-c); }
 .ds-v-scope .btn:disabled, .ds-v-scope .btn.disabled { opacity: .55; box-shadow: none; }
+/* what cannot act says so under the pointer. Bootstrap lets the pointer pass through a disabled control (pointer-events: none), so its cursor never showed:
+ * a disabled button, field, check, range or item takes the pointer back, which the browser keeps from acting, and shows not-allowed. A link with .disabled
+ * would act if it took the pointer, so it keeps letting it pass and the item around it shows the cursor (the page-item of a pager, the nav-item of a tab,
+ * the li of a menu); without its href it leads nowhere and shows the cursor itself. Every hover below skips what is disabled. */
+.ds-v-scope :is(.btn, .form-control, .form-select, .custom-select, .form-check-input, .custom-control-input, .form-range, .custom-range, .dropdown-item, .nav-link, .page-link, .list-group-item):disabled { pointer-events: auto; cursor: not-allowed; }
+.ds-v-scope :is(.form-check-input, .custom-control-input):disabled ~ :is(.form-check-label, .custom-control-label),
+.ds-v-scope :is(.page-item.disabled, .nav-item:has(> .nav-link.disabled), li:has(> .dropdown-item.disabled)) { cursor: not-allowed; }
+/* an item that is no link (the li of a list group) and a link with no href lead nowhere, so they take the pointer back and show the cursor themselves */
+.ds-v-scope :is(.list-group-item.disabled:not(a, button), a.disabled:not([href])) { pointer-events: auto; cursor: not-allowed; }
 .ds-v-scope .btn-block { display: flex; width: 100%; }
 
 /* outline and link buttons: a tint of their colour for hover and pressed */
 .ds-v-scope .btn-link { --dd-c: var(--dd-primary); min-height: 0; padding: .25rem .75rem; color: var(--dd-c-ink); font-weight: 600; text-decoration: none; }
 .ds-v-scope .btn.btn[class*="btn-outline-"] { background-color: transparent; border-color: var(--dd-c); color: var(--dd-c-ink); }
-.ds-v-scope .btn.btn[class*="btn-outline-"]:hover, .ds-v-scope .btn.btn[class*="btn-outline-"].ds-is-hover { background-color: var(--dd-c-soft); border-color: var(--dd-c); color: var(--dd-c-ink); text-decoration: none; }
+.ds-v-scope .btn.btn[class*="btn-outline-"]:hover:not(:disabled), .ds-v-scope .btn.btn[class*="btn-outline-"].ds-is-hover { background-color: var(--dd-c-soft); border-color: var(--dd-c); color: var(--dd-c-ink); text-decoration: none; }
 /* a link button has no outline at rest, so on hover it takes only the tint: a border would draw a box that was never there */
-.ds-v-scope .btn.btn-link:hover, .ds-v-scope .btn.btn-link.ds-is-hover { background-color: var(--dd-c-soft); border-color: transparent; color: var(--dd-c-ink); text-decoration: none; }
+.ds-v-scope .btn.btn-link:hover:not(:disabled), .ds-v-scope .btn.btn-link.ds-is-hover { background-color: var(--dd-c-soft); border-color: transparent; color: var(--dd-c-ink); text-decoration: none; }
 /* Moodle's help icon stays as the rest of Moodle draws it: no tint behind the question mark */
 .ds-v-scope .btn.btn-link:is(.help-icon, [data-toggle="popover"], [data-bs-toggle="popover"]):is(:hover, .ds-is-hover) { background-color: transparent; }
 .ds-v-scope .btn.btn[class*="btn-outline-"]:focus, .ds-v-scope .btn.btn[class*="btn-outline-"].ds-is-focus { color: var(--dd-c-ink); }
@@ -226,10 +235,10 @@
 
 /* a tonal button: a soft tint of its colour behind the label, between the filled button and the outline; the plain icon button is btn-link btn-icon */
 .ds-v-scope .btn.btn-tonal { border-color: transparent; background-color: var(--dd-c-soft); box-shadow: none; color: var(--dd-c-ink); }
-.ds-v-scope .btn.btn-tonal:hover, .ds-v-scope .btn.btn-tonal.ds-is-hover { background-color: var(--dd-c-soft-2); color: var(--dd-c-ink); }
+.ds-v-scope .btn.btn-tonal:hover:not(:disabled), .ds-v-scope .btn.btn-tonal.ds-is-hover { background-color: var(--dd-c-soft-2); color: var(--dd-c-ink); }
 .ds-v-scope .btn.btn-tonal:disabled, .ds-v-scope .btn.btn-tonal.disabled { background-color: var(--dd-c-soft); color: var(--dd-c-ink); }
 .ds-v-scope .btn.btn-link.btn-icon { color: var(--dd-muted); }
-.ds-v-scope .btn.btn-link.btn-icon:hover, .ds-v-scope .btn.btn-link.btn-icon.ds-is-hover { background-color: var(--dd-surface-3); color: var(--dd-ink); }
+.ds-v-scope .btn.btn-link.btn-icon:hover:not(:disabled), .ds-v-scope .btn.btn-link.btn-icon.ds-is-hover { background-color: var(--dd-surface-3); color: var(--dd-ink); }
 
 /* ------------------------------------------------------------------ tags
  * A field that holds several values as removable tags, the way Moodle's own tag and autocomplete fields do. A select with the attribute
@@ -342,5 +351,5 @@
 .ds-v-scope [data-region="select-filter"] button:is(.form-select, .custom-select) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] { position: absolute; top: 50%; right: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--dd-radius-icon-sm); background-color: transparent; color: var(--dd-primary-ink); transform: translateY(-50%); transition: background-color var(--dd-ease); }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] .icon, .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] i { width: .875rem; height: .875rem; margin: 0; font-size: .875rem; }
-.ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear]:hover { background-color: color-mix(in srgb, var(--dd-primary) 14%, transparent); }
+.ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear]:hover:not(:disabled) { background-color: color-mix(in srgb, var(--dd-primary) 14%, transparent); }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear]:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--dd-ring); }

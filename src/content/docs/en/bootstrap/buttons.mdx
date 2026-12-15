@@ -108,6 +108,7 @@ Between the filled button and the outline there is a **tonal** one (`btn-tonal`)
 | Outline and link buttons answer with a tint of their own colour | Bootstrap floods them with solid colour on hover and the label turns white on a light page. A tint keeps the label readable and shows the pressed state without shouting. |
 | Icon-only buttons are always rounded squares (`btn-icon`) | The target has the same height and width and the same corners as every other icon container (tiles, icon boxes), so a row of icon actions lines up and is easy to hit. The circle is kept for people. |
 | One focus ring of 3 px for every button | A keyboard user always sees where they are, with the same cue they get in fields and links. |
+| A disabled button shows the not-allowed cursor and no hover | Bootstrap lets the pointer pass through a disabled button, so the pointer showed nothing. The cursor tells the person the button cannot act now. A link with `disabled` keeps letting the pointer pass, or it would act, so the item around it shows the cursor, and a link that leads nowhere drops its `href` and shows it itself: a button that cannot act is a `<button disabled>`. |
 | A group is one piece and the toggle of a split button closes it | The group reads as one control instead of two buttons that happen to touch. |
 
 ## Classes

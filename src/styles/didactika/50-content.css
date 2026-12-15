@@ -24,11 +24,11 @@
 .ds-v-scope .list-group-item { padding: .75rem 1rem; border-color: var(--dd-hairline); background-color: var(--dd-surface); color: var(--dd-ink); font-size: .9375rem; line-height: 1.5; transition: background-color var(--dd-ease), color var(--dd-ease), box-shadow var(--dd-ease); }
 .ds-v-scope .list-group:not(.list-group-flush) > .list-group-item:first-child { border-top-left-radius: var(--dd-radius-lg); border-top-right-radius: var(--dd-radius-lg); }
 .ds-v-scope .list-group:not(.list-group-flush) > .list-group-item:last-child { border-bottom-left-radius: var(--dd-radius-lg); border-bottom-right-radius: var(--dd-radius-lg); }
-.ds-v-scope .list-group-item-action:hover, .ds-v-scope .list-group-item-action.ds-is-hover { background-color: var(--dd-primary-soft); color: var(--dd-ink); }
+.ds-v-scope .list-group-item-action:hover:not(:disabled):not(.disabled), .ds-v-scope .list-group-item-action.ds-is-hover { background-color: var(--dd-primary-soft); color: var(--dd-ink); }
 .ds-v-scope .list-group-item-action:focus-visible, .ds-v-scope .list-group-item-action.ds-is-focus { z-index: 2; outline: 0; background-color: var(--dd-surface-2); box-shadow: inset 0 0 0 2px var(--dd-primary); color: var(--dd-ink); }
 .ds-v-scope .list-group-item-action:focus:not(:focus-visible):not(.ds-is-focus) { box-shadow: none; }
 .ds-v-scope .list-group-item.active { border-color: var(--dd-primary); background-color: var(--dd-primary); color: #fff; font-weight: 600; }
-.ds-v-scope .list-group-item.disabled, .ds-v-scope .list-group-item:disabled { background-color: var(--dd-surface-2); color: var(--dd-muted); }
+.ds-v-scope .list-group-item.list-group-item:is(.disabled, :disabled) { background-color: var(--dd-surface-2); color: var(--dd-muted); }
 
 /* ------------------------------------------------------------------ tables
  * Full width, quiet lines, a small capital header, and room to breathe. Didactika adds the parts of its own tables: a toolbar over them
@@ -192,7 +192,7 @@
   .ds-v-scope [data-region="tablewrap"] tbody tr { transition: none; }
 }
 .ds-v-scope .table-sort { display: inline-flex; align-items: center; gap: .375rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-.ds-v-scope .table-sort:hover, .ds-v-scope .table-sort.ds-is-hover { color: var(--dd-ink); }
+.ds-v-scope .table-sort:hover:not(:disabled), .ds-v-scope .table-sort.ds-is-hover { color: var(--dd-ink); }
 .ds-v-scope th[aria-sort="ascending"] .table-sort, .ds-v-scope th[aria-sort="descending"] .table-sort { color: var(--dd-primary-ink, var(--dd-primary)); }
 .ds-v-scope .table-sort:focus-visible, .ds-v-scope .table-sort.ds-is-focus { outline: 0; border-radius: .25rem; box-shadow: 0 0 0 3px var(--dd-ring); }
 .ds-v-scope th[aria-sort] { color: var(--dd-ink); }
