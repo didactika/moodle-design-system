@@ -38,8 +38,11 @@
 /* outline and link buttons: a tint of their colour for hover and pressed */
 .ds-v-scope .btn-link { --dd-c: var(--dd-primary); min-height: 0; padding: .25rem .75rem; color: var(--dd-c-ink); font-weight: 600; text-decoration: none; }
 .ds-v-scope .btn.btn[class*="btn-outline-"] { background-color: transparent; border-color: var(--dd-c); color: var(--dd-c-ink); }
-.ds-v-scope .btn.btn[class*="btn-outline-"]:hover, .ds-v-scope .btn.btn[class*="btn-outline-"].ds-is-hover,
-.ds-v-scope .btn.btn-link:hover, .ds-v-scope .btn.btn-link.ds-is-hover { background-color: var(--dd-c-soft); border-color: var(--dd-c); color: var(--dd-c-ink); text-decoration: none; }
+.ds-v-scope .btn.btn[class*="btn-outline-"]:hover, .ds-v-scope .btn.btn[class*="btn-outline-"].ds-is-hover { background-color: var(--dd-c-soft); border-color: var(--dd-c); color: var(--dd-c-ink); text-decoration: none; }
+/* a link button has no outline at rest, so on hover it takes only the tint: a border would draw a box that was never there */
+.ds-v-scope .btn.btn-link:hover, .ds-v-scope .btn.btn-link.ds-is-hover { background-color: var(--dd-c-soft); border-color: transparent; color: var(--dd-c-ink); text-decoration: none; }
+/* Moodle's help icon stays as the rest of Moodle draws it: no tint behind the question mark */
+.ds-v-scope .btn.btn-link:is(.help-icon, [data-toggle="popover"], [data-bs-toggle="popover"]):is(:hover, .ds-is-hover) { background-color: transparent; }
 .ds-v-scope .btn.btn[class*="btn-outline-"]:focus, .ds-v-scope .btn.btn[class*="btn-outline-"].ds-is-focus { color: var(--dd-c-ink); }
 .ds-v-scope .btn[class*="btn-outline-"]:disabled, .ds-v-scope .btn-link:disabled { background-color: transparent; color: var(--dd-c-ink); }
 
