@@ -5,16 +5,16 @@
       <div class="d-flex flex-wrap align-items-center gap-2"><button type="button" class="btn btn-primary"><i data-pix="t/add"></i> New course</button></div>
     </div>
   </header>
+  <div class="table-toolbar" data-region="filters">
+    <div class="table-toolbar-start"><div class="position-relative" role="search"><i data-pix="a/search"></i><input class="form-control" type="search" id="wl-q" placeholder="Search courses" aria-label="Search courses"></div></div>
+    <div class="table-toolbar-end"><div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Status">
+      <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill active" aria-pressed="true">All <span class="badge rounded-pill text-bg-primary">6</span></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Open <span class="badge rounded-pill text-bg-primary">3</span></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Draft <span class="badge rounded-pill text-bg-primary">2</span></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Closed <span class="badge rounded-pill text-bg-primary">1</span></button>
+    </div><button type="button" class="btn btn-link btn-icon" data-action="clearfilters" title="Clear filters" aria-label="Clear filters" disabled><i data-pix="i/reload"></i></button></div>
+  </div>
   <div class="card">
-    <div class="table-toolbar" data-region="filters">
-      <div class="table-toolbar-start"><div class="position-relative" role="search"><i data-pix="a/search"></i><input class="form-control" type="search" id="wl-q" placeholder="Search courses" aria-label="Search courses"></div></div>
-      <div class="table-toolbar-end"><div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Status">
-        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill active" aria-pressed="true">All <span class="badge rounded-pill text-bg-primary">6</span></button>
-        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Open <span class="badge rounded-pill text-bg-primary">3</span></button>
-        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Draft <span class="badge rounded-pill text-bg-primary">2</span></button>
-        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false">Closed <span class="badge rounded-pill text-bg-primary">1</span></button>
-      </div><button type="button" class="btn btn-link btn-icon" data-action="clearfilters" title="Clear filters" aria-label="Clear filters" disabled><i data-pix="i/reload"></i></button></div>
-    </div>
     <div class="table-responsive" data-region="tablewrap">
       <table class="table table-hover">
         <caption class="visually-hidden">Courses</caption>

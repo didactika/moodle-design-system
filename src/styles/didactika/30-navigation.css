@@ -15,10 +15,11 @@
 }
 .ds-v-scope button.nav-link { border: 0; background: none; font-family: inherit; cursor: pointer; }
 .ds-v-scope .nav:not(.navbar-nav):not(.more-nav) .nav-link { color: var(--dd-muted); }
-.ds-v-scope .nav:not(.navbar-nav):not(.more-nav) .nav-link:hover:not(.active):not(.disabled), .ds-v-scope .nav:not(.navbar-nav):not(.more-nav) .nav-link.ds-is-hover:not(.active):not(.disabled) { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); }
+.ds-v-scope .nav:not(.navbar-nav):not(.more-nav) .nav-link:hover:not(.active):not(.disabled):not(:disabled), .ds-v-scope .nav:not(.navbar-nav):not(.more-nav) .nav-link.ds-is-hover:not(.active):not(.disabled) { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); }
 .ds-v-scope .nav:not(.more-nav) .nav-link:focus, .ds-v-scope .nav:not(.more-nav) .nav-link:focus-visible, .ds-v-scope .nav:not(.more-nav) .nav-link.ds-is-focus { outline: 0; box-shadow: 0 0 0 3px var(--dd-ring); }
 .ds-v-scope .nav:not(.more-nav) .nav-link:focus:not(:focus-visible):not(.ds-is-focus) { box-shadow: none; }
-.ds-v-scope .nav-link.disabled, .ds-v-scope .nav-link:disabled { opacity: .5; pointer-events: none; }
+.ds-v-scope .nav-link.disabled, .ds-v-scope .nav-link:disabled { opacity: .5; }
+.ds-v-scope .nav-link.disabled { pointer-events: none; }
 
 /* tabs: drawn as Moodle draws its secondary navigation. Plain text; the open tab in the primary colour with a line under it, drawn as a
    shadow so it never moves the row. A tab never shows a frame, a ring, a halo or lines at its sides, neither when it is clicked nor
@@ -30,7 +31,7 @@
 .ds-v-scope .nav-tabs:not(.more-nav)::-webkit-scrollbar { display: none; }
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-item { flex: none; }
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-link { margin: 0; padding: .75rem 1rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--dd-muted); font-weight: 500; white-space: nowrap; }
-.ds-v-scope .nav-tabs:not(.more-nav) .nav-link:hover:not(.active):not(.disabled), .ds-v-scope .nav-tabs:not(.more-nav) .nav-link.ds-is-hover:not(.active):not(.disabled),
+.ds-v-scope .nav-tabs:not(.more-nav) .nav-link:hover:not(.active):not(.disabled):not(:disabled), .ds-v-scope .nav-tabs:not(.more-nav) .nav-link.ds-is-hover:not(.active):not(.disabled),
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-link:is(:focus, :focus-visible, :active, .focus, .ds-is-focus):not(.active) { outline: 0 !important; border-radius: 0; background: none !important; box-shadow: inset 0 -2px 0 var(--dd-line) !important; color: var(--dd-ink); }
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-link:is(:active, .ds-is-active):not(.active):not(.disabled) { background: none; }
 .ds-v-scope .nav-tabs:not(.more-nav) .nav-link.active, .ds-v-scope .nav-tabs:not(.more-nav) .nav-link.active:is(:hover, :focus, :focus-visible, :active, .focus, .ds-is-focus), .ds-v-scope .nav-tabs:not(.more-nav) .nav-item.show .nav-link { outline: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: inset 0 -3px 0 var(--dd-primary) !important; color: var(--dd-primary-ink) !important; }
@@ -91,7 +92,7 @@
   line-height: 1;
   transition: background-color var(--dd-ease), color var(--dd-ease), box-shadow var(--dd-ease);
 }
-.ds-v-scope .pagination .page-item .page-link:hover, .ds-v-scope .pagination .page-item .page-link.ds-is-hover { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); }
+.ds-v-scope .pagination .page-item .page-link:hover:not(:disabled), .ds-v-scope .pagination .page-item .page-link.ds-is-hover { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); }
 .ds-v-scope .pagination .page-item .page-link:focus, .ds-v-scope .pagination .page-item .page-link.ds-is-focus { z-index: 3; outline: 0; box-shadow: 0 0 0 3px var(--dd-ring); }
 .ds-v-scope .pagination .page-item .page-link:focus:not(:focus-visible):not(.ds-is-focus) { box-shadow: none; }
 .ds-v-scope .pagination .page-item.active .page-link { border-color: var(--dd-primary); background-color: var(--dd-primary); box-shadow: var(--dd-shadow-sm); color: #fff; }
@@ -132,14 +133,15 @@
   transition: background-color var(--dd-ease), color var(--dd-ease), box-shadow var(--dd-ease);
 }
 .ds-v-scope .dropdown-item + .dropdown-item { margin-top: 2px; }
-.ds-v-scope .dropdown-item:hover, .ds-v-scope .dropdown-item.ds-is-hover { background-color: var(--dd-primary-soft); color: var(--dd-ink); }
+.ds-v-scope .dropdown-item:hover:not(:disabled), .ds-v-scope .dropdown-item.ds-is-hover { background-color: var(--dd-primary-soft); color: var(--dd-ink); }
 /* the focus ring is drawn inside the item, so it never covers its neighbour */
 .ds-v-scope .dropdown-item:focus-visible, .ds-v-scope .dropdown-item.ds-is-focus { outline: 0; background-color: var(--dd-surface-2); box-shadow: inset 0 0 0 2px var(--dd-primary); color: var(--dd-ink); }
 .ds-v-scope .dropdown-item:focus:not(:focus-visible):not(.ds-is-focus) { box-shadow: none; }
 .ds-v-scope .dropdown-item.active, .ds-v-scope .dropdown-item:active { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-weight: 600; }
 .ds-v-scope .dropdown-item.active:hover { background-color: var(--dd-primary-soft-2); }
-.ds-v-scope .dropdown-item.disabled, .ds-v-scope .dropdown-item:disabled { background: none; color: var(--dd-muted); opacity: .55; pointer-events: none; }
-.ds-v-scope .dropdown-item.text-danger:hover, .ds-v-scope .dropdown-item.text-danger.ds-is-hover { background-color: color-mix(in srgb, var(--dd-danger) 10%, var(--dd-surface)); }
+.ds-v-scope .dropdown-item.disabled, .ds-v-scope .dropdown-item:disabled { background: none; color: var(--dd-muted); opacity: .55; }
+.ds-v-scope .dropdown-item.disabled { pointer-events: none; }
+.ds-v-scope .dropdown-item.text-danger:hover:not(:disabled), .ds-v-scope .dropdown-item.text-danger.ds-is-hover { background-color: color-mix(in srgb, var(--dd-danger) 10%, var(--dd-surface)); }
 .ds-v-scope .dropdown-header { padding: .625rem .75rem .25rem; color: var(--dd-muted); font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .ds-v-scope .dropdown-divider { margin: .375rem .25rem; border-top: 1px solid var(--dd-hairline); opacity: 1; }
 .ds-v-scope .dropdown-toggle::after { margin-left: .5rem; vertical-align: .14em; }
@@ -151,7 +153,7 @@
 .ds-v-scope .navbar-dark .navbar-brand, .ds-v-scope .navbar-dark .navbar-brand:hover, .ds-v-scope .navbar-dark .navbar-text, .ds-v-scope .navbar-dark .navbar-nav .nav-link.active { color: #fff; }
 .ds-v-scope .navbar-nav { gap: .125rem; }
 .ds-v-scope .navbar-nav:not(.more-nav) .nav-link { padding: .5rem .75rem; border-radius: var(--dd-radius-sm); font-weight: 500; white-space: nowrap; }
-.ds-v-scope .navbar-nav:not(.more-nav) .nav-link:hover, .ds-v-scope .navbar-nav:not(.more-nav) .nav-link.ds-is-hover { background-color: var(--dd-primary-soft); }
+.ds-v-scope .navbar-nav:not(.more-nav) .nav-link:hover:not(:disabled), .ds-v-scope .navbar-nav:not(.more-nav) .nav-link.ds-is-hover { background-color: var(--dd-primary-soft); }
 .ds-v-scope .navbar-nav:not(.more-nav) .nav-link.active, .ds-v-scope .navbar-nav:not(.more-nav) .show > .nav-link { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-weight: 600; }
 .ds-v-scope .navbar-toggler { padding: .375rem .625rem; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: var(--dd-radius-sm); transition: box-shadow var(--dd-ease); }
 .ds-v-scope .navbar-toggler:focus, .ds-v-scope .navbar-toggler.ds-is-focus { outline: 0; box-shadow: 0 0 0 3px var(--dd-ring); }

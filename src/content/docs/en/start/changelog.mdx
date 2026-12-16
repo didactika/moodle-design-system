@@ -7,6 +7,13 @@ order: 3
 
 The design system and the theme have their own versions, chosen in the bar at the top. A version of the theme never changes the design system.
 
+## Design system v1.0.4
+
+- What cannot act says so under the pointer: a disabled button, field, check, switch, range, menu item, tab or pager arrow shows the not-allowed cursor, and hover no longer tints it. Bootstrap let the pointer pass through them, so the cursor never showed. A link with `disabled` keeps letting the pointer pass, and the item around it shows the cursor; a link with no `href` and an item of a list group show it themselves.
+- A name with a line under it in a table (a course and its short name) starts at the start of its cell like the rest of the column; it was centred, and a long one ran out of the cell instead of ending with an ellipsis.
+- The search and the filters of a list sit above its card, as in Moodle, 1 rem over it: the card starts at the titles of the columns and holds the table and the pager. The bar of a selection is part of the table and stays inside the card, at its top. A list under tabs is built the same way.
+- A toolbar that does not fit in one row puts its chips or menus under the search, starting at the start, with the button that clears them at the end of the row; on a phone that button shares the row of the search when it is all the end of the toolbar holds. The chips no longer float at the end of a row of their own.
+
 ## Design system v1.0.3
 
 - A link button answers the pointer with the tint of its colour and no border: it has no outline at rest, and a border on hover drew a box that was never there. Moodle's help icon takes neither, as in the rest of Moodle.

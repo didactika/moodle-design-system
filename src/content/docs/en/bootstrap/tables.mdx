@@ -43,7 +43,7 @@ A `table` with a **caption**, a **header** (`thead`, `th scope="col"`) and a **b
 
 ### Toolbar, selection, actions and pager
 
-How Didactika builds a table that people work with: a toolbar over it (search, filters and the main action), a bar that appears when rows are selected, a checkbox column, sortable headers, the actions of a row at the end and always visible, and the pager of a list under it. All of it lives in one card.
+How Didactika builds a table that people work with: a toolbar over it (search, filters and the main action), a bar that appears when rows are selected, a checkbox column, sortable headers, the actions of a row at the end and always visible, and the pager of a list under it. The toolbar sits above the card, as in Moodle; the bar of a selection, the table and the pager live in the card.
 
 <Example title="Toolbar, selection and actions" src="tables/selectable" />
 
@@ -115,7 +115,7 @@ What a row has to explain (why a date, that a value is not saved yet, why there 
 
 | Combination | Use it for |
 |---|---|
-| Table × toolbar | Search and filters on the left, the main action on the right; the toolbar sits inside the same card as the table, or just above it when the list sits under tabs (see [a list people work with](../../patterns/working-list/)). |
+| Table × toolbar | Search and filters on the left, the main action on the right; the toolbar sits above the card of the table, 1 rem over it, as in Moodle (see [a list people work with](../../patterns/working-list/)). |
 | Table × selection | A checkbox column; when rows are selected a bar shows how many and the actions that apply to them. |
 | Table × row actions | Tonal icon buttons at the end of the row (`btn btn-<role> btn-tonal btn-icon btn-sm`), each with a soft tint of the colour of its role behind its icon: edit in primary, view or preview in info, who can see it in success, history in warning, delete in danger, and the neutral ones (hide, show, more) in secondary. Always visible, never hidden until hover. Each kind has a slot of its own, in one order for the whole list: a row that lacks an action keeps its slot empty (`btn btn-link btn-icon invisible`, `aria-hidden="true"`), so the actions of one kind make one column. An action the person cannot do now (no permission, or a rule locks it) is not drawn either and leaves its slot empty: a button is never shown disabled for that, only while an action of its row is in progress. |
 | Table × icon before the name | One slot of one width in every row, empty or not, so every name starts at one line. |
@@ -130,7 +130,7 @@ What a row has to explain (why a date, that a value is not saved yet, why there 
 | Full width, a small capital header and quiet lines | The header is a label, not a title; the eye goes to the data. |
 | The actions of a row are always visible | Hiding them until hover makes them invisible on touch screens and for keyboard users, and moves the layout. |
 | The selected row is tinted | It is clear what an action will apply to before it is pressed. |
-| The toolbar, the table and the pager are one card | They are one object; the user sees one thing to work with. |
+| The table and the pager are one card; the toolbar sits above it | The card is the thing to work with; the search and the filters are the tools over it, as in Moodle. |
 | Sortable headers are buttons with an icon | They announce the order and are reachable by keyboard. |
 
 ## Classes
