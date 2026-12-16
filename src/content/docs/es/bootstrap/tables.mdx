@@ -43,7 +43,7 @@ Una `table` con una **leyenda** (`caption`), un **encabezado** (`thead`, `th sco
 
 ### Barra de herramientas, selección, acciones y paginador
 
-Cómo construye Didactika una tabla con la que la gente trabaja: una barra de herramientas encima (búsqueda, filtros y la acción principal), una barra que aparece al seleccionar filas, una columna de casillas, cabeceras ordenables, las acciones de una fila al final y siempre visibles, y el paginador de una lista debajo. Todo vive en una tarjeta.
+Cómo construye Didactika una tabla con la que la gente trabaja: una barra de herramientas encima (búsqueda, filtros y la acción principal), una barra que aparece al seleccionar filas, una columna de casillas, cabeceras ordenables, las acciones de una fila al final y siempre visibles, y el paginador de una lista debajo. La barra de herramientas va encima de la tarjeta, como en Moodle; la barra de una selección, la tabla y el paginador viven en la tarjeta.
 
 <Example title="Barra de herramientas, selección y acciones" src="tables/selectable" />
 
@@ -115,7 +115,7 @@ Lo que una fila tiene que explicar (por qué una fecha, que un valor aún no se 
 
 | Combinación | Para qué usarla |
 |---|---|
-| Tabla × barra de herramientas | Búsqueda y filtros a la izquierda, la acción principal a la derecha; la barra va dentro de la misma tarjeta que la tabla, o justo encima cuando la lista está bajo pestañas (consulta [una lista para trabajar](../../patterns/working-list/)). |
+| Tabla × barra de herramientas | Búsqueda y filtros a la izquierda, la acción principal a la derecha; la barra va encima de la tarjeta de la tabla, a 1 rem, como en Moodle (consulta [una lista para trabajar](../../patterns/working-list/)). |
 | Tabla × selección | Una columna de casillas; al seleccionar filas una barra muestra cuántas y las acciones que se les aplican. |
 | Tabla × acciones de fila | Botones de icono tonales al final de la fila (`btn btn-<rol> btn-tonal btn-icon btn-sm`), cada uno con un tinte suave del color de su rol detrás del icono: editar en primary, ver o previsualizar en info, quién puede verlo en success, historial en warning, eliminar en danger, y los neutros (ocultar, mostrar, más) en secondary. Siempre visibles, nunca ocultos hasta pasar el ratón. Cada tipo tiene su hueco, en un mismo orden para toda la lista: una fila sin una acción deja su hueco vacío (`btn btn-link btn-icon invisible`, `aria-hidden="true"`), de modo que las acciones de un tipo forman una columna. Una acción que la persona no puede hacer ahora (sin permiso, o bloqueada por una regla) tampoco se dibuja y deja su hueco vacío: nunca se muestra un botón desactivado por eso, solo mientras una acción de su fila está en curso. |
 | Tabla × icono antes del nombre | Un hueco del mismo ancho en todas las filas, con icono o sin él, para que todos los nombres empiecen a la misma altura. |
@@ -130,7 +130,7 @@ Lo que una fila tiene que explicar (por qué una fecha, que un valor aún no se 
 | Ancho completo, una cabecera pequeña en mayúsculas y líneas discretas | La cabecera es una etiqueta, no un título; el ojo va a los datos. |
 | Las acciones de una fila están siempre visibles | Esconderlas hasta pasar el ratón las hace invisibles en pantallas táctiles y para quien usa el teclado, y mueve el diseño. |
 | La fila seleccionada va teñida | Se ve a qué se aplicará una acción antes de pulsarla. |
-| La barra de herramientas, la tabla y el paginador son una tarjeta | Son un solo objeto; el usuario ve una sola cosa con la que trabajar. |
+| La tabla y el paginador son una tarjeta; la barra de herramientas va encima | La tarjeta es la cosa con la que se trabaja; la búsqueda y los filtros son las herramientas sobre ella, como en Moodle. |
 | Las cabeceras ordenables son botones con un icono | Anuncian el orden y se alcanzan con el teclado. |
 
 ## Clases

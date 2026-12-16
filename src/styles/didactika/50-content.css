@@ -97,13 +97,35 @@
 .ds-v-scope .table th.text-end .table-sort { justify-content: flex-end; max-width: 100%; }
 /* a sortable header keeps one line; the arrow stays with the last word */
 .ds-v-scope .table th .table-sort { white-space: nowrap; }
-/* an icon, a user picture or a badge beside a name in a cell is centred on the line of the name */
-.ds-v-scope .table td > :is(.d-flex, .d-inline-flex), .ds-v-scope .table th > :is(.d-flex, .d-inline-flex) { align-items: center; }
-.ds-v-scope .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: .75rem 1rem; border-bottom: 1px solid var(--dd-hairline); }
-.ds-v-scope .table-toolbar-start, .ds-v-scope .table-toolbar-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+/* an icon, a user picture or a badge beside a name in a cell is centred on the line of the name;
+   a name with a line under it (flex-column) stays at the start of its cell */
+.ds-v-scope .table td > :is(.d-flex, .d-inline-flex):not(.flex-column),
+.ds-v-scope .table th > :is(.d-flex, .d-inline-flex):not(.flex-column) { align-items: center; }
+/* The toolbar of a list (the search and the filters) sits above the card of the table, as in Moodle, so it has no padding or line of its own.
+ * The bar of a selection is part of the table: it stays inside the card, at its top, with a line under it. */
+.ds-v-scope .table-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 1rem; }
+/* Both halves are as tall as a control and centre what they hold, so on one row they line up, and when the start takes two rows (a search
+ * and its menus) the end stays on the first one instead of floating between them. */
+.ds-v-scope .table-toolbar-start, .ds-v-scope .table-toolbar-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: var(--dd-h); }
 /* The start of a toolbar (the search and the filters) takes the room the end leaves, and wraps its own items inside it: the buttons at the end
  * never fall to a row of their own, one button alone under the filters. It only goes to its own row when it has less than 20 rem. */
-.ds-v-scope .table-toolbar-start { flex: 1 1 0; min-width: min(100%, 20rem); }
+.ds-v-scope .table-toolbar-start { flex: 999 1 0; min-width: min(100%, 20rem); }
+/* On one row the start takes the room (it grows 999 times more), so the end keeps to its content at the end of the row. When the end does not
+ * fit and goes to a row of its own it fills it: its chips or menus start at the start, under the search, and the button that clears them
+ * stays at the end of the row, in view. */
+.ds-v-scope .table-toolbar-end { flex: 1 1 auto; }
+.ds-v-scope .table-toolbar-end > [data-action="clearfilters"] { margin-inline-start: auto; }
+/* On a phone the search takes the whole width of its row. */
+@media (max-width: 575.98px) {
+  .ds-v-scope .table-toolbar-start > :is([role="search"], .input-group) { flex: 1 1 100%; max-width: none; }
+  .ds-v-scope .table-toolbar-start > [role="search"] .form-control { max-width: none; }
+  /* A search with its menus, and only the button that clears them at the end: the search and that button share the first row and the
+   * menus go under them, so the button is never alone on a row of its own. */
+  .ds-v-scope .table-toolbar:has(> .table-toolbar-end > [data-action="clearfilters"]:only-child) > .table-toolbar-start:has(> [role="search"] + *) { display: contents; }
+  .ds-v-scope .table-toolbar:has(> .table-toolbar-end > [data-action="clearfilters"]:only-child) > .table-toolbar-start > [role="search"] { flex: 1 1 calc(100% - var(--dd-h) - 1rem); }
+  .ds-v-scope .table-toolbar:has(> .table-toolbar-end > [data-action="clearfilters"]:only-child) > .table-toolbar-end { flex: 0 0 auto; order: 1; }
+  .ds-v-scope .table-toolbar:has(> .table-toolbar-end > [data-action="clearfilters"]:only-child) > .table-toolbar-start > :not([role="search"]) { order: 2; }
+}
 .ds-v-scope .table-toolbar .form-control { max-width: 18rem; }
 /* The search of a toolbar shares the row with its filters: a group is as wide as its field asks (Bootstrap makes it the whole row, so the
  * filter dropped under it). Like the filters and the buttons beside it, it is a pill, one height, whatever the size of its classes. */
@@ -116,7 +138,7 @@
 .ds-v-scope .table-toolbar .input-group :is(.input-group-text, .form-control, .btn):not(:only-child):last-child:not(:first-child), .ds-v-scope .table-toolbar .input-group-prepend + .form-control:last-child, .ds-v-scope .table-toolbar .input-group > .input-group-append:last-child > :is(.input-group-text, .btn) { border-radius: 0 999px 999px 0; }
 .ds-v-scope .table-toolbar .input-group > :is(.input-group-text, .form-control, .btn):not(:first-child):not(:last-child), .ds-v-scope .table-toolbar .input-group-prepend + .form-control:not(:last-child) { border-radius: 0; }
 .ds-v-scope .table-toolbar .input-group-prepend { display: flex; }
-.ds-v-scope .table-toolbar-selection { background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-size: .875rem; font-weight: 600; }
+.ds-v-scope .table-toolbar-selection { padding: .75rem 1rem; border-bottom: 1px solid var(--dd-hairline); background-color: var(--dd-primary-soft); color: var(--dd-primary-ink); font-size: .875rem; font-weight: 600; }
 .ds-v-scope .table-foot { padding: .75rem 1rem; }
 
 /*

@@ -310,12 +310,14 @@
 
 /*
  * The toolbar of a list with its chips (data-region="filters"): the search at its start; the chips and the button that clears them at its
- * end; when its box has no room for both, the chips go to a second row, at its end. On a narrow screen the search takes its own row; under it the chips take the room left and wrap to a new line when they do not fit,
- * so none is hidden, and the button that clears them keeps its place at the end, always in view.
+ * end. When its box has no room for both, the chips go to a second row that they fill: they start at the start, under the search, and the
+ * button that clears them stays at the end of that row (the search grows 999 times more than the chips, so on one row the chips keep to
+ * their content). On a narrow screen the search takes its own row; under it the chips take the room left and wrap to a new line when they
+ * do not fit, so none is hidden, and the button that clears them keeps its place at the end, always in view.
  */
 .ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) { flex-wrap: wrap; row-gap: .75rem; }
-.ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :first-child { flex: 1 1 14rem; min-width: 0; }
-.ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :last-child:not(:first-child) { margin-inline-start: auto; }
+.ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :first-child { flex: 999 1 14rem; min-width: 0; }
+.ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :last-child:not(:first-child) { flex: 1 1 auto; justify-content: space-between; }
 @media (max-width: 575.98px) {
   .ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :first-child { flex: 1 1 100%; }
   .ds-v-scope [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :last-child:not(:first-child) { flex: 1 1 100%; flex-wrap: nowrap; justify-content: space-between; min-width: 0; }

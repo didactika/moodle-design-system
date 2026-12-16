@@ -18,27 +18,25 @@ The most repeated screen of a plugin is a list the user works on: courses, parti
 ## Anatomy
 
 1. **Page header** (`data-region="page-header"`): where you are, the title with its context and the main action of the page.
-2. **Card with the list**: the **toolbar** (`data-region="filters"`), the **table** in its box (`data-region="tablewrap"`) and, under it, the **pager** (`data-region="foot"`): rows per page, the range and the four arrows (first, previous, next, last), small outline icon buttons on rounded squares.
-3. **Toolbar**: the search at its start; at its end the **filter chips** (`btn-sm btn-outline-secondary rounded-pill`), when they are the only filter, and the button that clears every filter (`data-action="clearfilters"`). A list with filter menus has menus instead of chips (see [search and filter](../search-filter/)).
+2. **Toolbar** (`data-region="filters"`, `table-toolbar`), above the card, as in Moodle: the search at its start; at its end the **filter chips** (`btn-sm btn-outline-secondary rounded-pill`), when they are the only filter, and the button that clears every filter (`data-action="clearfilters"`). A list with filter menus has menus instead of chips (see [search and filter](../search-filter/)).
+3. **Card with the list**, which starts at the titles of the columns: the **table** in its box (`data-region="tablewrap"`) and, under it, the **pager** (`data-region="foot"`): rows per page, the range and the four arrows (first, previous, next, last), small outline icon buttons on rounded squares.
 4. **Actions of a row**, always visible, at the end of the row.
 
 <Example title="A list for working" src="patterns/working-list" />
 
-## Variant: the toolbar outside the card
+## Under tabs
 
-The search, the chips and the button that clears them sit just above the card, and the card starts at the titles of the columns. The toolbar and the card go in one block (`data-region="list"`, `d-grid gap-3 mt-2`): 1 rem between the toolbar and the table and 1.5 rem under the tabs. The pager stays inside the card.
+When the list sits **under tabs** (each tab is a list of another kind), the toolbar goes under the tabs and the card under the toolbar, as on any other list. The toolbar and the card go in one block (`data-region="list"`, `d-grid gap-3 mt-2`): 1.5 rem under the tabs and 1 rem between the toolbar and the card.
 
-Use it when the list sits **under tabs** (each tab is a list of another kind): the toolbar reads as the tool of the tab and the card holds only the table. Keep the toolbar inside the card when the page has a single list, or when the card has more than the table (a header, a selection bar).
-
-<Example title="The toolbar outside the card, under tabs" src="patterns/working-list-outside" />
+<Example title="A list under tabs" src="patterns/working-list-tabs" />
 
 ## Layout and spacing
 
 | Between | Distance |
 |---|---|
-| Header and card | 1 rem |
-| Tabs and the toolbar (toolbar outside) | 1.5 rem |
-| Toolbar and table | 0 inside the card, a hairline separates them; 1 rem outside it |
+| Header and toolbar | 1 rem |
+| Tabs and toolbar | 1.5 rem |
+| Toolbar and card | 1 rem: the toolbar sits above the card, which starts at the titles of the columns |
 | Table and pager | 0, inside the same card: the line of the last row and the line of the pager fall on one pixel |
 | Cells | .8125 rem (13 px) above and below, 1 rem at the sides |
 | Row actions | Tonal icon buttons, 4 px apart |
