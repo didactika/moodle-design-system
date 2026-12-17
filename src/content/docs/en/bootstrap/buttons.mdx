@@ -105,6 +105,7 @@ Between the filled button and the outline there is a **tonal** one (`btn-tonal`)
 | What we changed | Why it helps |
 |---|---|
 | A rounded rectangle (8 px radius), 36 px tall, with more padding at the sides than above and below | It reads as clickable, keeps the label centred and is a step rounder than the square buttons of Bootstrap without turning into a pill. |
+| A disabled tonal button turns grey | Faded, its tint still looks like the one of a button that works, above all in a row of icons. Grey says at a glance that it cannot be used. |
 | Outline and link buttons answer with a tint of their own colour | Bootstrap floods them with solid colour on hover and the label turns white on a light page. A tint keeps the label readable and shows the pressed state without shouting. |
 | Icon-only buttons are always rounded squares (`btn-icon`) | The target has the same height and width and the same corners as every other icon container (tiles, icon boxes), so a row of icon actions lines up and is easy to hit. The circle is kept for people. |
 | One focus ring of 3 px for every button | A keyboard user always sees where they are, with the same cue they get in fields and links. |
@@ -149,7 +150,7 @@ Bootstrap 4.6 gives each button fixed colours and draws the focus as a coloured 
 ## Accessibility
 
 - A `button` for an action and an `a` for navigation; never the other way round.
-- An icon-only button has `title` and `aria-label` (or a hidden text).
+- An icon-only button has `title` and `aria-label` (or a hidden text). The action of a table row that cannot be done is the exception: disabled, with its `aria-label` and no `title` (see [tables](../tables/)).
 - `disabled` removes it from the tab order; use `aria-disabled` only when the reason must stay readable by keyboard users.
 - Pressed state of a toggle: `aria-pressed`.
 - Contrast of the label against the colour meets 4.5:1 in every theme colour of Moodle; a theme that changes the colours has to keep that.

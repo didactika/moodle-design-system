@@ -236,7 +236,8 @@
 /* a tonal button: a soft tint of its colour behind the label, between the filled button and the outline; the plain icon button is btn-link btn-icon */
 .ds-v-scope .btn.btn-tonal { border-color: transparent; background-color: var(--dd-c-soft); box-shadow: none; color: var(--dd-c-ink); }
 .ds-v-scope .btn.btn-tonal:hover:not(:disabled), .ds-v-scope .btn.btn-tonal.ds-is-hover { background-color: var(--dd-c-soft-2); color: var(--dd-c-ink); }
-.ds-v-scope .btn.btn-tonal:disabled, .ds-v-scope .btn.btn-tonal.disabled { background-color: var(--dd-c-soft); color: var(--dd-c-ink); }
+/* grey, so one that cannot be used is told apart from the ones beside it */
+.ds-v-scope .btn.btn-tonal:disabled, .ds-v-scope .btn.btn-tonal.disabled { background-color: var(--dd-surface-3); color: var(--dd-muted); }
 .ds-v-scope .btn.btn-link.btn-icon { color: var(--dd-muted); }
 .ds-v-scope .btn.btn-link.btn-icon:hover:not(:disabled), .ds-v-scope .btn.btn-link.btn-icon.ds-is-hover { background-color: var(--dd-surface-3); color: var(--dd-ink); }
 
