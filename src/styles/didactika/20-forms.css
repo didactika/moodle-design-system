@@ -26,6 +26,11 @@
 .ds-v-scope .btn-icon { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--dd-h); height: var(--dd-h); min-height: 0; padding: 0; border-radius: var(--dd-radius-icon); line-height: 1; }
 .ds-v-scope .btn-icon.btn-sm { width: var(--dd-h-sm); height: var(--dd-h-sm); border-radius: var(--dd-radius-icon-sm); }
 .ds-v-scope .btn-icon.btn-lg { width: var(--dd-h-lg); height: var(--dd-h-lg); border-radius: var(--dd-radius-icon-lg); }
+/* its icon is as tall as the letter of a button of its size, and nothing underlines it: Moodle underlines a link button that has the focus */
+.ds-v-scope .btn.btn-icon { font-size: .9375rem; }
+.ds-v-scope .btn.btn-icon.btn-sm { font-size: .8125rem; }
+.ds-v-scope .btn.btn-icon.btn-lg { font-size: 1.0625rem; }
+.ds-v-scope .btn:is(.btn-icon, [data-menu-clear]):is(:hover, :focus, :active) { text-decoration: none; }
 .ds-v-scope .btn-primary, .ds-v-scope .btn-secondary, .ds-v-scope .btn-success, .ds-v-scope .btn-danger,
 .ds-v-scope .btn-warning, .ds-v-scope .btn-info, .ds-v-scope .btn-light, .ds-v-scope .btn-dark { box-shadow: 0 1px 2px rgb(15 23 42 / 14%); }
 /* the ring of a button is its own colour, lighter: a danger button is ringed in red, not in the primary colour */
@@ -236,7 +241,8 @@
 /* a tonal button: a soft tint of its colour behind the label, between the filled button and the outline; the plain icon button is btn-link btn-icon */
 .ds-v-scope .btn.btn-tonal { border-color: transparent; background-color: var(--dd-c-soft); box-shadow: none; color: var(--dd-c-ink); }
 .ds-v-scope .btn.btn-tonal:hover:not(:disabled), .ds-v-scope .btn.btn-tonal.ds-is-hover { background-color: var(--dd-c-soft-2); color: var(--dd-c-ink); }
-.ds-v-scope .btn.btn-tonal:disabled, .ds-v-scope .btn.btn-tonal.disabled { background-color: var(--dd-c-soft); color: var(--dd-c-ink); }
+/* grey, so one that cannot be used is told apart from the ones beside it */
+.ds-v-scope .btn.btn-tonal:disabled, .ds-v-scope .btn.btn-tonal.disabled { background-color: var(--dd-surface-3); color: var(--dd-muted); }
 .ds-v-scope .btn.btn-link.btn-icon { color: var(--dd-muted); }
 .ds-v-scope .btn.btn-link.btn-icon:hover:not(:disabled), .ds-v-scope .btn.btn-link.btn-icon.ds-is-hover { background-color: var(--dd-surface-3); color: var(--dd-ink); }
 
@@ -352,6 +358,6 @@
 /* A menu drawn as a button cuts a long value with an ellipsis where its text ends, so it never runs under the cross. */
 .ds-v-scope [data-region="select-filter"] button:is(.form-select, .custom-select) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] { position: absolute; top: 50%; right: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--dd-radius-icon-sm); background-color: transparent; color: var(--dd-primary-ink); transform: translateY(-50%); transition: background-color var(--dd-ease); }
-.ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] .icon, .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] i { width: .875rem; height: .875rem; margin: 0; font-size: .875rem; }
+.ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] .icon, .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear] i { width: 1em; height: 1em; margin: 0; font-size: inherit; }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear]:hover:not(:disabled) { background-color: color-mix(in srgb, var(--dd-primary) 14%, transparent); }
 .ds-v-scope [data-region="select-filter"] > .btn[data-menu-clear]:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--dd-ring); }

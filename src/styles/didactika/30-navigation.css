@@ -103,7 +103,6 @@
 /* pagination of a list (dd-pager): how many rows, which ones are shown, and the arrows. The pagination Didactika uses on its tables and lists. */
 .ds-v-scope [data-region="pager"] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: .25rem 0; color: var(--dd-muted); font-size: .875rem; }
 .ds-v-scope [data-region="pager"] .text-nowrap { color: var(--dd-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ds-v-scope [data-region="pager"] .text-nowrap b { font-weight: 600; }
 .ds-v-scope [data-region="pager"] .btn-group .btn { border-color: var(--dd-line); }
 
 /* ------------------------------------------------------------------ dropdown */
@@ -119,6 +118,8 @@
   font-size: .9375rem;
 }
 .ds-v-scope .dropdown-menu[data-bs-popper] { margin-top: .125rem; }
+/* the sizes of a page are numbers of two digits: their menu is as wide as the select that opens it, not as a menu of actions */
+.ds-v-scope [data-region="pager"] .dropdown-menu { min-width: 100%; }
 .ds-v-scope .dropdown-menu.show { animation: dd-pop 140ms cubic-bezier(.2, 0, 0, 1); }
 @keyframes dd-pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
 .ds-v-scope .dropdown-item {

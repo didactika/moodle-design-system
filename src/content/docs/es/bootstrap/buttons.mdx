@@ -19,6 +19,7 @@ Un botón inicia una acción. Es el mismo componente en todos los plugins: el de
 
 - `btn-primary` para la acción principal de una página, un formulario o un diálogo. Uno por zona.
 - `btn-secondary` o `btn-outline-secondary` para las demás: Cancelar, Importar, Exportar.
+- Importar y Exportar siempre con su texto, nunca solo con el icono, con el icono de Importar en el color de éxito y el de Exportar en el de información (`<span class="text-success">` y `<span class="text-info">` alrededor del icono).
 - `btn-danger` para lo que elimina o detiene, también en el botón de confirmar de su diálogo.
 - Un icono antes del texto cuando la acción tiene uno en la [tabla de iconos](../../foundations/icons/); un botón solo con icono siempre lleva título y una etiqueta oculta.
 
@@ -80,7 +81,7 @@ Los iconos se escriben con el identificador de icono de Moodle (`{{#pix}}t/add, 
 
 ## Botones de icono con contador
 
-Un botón que solo lleva un icono es siempre un cuadrado de esquinas redondeadas (radio de 10 px; 8 px en `btn-sm`, 12 px en `btn-lg`), tan ancho como alto. Un contador en su esquina (`badge-float`) dice cuántas cosas esperan detrás; sin número, la insignia se vuelve un punto que solo dice que hay algo nuevo. El contador no sustituye la etiqueta del botón: sigue teniendo `title` y `aria-label` que incluyen el número.
+Un botón que solo lleva un icono es siempre un cuadrado de esquinas redondeadas (radio de 10 px; 8 px en `btn-sm`, 12 px en `btn-lg`), tan ancho como alto. Su icono mide lo mismo que la letra de un botón de su tamaño (15 px; 13 px en `btn-sm`, 17 px en `btn-lg`), y nada lo subraya, ni bajo el puntero ni con el foco; la cruz que quita un filtro sigue la misma regla. Un contador en su esquina (`badge-float`) dice cuántas cosas esperan detrás; sin número, la insignia se vuelve un punto que solo dice que hay algo nuevo. El contador no sustituye la etiqueta del botón: sigue teniendo `title` y `aria-label` que incluyen el número.
 
 <Example title="Botones de icono con contador" src="buttons/counts" />
 
@@ -105,6 +106,7 @@ Entre el botón relleno y el de contorno hay uno **tonal** (`btn-tonal`): un tin
 | Qué cambiamos | Por qué ayuda |
 |---|---|
 | Un rectángulo redondeado (radio de 8 px), de 36 px de alto, con más relleno a los lados que arriba y abajo | Se lee como clicable, mantiene la etiqueta centrada y es un paso más redondo que los botones cuadrados de Bootstrap sin llegar a ser una píldora. |
+| Un botón tonal desactivado se vuelve gris | Atenuado, su tinte sigue pareciendo el de un botón que funciona, sobre todo en una fila de iconos. El gris dice de un vistazo que no se puede usar. |
 | Los botones de contorno y de enlace responden con un tinte de su propio color | Bootstrap los inunda de color sólido al pasar el ratón y la etiqueta se vuelve blanca sobre una página clara. Un tinte mantiene la etiqueta legible y muestra el estado pulsado sin gritar. |
 | Los botones solo con icono son siempre cuadrados redondeados (`btn-icon`) | El objetivo tiene el mismo alto y ancho y las mismas esquinas que cualquier otro contenedor de icono (fichas, cajas de icono), así que una fila de acciones con icono queda alineada y es fácil de pulsar. El círculo se reserva a las personas. |
 | Un solo anillo de foco de 3 px en todos los botones | Quien usa el teclado ve siempre dónde está, con la misma señal que tiene en campos y enlaces. |
@@ -149,7 +151,7 @@ Bootstrap 4.6 da a cada botón colores fijos y dibuja el foco como una sombra de
 ## Accesibilidad
 
 - Un `button` para una acción y un `a` para navegar; nunca al revés.
-- Un botón solo con icono lleva `title` y `aria-label` (o un texto oculto).
+- Un botón solo con icono lleva `title` y `aria-label` (o un texto oculto). La excepción es la acción de una fila de tabla que no se puede hacer: desactivada, con su `aria-label` y sin `title` (ver [tablas](../tables/)).
 - `disabled` lo saca del orden de tabulación; usa `aria-disabled` solo cuando el motivo deba seguir siendo legible con teclado.
 - Estado pulsado de un interruptor: `aria-pressed`.
 - El contraste de la etiqueta frente al color cumple 4,5:1 en todos los colores de tema de Moodle; un tema que cambie los colores tiene que mantenerlo.

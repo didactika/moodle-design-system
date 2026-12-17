@@ -7,6 +7,17 @@ order: 3
 
 El sistema de diseño y el tema tienen sus propias versiones, que se eligen en la barra de arriba. Una versión del tema nunca cambia el sistema de diseño.
 
+## Sistema de diseño v1.0.5
+
+- Las filas de una tabla dibujan todas los mismos botones. Una acción que no se puede hacer en una fila (sin permiso, bloqueada por una regla o porque su estado no lo permite) se muestra desactivada, en gris y sin tooltip; antes dejaba su hueco vacío, y una fila con huecos no decía si la acción faltaba o no se podía usar.
+- Un botón tonal desactivado es gris en todas partes, en vez de un tinte atenuado de su color.
+- En una pila de avatares, cada imagen dice solo su propio nombre, la que está bajo el puntero sube por encima de las demás y el `+N` es un enlace al resto de las personas. La etiqueta del grupo ya no lista los nombres.
+- La pista de un título aparece al momento, sin espera bajo el puntero, y nunca repite un texto que ya se lee entero; un texto cortado con puntos suspensivos mantiene su pista.
+- Importar y Exportar llevan siempre su texto, con el icono de Importar en el color de éxito y el de Exportar en el de información.
+- El icono de un botón mide lo mismo que su letra en los tres tamaños, también en Moodle 4, y un botón de solo icono nunca se subraya, ni tampoco la cruz que quita un filtro.
+- Un icono solo más ancho que su letra, como el del grupo de personas, queda centrado en su caja o en su botón; antes se salía hacia la derecha.
+- El rango de un paginador es texto normal, sin negrita, sus filas por página siguen en el móvil y el menú que abren es solo tan ancho como su select.
+
 ## Sistema de diseño v1.0.4
 
 - Lo que no puede actuar lo dice bajo el puntero: un botón, campo, check, interruptor, rango, elemento de menú, pestaña o flecha de paginador deshabilitado muestra el cursor de no permitido, y ya no se tiñe al pasar el puntero. Bootstrap dejaba que el puntero los atravesara, así que el cursor nunca se veía. Un enlace con `disabled` sigue dejando pasar el puntero, y el elemento que lo rodea muestra el cursor; un enlace sin `href` y un elemento de una lista lo muestran ellos mismos.
