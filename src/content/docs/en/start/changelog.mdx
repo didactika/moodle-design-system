@@ -7,6 +7,11 @@ order: 3
 
 The design system and the theme have their own versions, chosen in the bar at the top. A version of the theme never changes the design system.
 
+## Design system v1.0.5
+
+- The rows of a table all draw the same buttons. An action that cannot be done on a row (no permission, a rule locks it, or its state does not allow it) is shown disabled, in grey and without a tooltip; it used to leave its slot empty, and a row with gaps did not say whether the action was missing or could not be used.
+- A disabled tonal button is grey everywhere, instead of a faded tint of its colour.
+
 ## Design system v1.0.4
 
 - What cannot act says so under the pointer: a disabled button, field, check, switch, range, menu item, tab or pager arrow shows the not-allowed cursor, and hover no longer tints it. Bootstrap let the pointer pass through them, so the cursor never showed. A link with `disabled` keeps letting the pointer pass, and the item around it shows the cursor; a link with no `href` and an item of a list group show it themselves.

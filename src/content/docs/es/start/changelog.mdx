@@ -7,6 +7,11 @@ order: 3
 
 El sistema de diseño y el tema tienen sus propias versiones, que se eligen en la barra de arriba. Una versión del tema nunca cambia el sistema de diseño.
 
+## Sistema de diseño v1.0.5
+
+- Las filas de una tabla dibujan todas los mismos botones. Una acción que no se puede hacer en una fila (sin permiso, bloqueada por una regla o porque su estado no lo permite) se muestra desactivada, en gris y sin tooltip; antes dejaba su hueco vacío, y una fila con huecos no decía si la acción faltaba o no se podía usar.
+- Un botón tonal desactivado es gris en todas partes, en vez de un tinte atenuado de su color.
+
 ## Sistema de diseño v1.0.4
 
 - Lo que no puede actuar lo dice bajo el puntero: un botón, campo, check, interruptor, rango, elemento de menú, pestaña o flecha de paginador deshabilitado muestra el cursor de no permitido, y ya no se tiñe al pasar el puntero. Bootstrap dejaba que el puntero los atravesara, así que el cursor nunca se veía. Un enlace con `disabled` sigue dejando pasar el puntero, y el elemento que lo rodea muestra el cursor; un enlace sin `href` y un elemento de una lista lo muestran ellos mismos.
