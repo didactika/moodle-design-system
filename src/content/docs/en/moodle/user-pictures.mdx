@@ -26,7 +26,9 @@ Moodle shows a person with their photo or, when there is none, with their initia
 ## Rules
 
 - Always a `title` or the name next to it: the initials alone do not name anyone.
-- A stack shows at most three people and a `+N`; the group has a label that lists the first names and the number of the rest.
+- A stack shows at most three people and a `+N`. Each picture says only its own name, in its `title` and its `aria-label`; the group never has a tooltip with the names of everyone, and its label says what the people are ("Participants").
+- The `+N` is a link to the rest of the people, and its label says how many they are ("5 more participants").
+- The picture under the pointer, or the link with the focus, rises over the others, so it is seen whole. A picture that leads nowhere keeps the default cursor: it does not look like a link.
 - The photo is round, as the initials; never mix shapes in a row.
 
 ## Classes
@@ -35,5 +37,5 @@ Moodle shows a person with their photo or, when there is none, with their initia
 |---|---|
 | `userinitials` | The round avatar with initials, written by Moodle |
 | `size-30` … `size-100` | The size |
-| `data-region="avatars"` | A stack of avatars that overlap |
-| `bg-light text-primary` on the last `userinitials` | The last one, with the number of people not shown |
+| `data-region="avatars"` | A stack of avatars that overlap; the one under the pointer rises over the others |
+| `bg-light text-primary` on the last `userinitials` | The last one, a link with the number of people not shown |

@@ -56,11 +56,20 @@
 .ds-v-scope [data-region="page-header"] h1 { letter-spacing: -.015em; line-height: 1.2; }
 
 /* ------------------------------------------------------------------ avatars (data-region="avatars")
- * Avatars of a group that overlap, each ringed in the colour of the surface, and a last one with the number of people not shown.
+ * Avatars of a group that overlap, each ringed in the colour of the surface, and a last one with the number of people not shown, which links to
+ * them. The one under the pointer or with the focus rises over the rest; the room it leaves under it still counts as the avatar, so it does not
+ * shake with the pointer on its lower edge.
  */
-.ds-v-scope [data-region="avatars"] .userinitials { box-sizing: content-box; margin-right: 0; border: 2px solid var(--dd-surface); }
+.ds-v-scope [data-region="avatars"] .userinitials { position: relative; box-sizing: content-box; margin-right: 0; border: 2px solid var(--dd-surface); text-decoration: none; transition: transform var(--dd-ease); }
+.ds-v-scope [data-region="avatars"] span.userinitials { cursor: default; }
 .ds-v-scope [data-region="avatars"] .userinitials + .userinitials { margin-left: -.5rem; }
 .ds-v-scope [data-region="avatars"] .userinitials.bg-light { background-color: var(--dd-primary-soft) !important; color: var(--dd-primary-ink) !important; font-size: .75rem; }
+.ds-v-scope [data-region="avatars"] .userinitials:is(:hover, :focus-visible) { z-index: 1; transform: translateY(-.25rem); }
+.ds-v-scope [data-region="avatars"] .userinitials:hover::after { content: ""; position: absolute; inset: 0 0 -.375rem; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-v-scope [data-region="avatars"] .userinitials { transition: none; }
+  .ds-v-scope [data-region="avatars"] .userinitials:is(:hover, :focus-visible) { transform: none; }
+}
 
 /* ------------------------------------------------------------------ floating bar (data-region="floatbar")
  * What follows the person at the bottom of the window while they have a selection: how many are chosen, what to do with them and a button that

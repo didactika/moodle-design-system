@@ -26,7 +26,9 @@ Moodle muestra a una persona con su foto o, cuando no hay, con sus iniciales sob
 ## Reglas
 
 - Siempre un `title` o el nombre al lado: las iniciales solas no nombran a nadie.
-- Una pila muestra como mucho tres personas y un `+N`; el grupo tiene una etiqueta que lista los primeros nombres y el número del resto.
+- Una pila muestra como mucho tres personas y un `+N`. Cada imagen dice solo su propio nombre, en su `title` y su `aria-label`; el grupo nunca tiene un tooltip con los nombres de todos, y su etiqueta dice qué son esas personas («Participantes»).
+- El `+N` es un enlace al resto de las personas, y su etiqueta dice cuántas son («5 participantes más»).
+- La imagen que está bajo el puntero, o el enlace que tiene el foco, sube por encima de las demás, así que se ve entera. Una imagen que no lleva a ningún sitio mantiene el cursor normal: no parece un enlace.
 - La foto es redonda, como las iniciales; nunca mezcles formas en una fila.
 
 ## Clases
@@ -35,5 +37,5 @@ Moodle muestra a una persona con su foto o, cuando no hay, con sus iniciales sob
 |---|---|
 | `userinitials` | El avatar redondo con iniciales, escrito por Moodle |
 | `size-30` … `size-100` | El tamaño |
-| `data-region="avatars"` | Una pila de avatares que se solapan |
-| `bg-light text-primary` en el último `userinitials` | El último, con el número de personas que no se muestran |
+| `data-region="avatars"` | Una pila de avatares que se solapan; el que está bajo el puntero sube por encima de los demás |
+| `bg-light text-primary` en el último `userinitials` | El último, un enlace con el número de personas que no se muestran |
