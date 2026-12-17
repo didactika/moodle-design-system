@@ -6,24 +6,21 @@
  * browser draws, which cannot be styled. The text moves from `title` to `data-dd-title` while the page is open, and the element keeps an accessible
  * name (an `aria-label`) when it had none.
  *
- * It appears after a short wait under the pointer and at once with the keyboard; it goes away on leaving, on blur, on a click, on Escape and on
+ * It appears at once under the pointer and with the keyboard, unless it would only repeat a text that is read whole; it goes away on leaving, on blur, on a click, on Escape and on
  * scrolling. It is placed above the element and below it when there is no room.
  */
 interface Environment {
     enabled: () => boolean;
 }
 
-const WAIT = 350;
 const GAP = 10;
 
 export const installTips = (env: Environment): void => {
     let tip: HTMLElement | null = null;
     let owner: HTMLElement | null = null;
-    let timer = 0;
     let counter = 0;
 
     const hide = (): void => {
-        window.clearTimeout(timer);
         if (owner) { owner.removeAttribute('aria-describedby'); }
         tip?.remove();
         tip = null;
@@ -41,9 +38,13 @@ export const installTips = (env: Environment): void => {
         return el.dataset.ddTitle ?? '';
     };
 
+    /** Whether the text of the tip is already on the page, whole: nothing cuts it with an ellipsis. */
+    const isRead = (el: HTMLElement, text: string): boolean =>
+        (el.textContent ?? '').trim() === text.trim() && [el.parentElement ?? el, el, ...el.querySelectorAll<HTMLElement>('*')].every((node) => node.scrollWidth <= node.clientWidth || getComputedStyle(node).overflowX === 'visible');
+
     const show = (el: HTMLElement, text: string): void => {
         hide();
-        if (!document.contains(el)) { return; }
+        if (!document.contains(el) || isRead(el, text)) { return; }
         counter += 1;
         tip = document.createElement('div');
         tip.className = 'tooltip show';
@@ -70,8 +71,9 @@ export const installTips = (env: Environment): void => {
         requestAnimationFrame(() => tip?.classList.add('is-visible'));
     };
 
+    /** The element with a title an event happened in. Moodle gives its icons an empty one, which says nothing: the one of their button counts. */
     const target = (event: Event): HTMLElement | null => {
-        const node = event.target instanceof Element ? event.target.closest<HTMLElement>('[title], [data-dd-title]') : null;
+        const node = event.target instanceof Element ? event.target.closest<HTMLElement>('[title]:not([title=""]), [data-dd-title]') : null;
         if (!node || node instanceof SVGElement || node.matches('abbr, iframe, html, body')) { return null; }
         return node;
     };
@@ -82,8 +84,7 @@ export const installTips = (env: Environment): void => {
         if (!el || el === owner) { return; }
         const text = take(el);
         if (!text) { return; }
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => show(el, text), WAIT);
+        show(el, text);
     });
     document.addEventListener('pointerout', (event) => {
         const el = target(event);

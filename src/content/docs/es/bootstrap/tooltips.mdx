@@ -28,6 +28,7 @@ Un **tooltip** es un nombre o una pista de una línea que aparece al pasar el ra
 - Meter información esencial, enlaces o botones en un tooltip.
 - Usar un popover para un formulario o un texto largo; usa un diálogo o una página.
 - Tapar el elemento que describen.
+- Repetir en un tooltip un texto que ya se lee entero.
 
 </Rule>
 </div>
@@ -44,11 +45,13 @@ Un tooltip es una caja (`tooltip`) con una **flecha** y un texto **interior**. U
 
 ## La pista de un título
 
-Un botón solo con icono, un enlace que abre en otro sitio o una insignia que necesita explicación llevan un `title`. El navegador dibuja ese texto en una caja gris que no se puede estilar, así que el sistema de diseño lo muestra en su propia pista: una burbuja oscura con una flecha, algo más redondeada con el tema de Didactika. Aparece tras una espera corta bajo el puntero y al instante con el teclado, se va al salir, al hacer clic, con Escape y al desplazar, y mantiene un nombre accesible para el elemento. Pasa el puntero o el tabulador por los ejemplos de abajo.
+Un botón solo con icono, un enlace que abre en otro sitio o una insignia que necesita explicación llevan un `title`. El navegador dibuja ese texto en una caja gris que no se puede estilar, así que el sistema de diseño lo muestra en su propia pista: una burbuja oscura con una flecha, algo más redondeada con el tema de Didactika. Aparece al momento, bajo el puntero y con el teclado, se va al salir, al hacer clic, con Escape y al desplazar, y mantiene un nombre accesible para el elemento. Pasa el puntero o el tabulador por los ejemplos de abajo.
 
 <Example title="Pistas en botones, un enlace y una insignia" src="tooltips/titles" />
 
 La pista es para una etiqueta corta (unas pocas palabras). Algo más largo, con un enlace o un botón, es un popover.
+
+La pista nunca repite lo que ya se lee. Un botón o un enlace cuyo texto se ve entero no lleva una pista con las mismas palabras; un texto cortado con puntos suspensivos sí, y su pista lo dice entero.
 
 ## Combinaciones
 
