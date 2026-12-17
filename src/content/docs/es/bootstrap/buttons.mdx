@@ -19,6 +19,7 @@ Un botón inicia una acción. Es el mismo componente en todos los plugins: el de
 
 - `btn-primary` para la acción principal de una página, un formulario o un diálogo. Uno por zona.
 - `btn-secondary` o `btn-outline-secondary` para las demás: Cancelar, Importar, Exportar.
+- Importar y Exportar siempre con su texto, nunca solo con el icono, con el icono de Importar en el color de éxito y el de Exportar en el de información (`<span class="text-success">` y `<span class="text-info">` alrededor del icono).
 - `btn-danger` para lo que elimina o detiene, también en el botón de confirmar de su diálogo.
 - Un icono antes del texto cuando la acción tiene uno en la [tabla de iconos](../../foundations/icons/); un botón solo con icono siempre lleva título y una etiqueta oculta.
 
@@ -80,7 +81,7 @@ Los iconos se escriben con el identificador de icono de Moodle (`{{#pix}}t/add, 
 
 ## Botones de icono con contador
 
-Un botón que solo lleva un icono es siempre un cuadrado de esquinas redondeadas (radio de 10 px; 8 px en `btn-sm`, 12 px en `btn-lg`), tan ancho como alto. Un contador en su esquina (`badge-float`) dice cuántas cosas esperan detrás; sin número, la insignia se vuelve un punto que solo dice que hay algo nuevo. El contador no sustituye la etiqueta del botón: sigue teniendo `title` y `aria-label` que incluyen el número.
+Un botón que solo lleva un icono es siempre un cuadrado de esquinas redondeadas (radio de 10 px; 8 px en `btn-sm`, 12 px en `btn-lg`), tan ancho como alto. Su icono mide lo mismo que la letra de un botón de su tamaño (15 px; 13 px en `btn-sm`, 17 px en `btn-lg`), y nada lo subraya, ni bajo el puntero ni con el foco; la cruz que quita un filtro sigue la misma regla. Un contador en su esquina (`badge-float`) dice cuántas cosas esperan detrás; sin número, la insignia se vuelve un punto que solo dice que hay algo nuevo. El contador no sustituye la etiqueta del botón: sigue teniendo `title` y `aria-label` que incluyen el número.
 
 <Example title="Botones de icono con contador" src="buttons/counts" />
 

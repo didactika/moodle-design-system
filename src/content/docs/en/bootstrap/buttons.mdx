@@ -19,6 +19,7 @@ A button starts an action. It is the same component in every plugin: the one of 
 
 - `btn-primary` for the main action of a page, a form or a dialog. One per area.
 - `btn-secondary` or `btn-outline-secondary` for the others: Cancel, Import, Export.
+- Import and Export always with their text, never as an icon alone, with the icon of Import in the success colour and the one of Export in the info colour (`<span class="text-success">` and `<span class="text-info">` around the icon).
 - `btn-danger` for what deletes or stops, also on the confirm button of its dialog.
 - An icon before the text when the action has one in the [icon table](../../foundations/icons/); an icon-only button always has a title and a hidden label.
 
@@ -80,7 +81,7 @@ Icons are written with the Moodle icon id (`{{#pix}}t/add, core{{/pix}}` in a te
 
 ## Icon buttons with a count
 
-A button that holds only an icon is always a square with rounded corners (10 px radius; 8 px in `btn-sm`, 12 px in `btn-lg`), as wide as it is tall. A count on its corner (`badge-float`) tells how many things wait behind it; with no number the badge becomes a dot that only says something is new. The count never replaces the label of the button: it still has a title and an `aria-label` that include the number.
+A button that holds only an icon is always a square with rounded corners (10 px radius; 8 px in `btn-sm`, 12 px in `btn-lg`), as wide as it is tall. Its icon is as tall as the letter of a button of its size (15 px; 13 px in `btn-sm`, 17 px in `btn-lg`), and nothing underlines it, under the pointer or with the focus; the cross that clears a filter follows the same rule. A count on its corner (`badge-float`) tells how many things wait behind it; with no number the badge becomes a dot that only says something is new. The count never replaces the label of the button: it still has a title and an `aria-label` that include the number.
 
 <Example title="Icon buttons with a count" src="buttons/counts" />
 
