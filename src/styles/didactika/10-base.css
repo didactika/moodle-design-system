@@ -63,7 +63,10 @@
 .ds-v-scope :is(.icon-box, .btn-icon, .nav-search-toggle, .table-actions .btn, [data-region="search"] form, .navbar .nav-link:has(> .icon:only-child)) > .icon {
   width: 1em; height: 1em; margin: 0 !important; line-height: 1; text-align: center; vertical-align: 0;
 }
-.ds-v-scope :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon::before { display: block; line-height: 1; }
+/* a glyph wider than 1em (the group of people) spills over its box: a flex box shares the excess between both sides, a block leaves it all on the
+ * right and the icon looks off the middle */
+.ds-v-scope :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon { display: inline-flex; align-items: center; justify-content: center; }
+.ds-v-scope :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon::before { display: block; flex: none; line-height: 1; }
 .ds-v-scope [data-region="search"] form > .icon { flex: none; }
 
 /* An icon next to a text, inside a flex box that already has a gap (a button, a menu item, a badge, a sortable header, a tab): the margin and
