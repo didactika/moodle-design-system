@@ -36,7 +36,9 @@ La paginación deja moverse por las páginas de una lista o una tabla. Muestra l
 
 ## Anatomía
 
-**La paginación de una lista** es la que usan todos los plugins (es la de Delegate account): una fila en el pie de la tarjeta con, a la izquierda, la etiqueta **Filas por página** y un select pequeño, y a la derecha el **rango** ("21–40 de 312") y **cuatro flechas**: primera, anterior, siguiente y última página. Cada flecha es un botón de icono pequeño de contorno (`btn btn-outline-secondary btn-sm btn-icon`), un cuadrado redondeado con el icono que Moodle le da en cada versión, y las cuatro forman un grupo (`btn-group`) que mantiene un espacio entre ellas. Una lista corta, de dos o tres páginas, puede quedarse solo con anterior y siguiente. Una flecha que no lleva a ninguna parte (primera y anterior en la primera página, siguiente y última en la última) se queda en su sitio desactivada (`disabled`), para que la fila no cambie de ancho y se vea dónde acaba la lista. Solo las acciones de una fila de tabla dejan de dibujarse cuando no se pueden usar (ver [tablas](../tables/)); un control de la propia lista, como una flecha, se dibuja desactivado.
+**La paginación de una lista** es la que usan todos los plugins (es la de Delegate account): una fila en el pie de la tarjeta con, a la izquierda, la etiqueta **Filas por página** y un select pequeño, y a la derecha el **rango** ("21–40 de 312") y **cuatro flechas**: primera, anterior, siguiente y última página. Cada flecha es un botón de icono pequeño de contorno (`btn btn-outline-secondary btn-sm btn-icon`), un cuadrado redondeado con el icono que Moodle le da en cada versión, y las cuatro forman un grupo (`btn-group`) que mantiene un espacio entre ellas. Una lista corta, de dos o tres páginas, puede quedarse solo con anterior y siguiente. Una flecha que no lleva a ninguna parte (primera y anterior en la primera página, siguiente y última en la última) se queda en su sitio desactivada (`disabled`), para que la fila no cambie de ancho y se vea dónde acaba la lista, igual que las acciones de una fila de tabla (ver [tablas](../tables/)).
+
+El rango es texto normal, sin ninguna parte en negrita. En un móvil no se oculta nada: las filas por página siguen ahí y el paginador se reparte en dos filas cuando no caben.
 
 **Las páginas numeradas** (`pagination`, `page-item`, `page-link`) son para los sitios donde la persona necesita saltar a una página concreta de una lista corta, y para las páginas propias de Moodle que ya las usan.
 
@@ -73,6 +75,8 @@ El select ofrece solo los tamaños menores que la lista, y **Todos**. Una lista 
 | De 25 a 48 | 12, 24, Todos |
 | De 49 a 96 | 12, 24, 48, Todos |
 | Más de 96 | 12, 24, 48, 96, Todos |
+
+El select y su menú ocupan solo el sitio que necesitan sus números: el select es tan pequeño como las flechas que tiene al lado (`form-select-sm`) y el menú que abre es tan ancho como el select, no como un menú de acciones.
 
 El select siempre muestra una de sus opciones: cuando todas las filas caben en la página, muestra **Todos**. Una lista sin nada que mostrar no tiene paginador: lo dice su estado vacío. Una lista que se lee del servidor puede limitar Todos (el informe de Autograder muestra hasta 1000 filas a la vez); el rango dice entonces cuántas hay y las flechas siguen.
 
