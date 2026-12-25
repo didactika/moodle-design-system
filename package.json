@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",
-    "astro": "^7.4.1"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "6.7.2",
