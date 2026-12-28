@@ -114,3 +114,6 @@
   --dd-c-line: color-mix(in srgb, var(--dd-c) 60%, var(--dd-surface));
   --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
 }
+
+/* Yellow is light, so its text takes more of the ink to read at 4.5:1 on its own tints. */
+.ds-v-scope [class*="-warning"] { --dd-c-ink: color-mix(in srgb, var(--dd-c) 40%, var(--dd-ink)); }
